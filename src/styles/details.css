@@ -16,7 +16,7 @@ kbd {
   margin-top: var(--s8);
   padding: var(--s7) 0 var(--s8);
   background:
-    radial-gradient(70% 90% at 50% 120%, rgb(179 18 46 / 0.55), transparent 70%), var(--band);
+    radial-gradient(70% 90% at 50% 120%, rgb(125 80 100 / 0.55), transparent 70%), var(--band);
   color: var(--on-dark);
 }
 .get-body {

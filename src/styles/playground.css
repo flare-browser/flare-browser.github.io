@@ -66,7 +66,7 @@
   --pg-ink: #18151b;
   --pg-soft: rgb(24 21 27 / 0.6);
   --pg-hover: rgb(24 21 27 / 0.06);
-  --pg-sel: rgb(179 18 46 / 0.12);
+  --pg-sel: rgb(125 80 100 / 0.12);
 }
 
 /* Sidebar */
@@ -484,7 +484,7 @@
   inset: 6px;
   border: 2px solid var(--accent);
   border-radius: 8px;
-  background: rgb(179 18 46 / 0.16);
+  background: rgb(125 80 100 / 0.16);
   transition: all 0.12s ease-out;
 }
 .pg-drop-left::before {

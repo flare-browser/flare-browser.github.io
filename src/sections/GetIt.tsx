@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { CopyCommand } from '../components/CopyCommand'
 import { Icon } from '../components/Icon'
-import { useDownload } from '../download'
+import { installCommand, useDownload } from '../download'
 import { BRAND, release, SOURCE } from '../site'
 
 type Repo = { stars: number; pushed: string }
@@ -32,7 +33,7 @@ export function GetIt() {
     <section id="get" className="get on-dark" aria-labelledby="get-title">
       <div className="wrap">
         <div className="row">
-          <span className="mark">§6</span>
+          <span className="mark">§7</span>
           <span>Download</span>
           <span className="fill" aria-hidden="true"></span>
           <span>Apple silicon · macOS 13+</span>
@@ -73,9 +74,14 @@ export function GetIt() {
               </li>
             )}
           </ul>
-          <p className="get-note">
-            The download window has a one-line install that opens {BRAND} with no macOS warning.
-          </p>
+          <div className="get-install">
+            <p>
+              Or paste this into Terminal. It installs {BRAND} and opens it, with no macOS warning:
+            </p>
+            <CopyCommand command={installCommand()} />
+            <p>With Homebrew:</p>
+            <CopyCommand command="brew install --cask flare-browser/flare/flare" />
+          </div>
         </div>
       </div>
     </section>

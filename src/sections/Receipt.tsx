@@ -29,7 +29,7 @@ export function Receipt() {
   return (
     <Section
       id="yours"
-      mark="§3"
+      mark="§4"
       label="Ownership"
       fact="Every line links to its proof"
       title="The fine print, in plain words."

@@ -197,7 +197,7 @@ test('noscript fallback carries headline and links', async ({ request }) => {
 test('home sections appear in the argued order', async ({ page }) => {
   await page.goto('./')
   const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id))
-  expect(ids).toEqual(['hero', 'proof', 'move', 'yours', 'film', 'faq', 'get'])
+  expect(ids).toEqual(['hero', 'proof', 'atlas', 'move', 'yours', 'film', 'faq', 'get'])
 })
 test('receipt lists six owned facts and owes nothing', async ({ page }) => {
   await page.goto('./')
@@ -758,5 +758,31 @@ test('an odd answer from GitHub hides the numbers and keeps the page', async ({ 
   )
   await page.goto('./')
   await expect(page.locator('#get .get-stats li')).toHaveCount(4)
-  await expect(page.locator('main > section')).toHaveCount(7)
+  await expect(page.locator('main > section')).toHaveCount(8)
+})
+test('the atlas opens any real capture and wanders between them', async ({ page }) => {
+  await page.goto('./')
+  const atlas = page.locator('#atlas')
+  await expect(atlas.getByRole('listitem')).toHaveCount(10)
+  await atlas.getByRole('button', { name: /One box for everything/ }).click()
+  const viewer = page.locator('dialog.atlas-viewer')
+  await expect(viewer).toBeVisible()
+  await expect(viewer.locator('img')).toHaveAttribute('src', /features\/command-full\.webp$/)
+  await expect(viewer).toContainText('3 / 10')
+  await page.keyboard.press('ArrowRight')
+  await expect(viewer).toContainText('4 / 10')
+  await expect(viewer.locator('img')).toHaveAttribute('src', /features\/find-full\.webp$/)
+  await page.keyboard.press('Escape')
+  await expect(viewer).toBeHidden()
+})
+test('the download band offers the one-line install and Homebrew, ready to copy', async ({
+  page,
+}) => {
+  await page.goto('./')
+  const get = page.locator('#get .get-install')
+  await expect(get.locator('code').first()).toHaveText(/^curl -fsSL .*install\.sh \| sh$/)
+  await expect(get.locator('code').nth(1)).toHaveText(
+    'brew install --cask flare-browser/flare/flare',
+  )
+  await expect(get.getByRole('button', { name: 'Copy' })).toHaveCount(2)
 })

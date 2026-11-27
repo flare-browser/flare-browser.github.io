@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Brand, FlareMark } from './Brand'
+import { CopyCommand } from './CopyCommand'
+import { installCommand } from '../download'
 import { Icon } from './Icon'
 import { ThemeToggle } from './ThemeToggle'
 import { DownloadContext } from '../download'
@@ -137,7 +139,7 @@ export function SiteShell({ children, page = 'home' }: { children: ReactNode; pa
         />
         <div className="footer-inner wrap">
           <div className="row">
-            <span className="mark">§7</span>
+            <span className="mark">§8</span>
             <span>Signature</span>
             <span className="fill" aria-hidden="true"></span>
             <span className="footer-build">
@@ -167,34 +169,6 @@ export function SiteShell({ children, page = 'home' }: { children: ReactNode; pa
       </footer>
       {download && <DownloadDialog onClose={() => setDownload(false)} />}
     </DownloadContext.Provider>
-  )
-}
-
-/** The one-line install: curl doesn't mark files as downloaded, so macOS doesn't stop the first launch. */
-const installCommand = () =>
-  `curl -fsSL ${new URL(asset('install.sh'), window.location.href).href} | sh`
-
-function CopyCommand({ command }: { command: string }) {
-  const [copied, setCopied] = useState(false)
-  return (
-    <div className="install-line">
-      <code>{command}</code>
-      <button
-        type="button"
-        className="button button-small"
-        onClick={() =>
-          navigator.clipboard?.writeText(command).then(
-            () => setCopied(true),
-            () => {},
-          )
-        }
-      >
-        {copied ? 'Copied' : 'Copy'}
-      </button>
-      <span className="visually-hidden" role="status">
-        {copied ? 'Command copied' : ''}
-      </span>
-    </div>
   )
 }
 

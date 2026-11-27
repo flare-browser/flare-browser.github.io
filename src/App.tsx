@@ -1,4 +1,5 @@
 import { SiteShell } from './components/SiteShell'
+import { Atlas } from './sections/Atlas'
 import { Faq } from './sections/Faq'
 import { Film } from './sections/Film'
 import { GetIt } from './sections/GetIt'
@@ -13,6 +14,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Plates />
+        <Atlas />
         <Move />
         <Receipt />
         <Film />
