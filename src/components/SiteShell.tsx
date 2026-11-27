@@ -108,6 +108,9 @@ export function SiteShell({ children, page = 'home' }: { children: ReactNode; pa
             className={menu ? 'header-nav is-open' : 'header-nav'}
             aria-label="Main navigation"
           >
+            <a href={`${asset('')}#atlas`} onClick={() => setMenu(false)}>
+              Features
+            </a>
             <a href={asset('shortcuts/')} aria-current={page === 'shortcuts' ? 'page' : undefined}>
               Shortcuts
             </a>

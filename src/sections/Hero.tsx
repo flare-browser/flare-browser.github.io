@@ -46,6 +46,19 @@ export function Hero() {
                 View source
               </a>
             </div>
+            <ul className="hero-jump" aria-label="Jump to a feature">
+              {[
+                ['Split view', '#proof'],
+                ['Peek', '#proof'],
+                ['Site Styles', '#proof'],
+                ['Command bar', '#atlas'],
+                ['Import', '#move'],
+              ].map(([name, href]) => (
+                <li key={name}>
+                  <a href={href}>{name}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
