@@ -1,0 +1,14 @@
+{
+  "product": "Flare",
+  "version": "1.0.0",
+  "minimumMacOS": "13.0",
+  "architecture": "arm64",
+  "signing": "ad-hoc",
+  "notarized": false,
+  "packagedAt": "2026-11-27T16:16:13.660Z",
+  "buildDate": "2026-11-27",
+  "sizeBytes": 207994812,
+  "sha256": "b3daacdc4b26fdaea63906cf11f4849ff7061f75e2bd7eccdae8afdae48c9a3e",
+  "url": "https://github.com/flare-browser/flare/releases/download/v1.0.0/Flare-1.0.0-macOS-arm64.zip",
+  "signature": "QffSx3NplANBwcT3cYoCeDJaaAb7hnSyRot3ZV5l3oEHIg2ly0xctQde7MUXXXU9ZlMJuCXVqNx3Sifsov8NAA=="
+}

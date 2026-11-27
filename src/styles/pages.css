@@ -1,0 +1,216 @@
+/* Shortcuts page */
+.shortcut-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+  padding: var(--s4) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.shortcut-search {
+  flex: 1 1 320px;
+}
+.shortcut-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.shortcut-readout {
+  flex: 1 1 280px;
+  min-height: 24px;
+  color: var(--ink-soft);
+}
+.shortcut-readout .mono {
+  font-family: var(--font-mono);
+  color: var(--crimson);
+}
+.shortcut-groups {
+  columns: 2 440px;
+  column-gap: var(--s7);
+  margin-top: var(--s6);
+}
+.shortcut-group {
+  break-inside: avoid;
+  margin-bottom: var(--s6);
+}
+.shortcut-group h2 {
+  font-size: 30px;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--ink);
+}
+.shortcut-group dl {
+  margin: 0;
+}
+.shortcut {
+  display: grid;
+  grid-template-columns: minmax(150px, 40%) 1fr;
+  gap: var(--s4);
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 6px;
+  transition: background 0.25s;
+}
+.shortcut dd {
+  margin: 0;
+}
+.shortcut.is-hit {
+  background: color-mix(in srgb, var(--crimson) 14%, transparent);
+  box-shadow:
+    -8px 0 0 color-mix(in srgb, var(--crimson) 14%, transparent),
+    -11px 0 0 var(--crimson);
+}
+.shortcut-note {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.keys-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 2px 0 var(--rule);
+  color: var(--ink);
+  /* The system font has every Mac key symbol at the same size as the letters. */
+  font:
+    500 13px/1 ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+.shortcut.is-hit kbd {
+  border-color: var(--crimson);
+  box-shadow: 0 2px 0 var(--crimson);
+}
+.keys-or,
+.keys-click {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.shortcut-empty,
+.shortcut-foot {
+  color: var(--ink-soft);
+}
+.shortcut-foot {
+  max-width: var(--measure);
+}
+
+/* What's new page */
+.release-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.release {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--s5) var(--s7);
+  padding: var(--s6) 0;
+  border-top: 1px solid var(--ink);
+}
+.release-version {
+  font: 400 56px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.release-meta-col .mono {
+  font: 13px/1.6 var(--font-mono);
+  color: var(--ink-soft);
+  margin-top: var(--s2);
+}
+.release-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--crimson);
+  border-radius: 999px;
+  color: var(--crimson) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.release-body {
+  max-width: var(--measure);
+  display: grid;
+  gap: var(--s4);
+}
+.release-body h2 {
+  font-size: 34px;
+}
+.release-body ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s5);
+}
+.next-up {
+  margin-top: var(--s7);
+  padding: var(--s6);
+  border: 1px dashed var(--ink-soft);
+  border-radius: 8px;
+  display: grid;
+  gap: var(--s5);
+}
+.next-up h2 {
+  font-size: 34px;
+}
+.next-up dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s5);
+  margin: 0;
+}
+.next-up dt {
+  font: 12px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--crimson);
+}
+.next-up dd {
+  margin: 4px 0 0;
+}
+@media (max-width: 700px) {
+  .release {
+    grid-template-columns: 1fr;
+  }
+  .shortcut {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .next-up {
+    padding: var(--s5);
+  }
+}
+.hero-page {
+  min-height: 0;
+  padding-bottom: var(--s7);
+}
+.doc-section.shortcuts,
+.doc-section.changes {
+  padding-top: var(--s5);
+}

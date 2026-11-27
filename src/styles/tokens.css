@@ -1,0 +1,86 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../assets/fonts/instrument-serif-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #f4f1ea;
+  --paper-deep: #ebe4da;
+  --ink: #1a1416;
+  --ink-soft: #5a4e50;
+  --rule: #dcd3cb;
+  --card: #fffdf9;
+  --card-plain: #fff;
+  /* Fills behind light text stay deep crimson in both themes; --crimson itself lightens in dark mode. */
+  --crimson-fill: #b3122e;
+  /* The page colour, which the maroon bands don't reset, for things that blend into the page. */
+  --page: #f4f1ea;
+  --maroon: #4a0d16;
+  --deep: #2b070c;
+  --crimson: #b3122e;
+  --pink: #ff8a98;
+  --on-dark: #f4f1ea;
+  --on-dark-soft: rgb(244 241 234 / 0.74);
+  --margin: var(--crimson);
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --measure: 68ch;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+  --s7: 64px;
+  --s8: 128px;
+  color-scheme: light;
+}
+
+/* Dark mode: the paper sections turn to ink. Dark bands, the header and the footer already sit on
+   maroon, so they keep the light tokens. Follows the Mac's setting unless the visitor picks one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #170d0f;
+    --paper-deep: #211215;
+    --ink: #f2ebe6;
+    --ink-soft: #bcabab;
+    --rule: #3d2b2e;
+    --card: #221518;
+    --card-plain: #2a1a1d;
+    --crimson: #ef4d67;
+    --page: #170d0f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #170d0f;
+  --paper-deep: #211215;
+  --ink: #f2ebe6;
+  --ink-soft: #bcabab;
+  --rule: #3d2b2e;
+  --card: #221518;
+  --card-plain: #2a1a1d;
+  --crimson: #ef4d67;
+  --page: #170d0f;
+  color-scheme: dark;
+}
+.on-dark,
+.pg-window,
+.theme-preview {
+  --paper: #f4f1ea;
+  --paper-deep: #ebe4da;
+  --ink: #1a1416;
+  --ink-soft: #5a4e50;
+  --rule: #dcd3cb;
+  --card: #fffdf9;
+  --card-plain: #fff;
+  --crimson: #b3122e;
+}

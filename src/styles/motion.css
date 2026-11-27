@@ -1,0 +1,73 @@
+/* Motion inventory: headline words on load, [data-reveal] on scroll, ink notes (ink.css).
+   Content is visible by default; hidden start states exist only where an animation will end them. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span {
+    animation: word-in 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 40ms) both;
+  }
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    /* The receipt prints from the top as it scrolls in. */
+    .receipt {
+      animation: print linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    /* Labels on the captures land one after another. */
+    .plate-figure .mark-box {
+      animation: mark-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--n, 0) * 8%) entry calc(60% + var(--n, 0) * 8%);
+    }
+    .receipt-row[data-reveal] {
+      animation-range: entry calc(var(--i) * 5%) entry calc(40% + var(--i) * 5%);
+    }
+  }
+  html.js-reveal [data-reveal] {
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  html.js-reveal [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

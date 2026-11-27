@@ -1,0 +1,50 @@
+# Flare website
+
+The site for [Flare](https://github.com/flare-browser/flare), published at https://flare-browser.github.io/ by this
+repository's GitHub Pages workflow. Every product claim comes from the Flare source (`shell/`, `Sources/` in the
+flare-browser repository). Scripts that drive or package the app expect that repository checked out beside this one,
+at `../flare-browser`.
+
+```sh
+npm ci
+npm run dev
+```
+
+## Production verification
+
+GitHub Pages publishes the site at the domain root. Local assets and navigation still go through `asset()`, so a
+sub-path (`FLARE_BASE_PATH=/something/`) keeps working.
+
+```sh
+npm run build
+FLARE_TEST_PRODUCTION=1 npm test
+npm run lint
+npm run format:check
+```
+
+The test server serves the generated files the way Pages does. `scripts/build-routes.mjs` writes the physical developer route, `.nojekyll`, sitemap and error document. The browser itself is built by `Tools/build-chromium.sh` in the flare-browser repository.
+
+## Native media and downloads
+
+Read `video/README.md` before refreshing screenshots or the film. `public/native-flare/manifest.json` lists the published stills and their hashes.
+
+To package a Flare release (after `Tools/package-chromium-preview.py` in `../flare-browser` has made `build/Flare.app` there):
+
+```sh
+npm run package:flare            # or: node scripts/package-flare.mjs /path/to/Flare.app
+```
+
+It writes `release/Flare-<version>-macOS-arm64.zip` (upload it to the GitHub release `v<version>`), the signed `public/downloads/release.json` (the update feed every installed Flare reads, at
+https://flare-browser.github.io/downloads/release.json) and the Homebrew cask in `../flare-browser/Packaging`. Flare is ad-hoc signed and not notarized; `public/install.sh` installs it without the Gatekeeper prompt.
+
+## Layout
+
+- `src/App.tsx`: home page, assembled from `src/sections/*`.
+- `src/DeveloperPage.tsx`: developer page and local iframe workbench.
+- `src/components`: header and footer shell, download dialog, Figure, Section, brand and handwriting.
+- `src/site.ts`: brand, deployment paths, repository URL, figures, FAQ and import sources.
+- `src/styles/*.css`, `src/ink.css`: tokens, base, sections, motion and pen styles.
+- `video`: capture, score and film composition sources.
+- `tests`: desktop/mobile interaction and production-path checks.
+
+Design rules are in `reference/DESIGN-DIRECTION.md`.

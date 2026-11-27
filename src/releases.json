@@ -1,0 +1,10 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-11-27",
+    "title": "Flare 1.0",
+    "notes": "The first release of Flare, a free, open-source browser for the Mac.\n\n- Runs on Chromium, so websites work the way they do in Chrome.\n- Spaces keep work and life apart, each with its own pinned tabs and Favorites.\n- Split view puts up to four pages in one window. Peek opens a link in a card over the page.\n- Site Styles restyle any website with your own CSS, or by pointing at the parts to hide.\n- Bring your bookmarks over from Safari, Chrome, Firefox, Brave, Edge, Vivaldi, Opera or Zen.\n- Optional Powerups with a model on your Mac or your own API key: Ask on Page, Tidy Tabs, Link Previews and more.\n- Install with one line in Terminal or with Homebrew, with no macOS warning. Flare ▸ Check for Updates installs new versions, and checks each one's signature first.\n\nFor Macs with Apple silicon running macOS 13 or later. Flare isn't notarized by Apple yet.",
+    "url": "https://github.com/flare-browser/flare/releases/tag/v1.0.0",
+    "prerelease": false
+  }
+]

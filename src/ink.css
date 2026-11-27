@@ -1,0 +1,98 @@
+.ink-note {
+  --ink-color: var(--margin);
+  position: relative;
+  height: 70px;
+  width: 100%;
+  pointer-events: none;
+  z-index: 8;
+  isolation: isolate;
+}
+.ink-words {
+  display: block;
+  max-width: min(85%, 320px);
+  height: 42px;
+  overflow: visible;
+  transform: rotate(-3deg);
+}
+.ink-note path {
+  fill: none;
+  stroke: var(--ink-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ink-words path {
+  stroke-width: 1.5;
+}
+.ink-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+.ink-pointer path {
+  stroke-width: 2;
+}
+.ink-note[data-ink-state='writing'] .ink-words path {
+  animation: ink-stroke var(--letter-time) linear var(--letter-delay) both;
+}
+.ink-note[data-ink-state='writing'] .ink-curve {
+  animation: ink-stroke 0.7s ease-in-out calc(var(--ink-time) + 0.1s) both;
+}
+.ink-note[data-ink-state='writing'] .ink-head {
+  animation: ink-head 0.18s ease-out calc(var(--ink-time) + 0.8s) both;
+}
+.ink-note[data-ink-state='complete'] path {
+  stroke-dashoffset: 0;
+}
+.ink-note[data-ink-state='waiting'] {
+  visibility: hidden;
+}
+.ink-note-right .ink-words {
+  margin-left: auto;
+  margin-right: 30px;
+}
+.ink-note-light {
+  --ink-color: var(--pink);
+}
+@keyframes ink-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-head {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 700px) {
+  .ink-words {
+    height: 34px;
+    max-width: 75%;
+  }
+  .ink-note-right .ink-words {
+    margin-right: 8px;
+  }
+  .ink-pointer path {
+    stroke-width: 1.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-note path {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .ink-note[data-ink-state] {
+    visibility: visible;
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#170d0f" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        const theme = localStorage.getItem('flare-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+    <meta
+      name="description"
+      content="Flare is an open-source Mac browser with Spaces, split view and Peek. No account, no Flare server, MIT licensed. Your Spaces are files on your Mac."
+    />
+    <meta property="og:title" content="Flare · The browser nobody can take away." />
+    <meta
+      property="og:description"
+      content="An open-source Mac browser. No account. No Flare server. MIT licensed."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://flare-browser.github.io/media/social-home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Flare, an open-source browser for the Mac." />
+    <meta name="twitter:image" content="https://flare-browser.github.io/media/social-home.png" />
+    <meta property="og:url" content="https://flare-browser.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://flare-browser.github.io/" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/instrument-serif-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="%BASE_URL%photos/arc.webp" as="image" fetchpriority="high" />
+    <link rel="icon" href="%BASE_URL%brand/flare-icon-64.png" type="image/png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%brand/flare-icon-180.png" />
+    <title>Flare · The browser nobody can take away.</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main
+        style="max-width: 640px; margin: 64px auto; padding: 0 16px; font-family: Georgia, serif"
+      >
+        <h1>The browser nobody can take away.</h1>
+        <p>
+          Flare is an open-source Mac browser with Spaces, split view and Peek. No account, no Flare
+          server, MIT licensed.
+        </p>
+        <p>
+          <a href="https://github.com/flare-browser/flare">Source and downloads on GitHub</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
