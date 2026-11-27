@@ -38,7 +38,7 @@ export const faq = [
   },
 ] as const
 
-export const CAPTURED = '2026-11-24'
+export const CAPTURED = '2026-11-28'
 /** An overlay box on a capture, in percent of the image: left, top, width, height. */
 export type Mark = { x: number; y: number; w: number; h: number; label: string }
 export type Figure = {
@@ -85,7 +85,7 @@ export const figures = {
     1600,
     "NASA's homepage opened in a Peek card over the page it was linked from.",
     'Peek, from a Shift-click',
-    [{ x: 26.9, y: 1.5, w: 65, h: 96.9, label: 'PEEK · SHIFT-CLICK' }],
+    [{ x: 11, y: 1.5, w: 78, h: 96.9, label: 'PEEK · SHIFT-CLICK' }],
   ),
   wikiAfter: fig(
     'wiki-after',

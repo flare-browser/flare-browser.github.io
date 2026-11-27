@@ -44,9 +44,9 @@ writeFileSync(
   `import CoreGraphics
 let pid = Int32(CommandLine.arguments[1])!
 for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
-where (w[kCGWindowOwnerPID as String] as? Int32) == pid && (w[kCGWindowLayer as String] as? Int) == 0 {
+where (w[kCGWindowOwnerPID as String] as? Int32) == pid {
   let b = w[kCGWindowBounds as String] as! [String: Any]
-  print(w[kCGWindowNumber as String]!, b["Width"]!, b["Height"]!)
+  print(w[kCGWindowNumber as String]!, b["Width"]!, b["Height"]!, b["X"]!, b["Y"]!, w[kCGWindowLayer as String]!)
 }
 `,
 )
@@ -150,17 +150,52 @@ const settled = (s) =>
   )
 
 let shot = 0
-async function capture(name) {
+// Peek draws in its own window over the page, with a behind-window blur that a window capture shows as a flat dark
+// fill. `peek` captures both windows and puts the page back behind the card, blurred and shaded the way Peek does it
+// (shell/Peek.mm: the blur covers the page fully under a 0.34 shade). Window captures only, so nothing else on the
+// screen can get in.
+async function capture(name, peek = false) {
   await delay(800)
   const windows = execFileSync(helper, [String(child.pid)], { encoding: 'utf8' })
     .trim()
     .split('\n')
     .map((l) => l.split(' ').map(Number))
+    .filter(([, w, h]) => w > 200 && h > 150)
     .sort((a, b) => b[1] * b[2] - a[1] * a[2])
-  const [id, w, h] = windows[0]
+  const page = windows.find((w) => w[5] === 0) ?? windows[0]
   const file = path.join(out, `${name}.png`)
-  execFileSync('screencapture', ['-x', '-o', '-t', 'png', `-l${id}`, file])
-  console.log(`${name}: window ${w}×${h} -> ${file}`)
+  execFileSync('screencapture', ['-x', '-o', '-t', 'png', `-l${page[0]}`, file])
+  if (peek) {
+    const panel = windows.find((w) => w[0] !== page[0] && w[1] === page[1] && w[2] === page[2])
+    if (!panel) throw new Error('Peek window not found: ' + JSON.stringify(windows))
+    const card = path.join(out, `${name}-panel.png`)
+    execFileSync('screencapture', ['-x', '-o', '-t', 'png', `-l${panel[0]}`, card])
+    execFileSync('python3', [
+      '-c',
+      `from PIL import Image, ImageDraw, ImageFilter
+page = Image.open(${JSON.stringify(file)}).convert('RGBA')
+card = Image.open(${JSON.stringify(card)}).convert('RGBA').resize(page.size)
+k = page.width / 1280
+# shell/Peek.mm geometry for a 1280x800 window: card 78% wide and centred, 11.75 pt from the top, 12.5 from the bottom,
+# radius 8.25; 33 pt round buttons beside it, 10 pt apart; shadow 0.5 opacity, 36 pt radius, 12 pt down.
+w = round(1280 * 0.78); x = round((1280 - w) / 2); top = 11.75; h = 800 - 11.75 - 12.5
+bx = x + w + max(4, (1280 - x - w - 33) / 2)
+mask = Image.new('L', page.size, 0); d = ImageDraw.Draw(mask)
+d.rounded_rectangle([x * k, top * k, (x + w) * k, (top + h) * k], radius=8.25 * k, fill=255)
+for by in (top, top + 43):
+    d.ellipse([bx * k, by * k, (bx + 33) * k, (by + 33) * k], fill=255)
+behind = page.filter(ImageFilter.GaussianBlur(22 * k))
+behind = Image.blend(behind, Image.new('RGBA', page.size, (0, 0, 0, 255)), 0.34)
+shade = Image.new('L', page.size, 0)
+ImageDraw.Draw(shade).rounded_rectangle([x * k, (top + 12) * k, (x + w) * k, (top + h + 12) * k], radius=8.25 * k, fill=128)
+shade = shade.filter(ImageFilter.GaussianBlur(18 * k))
+behind = Image.composite(Image.new('RGBA', page.size, (0, 0, 0, 255)), behind, shade)
+out = Image.composite(card, behind, mask)
+out.putalpha(page.getchannel('A'))
+out.save(${JSON.stringify(file)})`,
+    ])
+  }
+  console.log(`${name}: window ${page[1]}×${page[2]} -> ${file}`)
   shot++
 }
 
@@ -284,7 +319,7 @@ try {
   await delay(1500)
   mark('peek', 5)
   await delay(4000)
-  await capture('peek')
+  await capture('peek', true)
   child.stdin.write('peek-close\n')
   await delay(1000)
 

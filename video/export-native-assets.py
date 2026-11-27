@@ -7,7 +7,7 @@ ff = imageio_ffmpeg.get_ffmpeg_exe()
 accepted = ['split4', 'peek', 'wiki-before', 'wiki-after', 'developer']
 src_dir = root/'reference/flare-current'
 out_dir = root/'public/native-flare'
-info = plistlib.loads((root.parent/'build/Flare.app/Contents/Info.plist').read_bytes())
+info = plistlib.loads((root.parent/'flare-browser/Resources/Info.plist').read_bytes())
 manifest = {'capturedAt': datetime.datetime.fromtimestamp((src_dir/'split4.png').stat().st_mtime, datetime.timezone.utc).isoformat(),
             'flareVersion': info['CFBundleShortVersionString'],
             'captureType': 'Flare window captures (screencapture -l) of real websites, in a throwaway profile.',
@@ -20,7 +20,15 @@ for name in accepted:
         scale = f'scale={width}:-2:flags=lanczos'
         webp, avif = out_dir/f'{name}{suffix}.webp', out_dir/f'{name}{suffix}.avif'
         subprocess.run([ff, '-y', '-v', 'error', '-i', str(src), '-vf', scale, '-c:v', 'libwebp', '-quality', '92', '-compression_level', '6', str(webp)], check=True)
-        subprocess.run([ff, '-y', '-v', 'error', '-i', str(src), '-vf', scale + ',format=yuv444p', '-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '18', '-cpu-used', '4', str(avif)], check=True)
+        # AVIF through avifenc (Homebrew libavif), from a Pillow resize: lighter on memory than ffmpeg's libaom path.
+        from PIL import Image
+        import tempfile
+        with tempfile.NamedTemporaryFile(suffix='.png') as tmp:
+            im = Image.open(src)
+            if suffix and im.width > 1280:
+                im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+            im.save(tmp.name)
+            subprocess.run(['avifenc', '-q', '82', '-s', '6', '-y', '444', '-j', '2', tmp.name, str(avif)], check=True, capture_output=True)
         for target in (webp, avif):
             manifest['files'].append({'name': target.name, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
                                       'capturePNGHash': hashlib.sha256(src.read_bytes()).hexdigest()})

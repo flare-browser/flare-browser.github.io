@@ -147,7 +147,10 @@ const windows = () =>
       return { id, layer, x, y, w, h }
     })
     .filter((w) => w.w > 200 && w.h > 150)
-const main = () => windows().filter((w) => w.layer === 0).sort((a, b) => b.w * b.h - a.w * a.h)[0]
+const main = () =>
+  windows()
+    .filter((w) => w.layer === 0)
+    .sort((a, b) => b.w * b.h - a.w * a.h)[0]
 let shots = 0
 function shoot(name, mode = 'main', before = []) {
   const file = path.join(out, `${name}.png`)
@@ -240,9 +243,7 @@ try {
     send('capture-overlay-close')
     await delay(800)
   }
-  for (const [name, section] of [
-    ['library-spaces', 'spaces'],
-  ]) {
+  for (const [name, section] of [['library-spaces', 'spaces']]) {
     if (!want(name)) continue
     // The Library opens inside the window, over the page.
     await ui({ operation: 'showLibrary', name: section })

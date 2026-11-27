@@ -1,7 +1,8 @@
-// Records one app window, and nothing else on the screen, to a movie file.
+// Records one app's windows, and nothing else on the screen, to a movie file.
 //   record-window <pid> <seconds> <out.mov>
-// ScreenCaptureKit's desktop-independent window filter captures only that window's pixels, even when other windows
-// overlap it. Prints "recording" once frames are being written. Needs Screen Recording permission.
+// The filter includes only that app's windows (so other apps never appear, even when they overlap), and the frame is
+// cropped to the app's main window. Overlays the app draws in their own windows, such as Peek and the command bar,
+// are recorded too. Prints "recording" once frames are being written. Needs Screen Recording permission.
 import Foundation
 import AppKit
 import ScreenCaptureKit
@@ -27,14 +28,20 @@ final class Delegate: NSObject, SCRecordingOutputDelegate {
 Task {
     do {
         let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-        guard let window = content.windows
-            .filter({ $0.owningApplication?.processID == pid && $0.windowLayer == 0 })
-            .max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }) else {
+        let own = content.windows.filter { $0.owningApplication?.processID == pid }
+        guard let window = own
+            .filter({ $0.windowLayer == 0 })
+            .max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }),
+              let display = content.displays.first(where: { $0.frame.intersects(window.frame) }) ?? content.displays.first else {
             FileHandle.standardError.write("no window for pid \(pid)\n".data(using: .utf8)!)
             exit(1)
         }
-        let filter = SCContentFilter(desktopIndependentWindow: window)
+        // Every window of the app, including ones it opens later on top (Peek), but no other app's.
+        guard let app = window.owningApplication else { exit(1) }
+        let filter = SCContentFilter(display: display, including: [app], exceptingWindows: [])
         let config = SCStreamConfiguration()
+        config.sourceRect = CGRect(x: window.frame.minX - display.frame.minX, y: window.frame.minY - display.frame.minY,
+                                   width: window.frame.width, height: window.frame.height)
         config.width = Int(window.frame.width * 2)
         config.height = Int(window.frame.height * 2)
         config.minimumFrameInterval = CMTime(value: 1, timescale: 30)
