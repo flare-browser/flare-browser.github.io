@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-/** A crimson seal pressed onto the hero frame, like the seal on a deed. */
+/** A mauve seal pressed onto the hero frame, like the seal on a deed. */
 export function Seal() {
   const ring = useId().replace(/:/g, '')
   return (
@@ -13,7 +13,7 @@ export function Seal() {
       <defs>
         <path id={ring} d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0" />
       </defs>
-      <circle cx="80" cy="80" r="76" fill="var(--crimson)" />
+      <circle cx="80" cy="80" r="76" fill="var(--accent)" />
       <circle
         cx="80"
         cy="80"

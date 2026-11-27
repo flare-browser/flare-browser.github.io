@@ -12,7 +12,7 @@
   body {
     margin: 0;
     overflow: hidden;
-    background: #4a0d16;
+    background: #26212a;
   }
   canvas {
     display: block;
@@ -22,10 +22,10 @@
 <script>
   const c = document.querySelector('canvas')
   const g = c.getContext('2d')
-  const PAPER = '#4a0d16',
+  const PAPER = '#26212a',
     INK = '#f4f1ea',
     SOFT = 'rgba(244,241,234,0.72)',
-    MARGIN = '#ff8a98'
+    MARGIN = '#d8b4c4'
   const clamp = (v) => Math.max(0, Math.min(1, v))
   const ease = (v) => 1 - Math.pow(1 - clamp(v), 3)
 
@@ -56,8 +56,8 @@
     const aw = h * (2400 / 1344)
     g.drawImage(arc, w - aw * at, 0, aw, h)
     const fade = g.createLinearGradient(w - aw * at, 0, w - aw * (at - 0.37), 0)
-    fade.addColorStop(0, '#4a0d16')
-    fade.addColorStop(1, 'rgba(74,13,22,0)')
+    fade.addColorStop(0, '#26212a')
+    fade.addColorStop(1, 'rgba(38,33,42,0)')
     g.fillStyle = fade
     g.fillRect(w - aw * at, 0, aw * 0.4, h)
     g.restore()

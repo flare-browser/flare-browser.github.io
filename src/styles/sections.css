@@ -5,7 +5,7 @@
 .band {
   margin-top: var(--s8);
   padding: var(--s7) 0 var(--s8);
-  background: var(--maroon);
+  background: var(--band);
   color: var(--on-dark);
 }
 .band + .doc-section {
@@ -80,10 +80,10 @@ h2.c-title {
   background: var(--card);
   box-shadow:
     0 1px 0 var(--rule),
-    0 40px 70px -48px rgb(43 7 12 / 0.6);
+    0 40px 70px -48px rgb(24 21 27 / 0.6);
 }
 .frame-dark .frame-media {
-  background: #3a0b13;
+  background: #1f1b22;
   box-shadow:
     0 0 0 1px rgb(244 241 234 / 0.12),
     0 50px 90px -40px rgb(0 0 0 / 0.6);
@@ -96,11 +96,11 @@ h2.c-title {
   position: absolute;
   width: 16px;
   height: 16px;
-  border: 0 solid var(--crimson);
+  border: 0 solid var(--accent);
   pointer-events: none;
 }
 .frame-dark .tick {
-  border-color: var(--pink);
+  border-color: var(--accent-soft);
 }
 .tick-tl {
   left: -8px;
@@ -124,26 +124,46 @@ h2.c-title {
 }
 .mark-box {
   position: absolute;
-  border: 1px solid var(--crimson);
+  border: 1px solid rgb(125 80 100 / 0.55);
+  border-radius: 6px;
   pointer-events: none;
+  /* Quiet at rest so the capture reads on its own; hovering the figure shows what is where. */
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.frame-media:hover .mark-box,
+.frame-media:focus-within .mark-box {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .mark-box {
+    opacity: 1;
+    transform: none;
+  }
 }
 .frame-dark .mark-box {
-  border-color: var(--pink);
+  border-color: var(--accent-soft);
 }
 .mark-label {
   position: absolute;
-  left: -1px;
-  bottom: calc(100% + 4px);
-  padding: 2px 6px;
-  background: var(--crimson-fill);
-  color: var(--paper);
+  left: 6px;
+  top: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(26 23 28 / 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--on-dark);
   font: 10.5px/1.4 var(--font-mono);
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
 .frame-dark .mark-label {
-  background: var(--pink);
-  color: var(--deep);
+  background: var(--accent-soft);
+  color: var(--band-deep);
 }
 .frame figcaption {
   margin-top: var(--s3);
@@ -153,13 +173,13 @@ h2.c-title {
   color: var(--ink-soft);
 }
 .frame figcaption span {
-  color: var(--crimson);
+  color: var(--accent);
 }
 .on-dark .frame figcaption {
   color: var(--on-dark-soft);
 }
 .on-dark .frame figcaption span {
-  color: var(--pink);
+  color: var(--accent-soft);
 }
 .figure-narrow {
   max-width: 640px;
@@ -207,7 +227,7 @@ h2.c-title {
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--maroon);
+  background: var(--band);
   color: var(--on-dark);
 }
 .hero-missing {
@@ -246,7 +266,7 @@ h2.c-title {
   line-height: 0.92;
   letter-spacing: -0.04em;
   max-width: 10.5ch;
-  text-shadow: 0 2px 30px rgb(43 7 12 / 0.55);
+  text-shadow: 0 2px 30px rgb(24 21 27 / 0.55);
 }
 .hero h1 span {
   display: inline-block;
@@ -308,7 +328,7 @@ h2.c-title {
   width: clamp(96px, 9vw, 132px);
   height: auto;
   transform: rotate(-12deg);
-  filter: drop-shadow(0 12px 18px rgb(43 7 12 / 0.45));
+  filter: drop-shadow(0 12px 18px rgb(24 21 27 / 0.45));
 }
 .seal-ring {
   font: 11.5px var(--font-mono);
@@ -326,7 +346,7 @@ h2.c-title {
   color: var(--ink-soft) !important;
 }
 .hero-figure figcaption span {
-  color: var(--crimson) !important;
+  color: var(--accent) !important;
 }
 @media (max-width: 900px) {
   .hero-actions {
@@ -390,12 +410,12 @@ h2.c-title {
     transform 0.2s;
 }
 .sources button:hover {
-  border-color: var(--crimson);
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 .sources button[aria-pressed='true'] {
-  border-color: var(--crimson);
-  background: var(--crimson-fill);
+  border-color: var(--accent);
+  background: var(--accent-fill);
   color: var(--paper);
 }
 .sources button {
@@ -496,14 +516,14 @@ h2.c-title {
   height: 360px;
   border-radius: 16px;
   background:
-    radial-gradient(120% 80% at 0% 100%, #8e1d2c 0%, transparent 60%),
-    linear-gradient(180deg, #4a0d16, #6c1621);
+    radial-gradient(120% 80% at 0% 100%, #5b4f5f 0%, transparent 60%),
+    linear-gradient(180deg, #26212a, #3a3340);
   color: var(--on-dark);
   font:
     14px/1.3 -apple-system,
     BlinkMacSystemFont,
     var(--font-text);
-  box-shadow: 0 30px 60px -30px rgb(43 7 12 / 0.7);
+  box-shadow: 0 30px 60px -30px rgb(24 21 27 / 0.7);
   overflow: hidden;
   transition:
     transform 0.45s var(--spring),
@@ -513,7 +533,7 @@ h2.c-title {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 2px dashed rgb(255 138 152 / 0.7);
+  border: 2px dashed rgb(216 180 196 / 0.7);
   border-radius: 12px;
   opacity: 0;
   pointer-events: none;
@@ -525,7 +545,7 @@ h2.c-title {
 .import-space.over {
   transform: scale(1.025);
   box-shadow:
-    0 0 0 3px var(--pink),
+    0 0 0 3px var(--accent-soft),
     0 40px 70px -30px rgb(179 18 46 / 0.8);
 }
 .import-space.over::after {
@@ -605,7 +625,7 @@ h2.c-title {
   width: 20px;
   height: 20px;
   fill: none;
-  stroke: var(--pink);
+  stroke: var(--accent-soft);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -770,8 +790,8 @@ details[open] > summary .import-chevron {
   height: 44px;
   border-radius: 12px;
   background: var(--card);
-  border: 1px solid var(--crimson);
-  box-shadow: 0 18px 30px -12px rgb(43 7 12 / 0.6);
+  border: 1px solid var(--accent);
+  box-shadow: 0 18px 30px -12px rgb(24 21 27 / 0.6);
   pointer-events: none;
   rotate: -6deg;
   transform: translate(-100px, -100px);
@@ -784,7 +804,7 @@ details[open] > summary .import-chevron {
   width: 24px;
   height: 24px;
   pointer-events: none;
-  filter: drop-shadow(0 8px 10px rgb(43 7 12 / 0.5));
+  filter: drop-shadow(0 8px 10px rgb(24 21 27 / 0.5));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -884,13 +904,13 @@ details[open] > summary .import-chevron {
 }
 .tab .mark {
   font: 12px var(--font-mono);
-  color: var(--crimson);
+  color: var(--accent);
   vertical-align: 0.4em;
   margin-right: 6px;
 }
 .tab[aria-selected='true'] {
   color: var(--ink);
-  border-top-color: var(--crimson);
+  border-top-color: var(--accent);
 }
 .tab:hover {
   color: var(--ink);
@@ -926,8 +946,8 @@ details[open] > summary .import-chevron {
   background: var(--card);
   padding: var(--s5) var(--s5) calc(var(--s5) + var(--tooth));
   font: 14px/1.55 var(--font-mono);
-  box-shadow: 0 30px 50px -36px rgb(43 7 12 / 0.55);
-  border-top: 6px solid var(--crimson);
+  box-shadow: 0 30px 50px -36px rgb(24 21 27 / 0.55);
+  border-top: 6px solid var(--accent);
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
     calc(2 * var(--tooth)) 100%;
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
@@ -979,7 +999,7 @@ details[open] > summary .import-chevron {
   font-size: 16px;
 }
 .receipt-total dd {
-  color: var(--crimson);
+  color: var(--accent);
 }
 .ink-receipt {
   margin-top: var(--s2);
@@ -1011,12 +1031,12 @@ details[open] > summary .import-chevron {
 .build-steps {
   margin: 0;
   padding: var(--s4) var(--s5);
-  background: var(--deep);
+  background: var(--band-deep);
   color: var(--on-dark);
   overflow-x: auto;
   font-size: 14px;
   line-height: 1.8;
-  border-left: 3px solid var(--crimson);
+  border-left: 3px solid var(--accent);
 }
 .arrow-link {
   font-weight: 500;
@@ -1027,11 +1047,11 @@ details[open] > summary .import-chevron {
 
 /* ---------- Film ---------- */
 .film-frame .frame-media {
-  background: var(--deep);
+  background: var(--band-deep);
 }
 .film-frame video {
   aspect-ratio: 1280 / 900;
-  background: var(--deep);
+  background: var(--band-deep);
 }
 
 /* ---------- FAQ ---------- */
@@ -1056,7 +1076,7 @@ details[open] > summary .import-chevron {
 .faq summary::after {
   content: '+' / '';
   font-family: var(--font-mono);
-  color: var(--crimson);
+  color: var(--accent);
 }
 .faq details[open] summary::after {
   content: '−' / '';
@@ -1116,16 +1136,16 @@ details[open] > summary .import-chevron {
 }
 .viewport-presets button[aria-pressed='true'],
 .sample-panel-tabs button[aria-pressed='true'] {
-  background: var(--maroon);
+  background: var(--band);
   color: var(--paper);
-  border-color: var(--maroon);
+  border-color: var(--band);
 }
 .viewport-presets button[aria-pressed='true'] small {
   color: var(--rule);
 }
 .width-readout {
   margin-left: auto;
-  color: var(--crimson);
+  color: var(--accent);
 }
 .workbench-grid {
   display: grid;
@@ -1175,7 +1195,7 @@ details[open] > summary .import-chevron {
   width: 100%;
 }
 .sample-tools [role='alert'] {
-  color: var(--crimson);
+  color: var(--accent);
 }
 .sample-panel-tabs {
   display: flex;
@@ -1243,7 +1263,7 @@ details[open] > summary .import-chevron {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background: var(--deep);
+  background: var(--band-deep);
 }
 .loop-toggle {
   position: absolute;
@@ -1257,11 +1277,11 @@ details[open] > summary .import-chevron {
   display: grid;
   place-items: center;
   background: rgb(244 241 234 / 0.92);
-  color: var(--deep);
+  color: var(--band-deep);
   cursor: pointer;
 }
 .loop-toggle:hover {
-  background: var(--pink);
+  background: var(--accent-soft);
 }
 main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   margin-top: 0;
@@ -1290,7 +1310,7 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   left: var(--x);
   width: 2px;
   margin-left: -1px;
-  background: var(--crimson-fill);
+  background: var(--accent-fill);
   pointer-events: none;
 }
 .compare-knob {
@@ -1302,18 +1322,18 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--crimson-fill);
+  background: var(--accent-fill);
   color: var(--paper);
   font: 16px/1 var(--font-mono);
   letter-spacing: 2px;
   transform: translate(-50%, -50%);
-  box-shadow: 0 6px 18px rgb(43 7 12 / 0.4);
+  box-shadow: 0 6px 18px rgb(24 21 27 / 0.4);
 }
 .compare-tag {
   position: absolute;
   top: 12px;
   padding: 3px 8px;
-  background: var(--deep);
+  background: var(--band-deep);
   color: var(--paper);
   font: 11px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
@@ -1325,7 +1345,7 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
 }
 .compare-tag-after {
   right: 12px;
-  background: var(--crimson-fill);
+  background: var(--accent-fill);
 }
 .compare input {
   position: absolute;
@@ -1337,6 +1357,6 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   cursor: ew-resize;
 }
 .compare:has(input:focus-visible) .compare-knob {
-  outline: 3px solid var(--pink);
+  outline: 3px solid var(--accent-soft);
   outline-offset: 3px;
 }

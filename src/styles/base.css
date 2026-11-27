@@ -31,14 +31,14 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover {
-  text-decoration-color: var(--crimson);
+  text-decoration-color: var(--accent);
 }
 :focus-visible {
-  outline: 2px solid var(--crimson);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .on-dark :focus-visible {
-  outline-color: var(--pink);
+  outline-color: var(--accent-soft);
 }
 h1,
 h2,
@@ -103,10 +103,10 @@ kbd {
   text-transform: uppercase;
 }
 .row .mark {
-  color: var(--crimson);
+  color: var(--accent);
 }
 .on-dark .row .mark {
-  color: var(--pink);
+  color: var(--accent-soft);
 }
 .row .fill {
   flex: 1 1 40px;
@@ -139,8 +139,8 @@ kbd {
     border-color 0.2s;
 }
 .button:hover {
-  background: var(--crimson-fill);
-  border-color: var(--crimson);
+  background: var(--accent-fill);
+  border-color: var(--accent);
   color: var(--paper);
 }
 .button-ghost {
@@ -150,12 +150,12 @@ kbd {
 .on-dark .button {
   background: var(--paper);
   border-color: var(--paper);
-  color: var(--maroon);
+  color: var(--band);
 }
 .on-dark .button:hover {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: var(--deep);
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--band-deep);
 }
 .on-dark .button-ghost {
   background: transparent;
@@ -170,7 +170,7 @@ kbd {
 
 /* Header */
 .site-header {
-  background: var(--maroon);
+  background: var(--band);
   color: var(--on-dark);
 }
 .header-inner {
@@ -209,7 +209,7 @@ kbd {
 .header-nav a[aria-current='page'] {
   color: var(--on-dark);
   text-decoration: underline;
-  text-decoration-color: var(--pink);
+  text-decoration-color: var(--accent-soft);
 }
 .theme-toggle {
   display: grid;
@@ -250,7 +250,7 @@ kbd {
     flex-direction: column;
     align-items: flex-start;
     padding: var(--s5) var(--s4);
-    background: var(--deep);
+    background: var(--band-deep);
   }
   .header-nav.is-open {
     display: flex;
@@ -262,7 +262,7 @@ kbd {
   position: relative;
   overflow: hidden;
   margin-top: var(--s8);
-  background: var(--deep);
+  background: var(--band-deep);
   color: var(--on-dark);
   padding: var(--s7) 0 var(--s7);
 }
@@ -320,7 +320,7 @@ kbd {
 }
 .signature span:last-child {
   display: block;
-  color: var(--pink);
+  color: var(--accent-soft);
 }
 .footer-build {
   font: 12px/1.5 var(--font-mono);
@@ -336,7 +336,7 @@ kbd {
   display: grid;
   place-items: center;
   padding: var(--s4);
-  background: rgb(43 7 12 / 0.6);
+  background: rgb(24 21 27 / 0.6);
 }
 .modal {
   position: relative;
@@ -347,8 +347,8 @@ kbd {
   gap: var(--s4);
   padding: var(--s6) var(--s5) var(--s5);
   background: var(--paper);
-  border-top: 6px solid var(--crimson);
-  box-shadow: 0 30px 60px -30px rgb(43 7 12 / 0.6);
+  border-top: 6px solid var(--accent);
+  box-shadow: 0 30px 60px -30px rgb(24 21 27 / 0.6);
 }
 .modal h2 {
   font-size: 36px;
@@ -389,7 +389,7 @@ kbd {
 .install-tag {
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--crimson-fill);
+  background: var(--accent-fill);
   color: #fff;
   font: 11px/1.5 var(--font-mono);
   letter-spacing: 0.04em;

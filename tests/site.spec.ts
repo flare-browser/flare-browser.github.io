@@ -490,7 +490,7 @@ test('playground: dragging a tab onto a page splits it, up to four panes', async
   await dragTo(page, tab(page, 'radio'), panes(page).nth(0), 0.06, 0.5)
   await expect(panes(page)).toHaveCount(4)
   await expect(pg(page).locator('[aria-live]')).toHaveText('Four panes is the limit.')
-  await pg(page).getByRole('button', { name: 'Reset' }).click()
+  await pg(page).getByRole('button', { name: 'Start fresh' }).click()
   await expect(panes(page)).toHaveCount(2)
 })
 test('playground: a drop away from the edges splits to the right, as in the app', async ({
@@ -578,27 +578,24 @@ test('playground fits phone widths and its tabs stay reachable', async ({ page }
   }
 })
 
-// ---------- The guided tour, the slider and the import demo ----------
-test('playground tour walks through five things and ends with a download', async ({ page }) => {
+// ---------- The sandbox hints, the slider and the import demo ----------
+test('playground is a sandbox: hints point at things without counting progress', async ({
+  page,
+}) => {
   await page.goto('./')
-  const tour = pg(page).locator('.pg-tour')
-  await expect(tour).toContainText('Try 1 of 5.')
+  const hints = pg(page).getByRole('list', { name: 'Things to find' })
+  await expect(hints.getByRole('listitem')).toHaveCount(5)
+  await expect(pg(page)).not.toContainText(/Try \d of \d|That's the tour/)
+  // Hovering a hint lights up where it lives; leaving lets it go.
+  await hints.getByText('Boost restyles a page').hover()
+  await expect(pg(page).locator('.pg-window')).toHaveClass(/pg-goal-boost/)
+  await page.mouse.move(0, 0)
+  await expect(pg(page).locator('.pg-window')).not.toHaveClass(/pg-goal-/)
+  // Doing things leaves the hints exactly as they were: nothing to finish.
   await pane(page, 'On Type').getByRole('link', { name: 'field notes' }).click()
-  await expect(tour).toContainText('Try 2 of 5.')
-  await pane(page, 'Launch Log')
-    .getByRole('link', { name: 'photo board' })
-    .click({ modifiers: ['Shift'] })
-  await page.keyboard.press('Escape')
-  await expect(tour).toContainText('Try 3 of 5.')
-  await pg(page)
-    .getByRole('button', { name: 'Open Night Radio beside the current page' })
-    .dispatchEvent('click')
-  await expect(tour).toContainText('Try 4 of 5.')
   await pg(page).getByRole('button', { name: 'Boost' }).click()
-  await pg(page).getByRole('button', { name: 'Studio space' }).click()
-  await expect(tour).toContainText("That's the tour.")
-  await tour.getByRole('button', { name: 'Download for Mac' }).click()
-  await expect(page.getByRole('dialog', { name: 'Flare download' })).toBeVisible()
+  await expect(hints.getByRole('listitem')).toHaveCount(5)
+  await expect(pg(page).locator('.is-done, .is-now')).toHaveCount(0)
 })
 test('the Boost slider compares before and after', async ({ page }) => {
   await page.goto('./')
@@ -610,7 +607,7 @@ test('the Boost slider compares before and after', async ({ page }) => {
 test('import demo turns each browser into a Space you can swipe to', async ({ page }) => {
   await page.goto('./')
   const space = page.locator('#move .import-space')
-  await expect(space).toContainText('Nothing yet')
+  await expect(space).toContainText('Just Home, for now.')
   await expect(page.locator('#move .import-behind')).toContainText('Passwords')
   await page.locator('#move').getByRole('button', { name: 'Safari' }).click()
   const safari = space.getByRole('region', { name: 'Safari Bookmarks' })
@@ -631,7 +628,7 @@ test('import demo turns each browser into a Space you can swipe to', async ({ pa
   await expect(safari).toHaveAttribute('aria-hidden', 'false')
   // Picking it again takes it back out.
   await page.locator('#move').getByRole('button', { name: 'Safari' }).click()
-  await expect(space).toContainText('Nothing yet')
+  await expect(space).toContainText('Just Home, for now.')
 })
 test('a browser dragged onto the sidebar is imported', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Dragging a browser is a pointer gesture; phones tap')
@@ -721,7 +718,7 @@ test('the theme switch cycles and is remembered', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(23, 13, 15)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 23)')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   if (!(await toggle.isVisible()))
@@ -732,8 +729,8 @@ test('the theme switch cycles and is remembered', async ({ page }) => {
 test('dark Mac setting turns the paper sections dark but keeps the bands', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('./')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(23, 13, 15)')
-  await expect(page.locator('#film')).toHaveCSS('background-color', 'rgb(74, 13, 22)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 23)')
+  await expect(page.locator('#film')).toHaveCSS('background-color', 'rgb(38, 33, 42)')
 })
 test('each built page has its own title, address and link-preview image', async ({ request }) => {
   test.skip(!process.env.FLARE_TEST_PRODUCTION, 'Per-page HTML only exists in the build')

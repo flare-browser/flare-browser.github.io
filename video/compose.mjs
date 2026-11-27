@@ -86,7 +86,7 @@ await browser.close()
 const raw = path.join(root, 'reference/flare-current/Flare-session.mp4')
 const inputs = ['-y', '-v', 'error', '-i', raw]
 for (let i = 0; i < captions.length; i++) inputs.push('-i', path.join(directory, `header-${i}.png`))
-let filter = '[0:v]pad=1920:1350:0:150:color=0x4a0d16[v0];'
+let filter = '[0:v]pad=1920:1350:0:150:color=0x26212a[v0];'
 captions.forEach(([, from, to], i) => {
   filter += `[v${i}][${i + 1}:v]overlay=0:0:enable='between(t,${from},${to})'[v${i + 1}];`
 })

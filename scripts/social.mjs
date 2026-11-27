@@ -56,7 +56,7 @@ for (const c of cards) {
     @font-face{font-family:Mono;src:url(${font('jetbrains-mono-400')})}
     *{margin:0;box-sizing:border-box}
     body{width:1200px;height:630px;overflow:hidden;color:#f4f1ea;font-family:Display;
-      background:radial-gradient(80% 90% at 100% 100%,#8e1d2c,transparent 60%),#4a0d16}
+      background:radial-gradient(80% 90% at 100% 100%,#5b4f5f,transparent 60%),#26212a}
     .top{position:absolute;left:64px;top:56px;right:64px;display:flex;align-items:center;gap:14px;
       font:15px Mono;letter-spacing:.08em;text-transform:uppercase;color:rgb(244 241 234/.74)}
     .top img{width:40px;height:40px;border-radius:24%}
@@ -69,7 +69,7 @@ for (const c of cards) {
     kbd{display:grid;place-items:center;width:120px;height:120px;border-radius:22px;
       font:54px Mono;color:#f4f1ea;background:rgb(244 241 234/.08);
       box-shadow:inset 0 0 0 1.5px rgb(244 241 234/.35),0 10px 0 rgb(0 0 0/.25)}
-    kbd:last-child{background:#b3122e;box-shadow:inset 0 0 0 1.5px #ff8a98,0 10px 0 #2b070c}
+    kbd:last-child{background:#7d5064;box-shadow:inset 0 0 0 1.5px #d8b4c4,0 10px 0 #18151b}
   </style><div class="top"><img src="${icon}"><b>Flare</b><span>${c.kicker}</span></div>
   <h1>${c.title}</h1>${art}`)
   await card.evaluate(() => document.fonts.ready)

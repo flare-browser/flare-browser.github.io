@@ -1,9 +1,9 @@
 """Render a photograph as a square-dot halftone in the Flare palette.
 
-usage: halftone.py SRC OUT --width 2400 --height 1200 --cell 9 --bg #2b070c [--focus x,y] [--gamma 1.4]
+usage: halftone.py SRC OUT --width 2400 --height 1200 --cell 9 --bg #18151b [--focus x,y] [--gamma 1.4]
 
-Each cell's dot is a square whose side follows the cell's brightness. Colour runs from crimson (dim) through
-pink to paper (bright) over a flat maroon ground. Output is lossy WebP.
+Each cell's dot is a square whose side follows the cell's brightness. Colour runs from the mauve accent (dim) through
+soft mauve to paper (bright) over a flat graphite ground. Output is lossy WebP.
 """
 import argparse, subprocess
 import numpy as np
@@ -19,7 +19,7 @@ def main():
     a.add_argument('src'); a.add_argument('out')
     a.add_argument('--width', type=int, default=2400); a.add_argument('--height', type=int, default=1200)
     a.add_argument('--cell', type=int, default=9)
-    a.add_argument('--bg', default='#2b070c')
+    a.add_argument('--bg', default='#18151b')
     a.add_argument('--focus', default='0.5,0.5', help='crop centre as fractions of the source')
     a.add_argument('--gamma', type=float, default=1.3)
     a.add_argument('--floor', type=float, default=0.06, help='brightness below this draws nothing')
@@ -48,9 +48,9 @@ def main():
     cell = np.clip(s / np.maximum(area, 1), 0, 1) ** (1 / o.gamma)
     cell = np.clip((cell - o.floor) / (1 - o.floor), 0, 1)
 
-    crimson, pink, paper, bg = hexrgb('#b3122e'), hexrgb('#ff8a98'), hexrgb('#f4f1ea'), hexrgb(o.bg)
+    accent, soft, paper, bg = hexrgb('#7d5064'), hexrgb('#d8b4c4'), hexrgb('#f4f1ea'), hexrgb(o.bg)
     t = cell[..., None]
-    colour = np.where(t < 0.5, crimson + (pink - crimson) * (t / 0.5), pink + (paper - pink) * ((t - 0.5) / 0.5))
+    colour = np.where(t < 0.5, accent + (soft - accent) * (t / 0.5), soft + (paper - soft) * ((t - 0.5) / 0.5))
 
     # Per-pixel square dots, centred in each cell, side = cell * sqrt(brightness).
     H, W = rows * o.cell, cols * o.cell

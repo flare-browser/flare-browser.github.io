@@ -303,8 +303,8 @@ try {
 .vector-header-container,.vector-column-start,.vector-column-end,.vector-page-toolbar,#siteNotice,.mw-footer-container,.vector-sticky-header{display:none!important}
 .mw-content-container,.mw-body{max-width:44rem!important;margin:0 auto!important;float:none!important}
 .mw-body{font:19px/1.65 Georgia,serif!important;color:#1a1416!important}
-h1,h2,h3{font-family:Georgia,serif!important;color:#4a0d16!important;border:0!important}
-a{color:#b3122e!important}`,
+h1,h2,h3{font-family:Georgia,serif!important;color:#26212a!important;border:0!important}
+a{color:#7d5064!important}`,
   })
   child.stdin.write('layout ' + JSON.stringify({ operation: 'listBoosts', window }) + '\n')
   await send('Page.reload', {}, wiki)

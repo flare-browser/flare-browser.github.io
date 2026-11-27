@@ -27,7 +27,7 @@ const library: Record<Source, { space: string; folders: Folder[] }> = {
       {
         name: 'Reading List',
         pages: [
-          { title: 'How to read a paper', tint: '#b3122e' },
+          { title: 'How to read a paper', tint: '#7d5064' },
           { title: 'Astronomy Picture of the Day', tint: '#0b3d91' },
         ],
       },
@@ -286,7 +286,7 @@ export function Move() {
       <div className="import-demo">
         <div>
           <p className="import-ask">
-            Tap a browser, or drag it onto the sidebar. Then swipe between your Spaces.
+            Tap or drag any browser in. Each one becomes a Space you can swipe to.
           </p>
           <ul className="sources" aria-label="Browsers you can import from">
             {importSources.map((source) => (
@@ -381,9 +381,9 @@ export function Move() {
                       </svg>
                     </span>
                     <span className="import-empty">
-                      {dropping ? 'Let go to bring it in.' : 'Nothing yet.'}
+                      {dropping ? 'Let go to bring it in.' : 'Just Home, for now.'}
                     </span>
-                    <small>Choose a browser and its bookmarks land here as a new Space.</small>
+                    <small>Browsers you bring in become Spaces beside it.</small>
                   </div>
                 ) : (
                   <ul className="import-overview">

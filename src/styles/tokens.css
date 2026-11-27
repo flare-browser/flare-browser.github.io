@@ -13,22 +13,22 @@
 :root {
   --paper: #f4f1ea;
   --paper-deep: #ebe4da;
-  --ink: #1a1416;
-  --ink-soft: #5a4e50;
+  --ink: #1a171c;
+  --ink-soft: #57505a;
   --rule: #dcd3cb;
   --card: #fffdf9;
   --card-plain: #fff;
-  /* Fills behind light text stay deep crimson in both themes; --crimson itself lightens in dark mode. */
-  --crimson-fill: #b3122e;
-  /* The page colour, which the maroon bands don't reset, for things that blend into the page. */
+  /* Fills behind light text stay deep mauve in both themes; --accent itself lightens in dark mode. */
+  --accent-fill: #7d5064;
+  /* The page colour, which the graphite bands don't reset, for things that blend into the page. */
   --page: #f4f1ea;
-  --maroon: #4a0d16;
-  --deep: #2b070c;
-  --crimson: #b3122e;
-  --pink: #ff8a98;
+  --band: #26212a;
+  --band-deep: #18151b;
+  --accent: #7d5064;
+  --accent-soft: #d8b4c4;
   --on-dark: #f4f1ea;
   --on-dark-soft: rgb(244 241 234 / 0.74);
-  --margin: var(--crimson);
+  --margin: var(--accent);
   --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-text: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -45,31 +45,31 @@
 }
 
 /* Dark mode: the paper sections turn to ink. Dark bands, the header and the footer already sit on
-   maroon, so they keep the light tokens. Follows the Mac's setting unless the visitor picks one. */
+   graphite, so they keep the light tokens. Follows the Mac's setting unless the visitor picks one. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #170d0f;
-    --paper-deep: #211215;
+    --paper: #141217;
+    --paper-deep: #1c1a20;
     --ink: #f2ebe6;
-    --ink-soft: #bcabab;
-    --rule: #3d2b2e;
-    --card: #221518;
-    --card-plain: #2a1a1d;
-    --crimson: #ef4d67;
-    --page: #170d0f;
+    --ink-soft: #b4adb6;
+    --rule: #36313a;
+    --card: #1f1c23;
+    --card-plain: #27232b;
+    --accent: #d2a5b8;
+    --page: #141217;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #170d0f;
-  --paper-deep: #211215;
+  --paper: #141217;
+  --paper-deep: #1c1a20;
   --ink: #f2ebe6;
-  --ink-soft: #bcabab;
-  --rule: #3d2b2e;
-  --card: #221518;
-  --card-plain: #2a1a1d;
-  --crimson: #ef4d67;
-  --page: #170d0f;
+  --ink-soft: #b4adb6;
+  --rule: #36313a;
+  --card: #1f1c23;
+  --card-plain: #27232b;
+  --accent: #d2a5b8;
+  --page: #141217;
   color-scheme: dark;
 }
 .on-dark,
@@ -77,10 +77,10 @@
 .theme-preview {
   --paper: #f4f1ea;
   --paper-deep: #ebe4da;
-  --ink: #1a1416;
-  --ink-soft: #5a4e50;
+  --ink: #1a171c;
+  --ink-soft: #57505a;
   --rule: #dcd3cb;
   --card: #fffdf9;
   --card-plain: #fff;
-  --crimson: #b3122e;
+  --accent: #7d5064;
 }

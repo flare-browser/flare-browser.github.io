@@ -62,8 +62,8 @@ export function Hero() {
               <Ticks />
             </Playground>
             <figcaption>
-              <span>Fig. 1</span> · Try it. A hands-on sketch with made-up sites; the real app is
-              below.
+              <span>Fig. 1</span> · A sandbox with made-up sites. Click, drag and wander; the real
+              app is below.
             </figcaption>
           </figure>
           <Seal />

@@ -38,7 +38,7 @@ export function Picture({ fig, priority = false }: { fig: FigureData; priority?:
   )
 }
 
-/** A native capture in the shared frame: white mat, crimson corner ticks, overlay marks, mono caption. */
+/** A native capture in the shared frame: white mat, accent corner ticks, overlay marks, mono caption. */
 export function Figure({
   fig,
   n,

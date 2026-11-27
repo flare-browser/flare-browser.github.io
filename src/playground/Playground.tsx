@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { MAX_PANES, edgeAt, insert, leaf, leaves, remove, resize } from './layout'
 import type { Edge, Node, Split } from './layout'
-import { useDownload } from '../download'
 import { pages } from './pages'
 import { Board, Launch, Notes, Radio, Type } from './sites'
 import type { PageId } from './pages'
@@ -21,14 +20,14 @@ type Drag = { tab: string; x: number; y: number; moved: boolean; over?: Over }
 
 const names: Record<SpaceKey, string> = { H: 'Home', L: 'Launch', S: 'Studio' }
 
-/** The guided tour: five things to try, in order. Each step ends when the viewer does it. */
-type Goal = 'link' | 'peek' | 'split' | 'boost' | 'space'
-const GOALS: [Goal, string, string][] = [
-  ['link', 'Follow a link', 'Click an underlined link inside a page. It opens in the same pane.'],
-  ['peek', 'Peek', 'Shift-click a link to Peek without leaving the page.'],
-  ['split', 'Split', 'Drag a tab from the sidebar onto a page to put the two side by side.'],
-  ['boost', 'Boost', 'Press Boost in the toolbar to restyle this page with a Site Style.'],
-  ['space', 'Spaces', 'Switch Spaces from the bottom of the sidebar, or with ⌃1 to ⌃9.'],
+/** Things there are to find, in no order and with nothing to finish. Hovering one lights up where it lives. */
+type Hint = 'link' | 'peek' | 'split' | 'boost' | 'space'
+const HINTS: [Hint, string][] = [
+  ['link', 'Links open in place'],
+  ['peek', 'Shift-click to Peek'],
+  ['split', 'Drag a tab onto a page to split'],
+  ['boost', 'Boost restyles a page'],
+  ['space', 'Spaces live at the bottom, or ⌃1–⌃3'],
 ]
 const LIMIT = 'Four panes is the limit.'
 
@@ -116,10 +115,7 @@ export function Playground({ children }: { children?: ReactNode }) {
   const [drag, setDrag] = useState<Drag | null>(null)
   const [sidebar, setSidebar] = useState(true)
   const [said, say] = useState('')
-  const [tried, setTried] = useState<Goal[]>([])
-  const done = (g: Goal) => setTried((t) => (t.includes(g) ? t : [...t, g]))
-  const goal = GOALS.find(([g]) => !tried.includes(g))
-  const download = useDownload()
+  const [hint, setHint] = useState<Hint | null>(null)
   const dragRef = useRef<Drag | null>(null)
   const suppressClick = useRef(false)
   const space = spaces[key]
@@ -146,7 +142,6 @@ export function Playground({ children }: { children?: ReactNode }) {
     if (typeof next === 'string') return say(next)
     const count = leaves(groupOf(next, source)?.root ?? leaf(source)).length
     put(next, `${title(source)} split ${edge}. ${count} panes.`)
-    done('split')
   }
 
   function openBeside(id: string) {
@@ -169,7 +164,6 @@ export function Playground({ children }: { children?: ReactNode }) {
       t.id === id ? { ...t, page, back: [...t.back, t.page], fwd: [] } : t,
     )
     put({ ...space, tabs, selected: id }, `${pages[page].title} loaded in this pane.`)
-    done('link')
   }
 
   function history(step: -1 | 1) {
@@ -256,7 +250,6 @@ export function Playground({ children }: { children?: ReactNode }) {
     if (event.shiftKey) {
       setPeek(page)
       say(`Peeking at ${pages[page].title}. Escape closes it.`)
-      done('peek')
     } else navigate(id, page)
   }
   function linkPress(event: ReactPointerEvent) {
@@ -267,7 +260,6 @@ export function Playground({ children }: { children?: ReactNode }) {
       suppressClick.current = true
       window.setTimeout(() => (suppressClick.current = false), 1500)
       setPeek(link.dataset.go as PageId)
-      done('peek')
     }, 450)
   }
   const cancelPress = () => window.clearTimeout(press.current)
@@ -287,8 +279,7 @@ export function Playground({ children }: { children?: ReactNode }) {
     setBoosted([])
     setPeek(null)
     setSidebar(true)
-    setTried([])
-    say('Playground reset.')
+    say('Started fresh.')
   }
 
   const boostedHere = boosted.includes(selected.page)
@@ -297,7 +288,6 @@ export function Playground({ children }: { children?: ReactNode }) {
       boostedHere ? boosted.filter((p) => p !== selected.page) : [...boosted, selected.page],
     )
     say(`Boost ${boostedHere ? 'off' : 'on'} for ${pages[selected.page].host}.`)
-    if (!boostedHere) done('boost')
   }
 
   function renderNode(node: Node): ReactNode {
@@ -460,7 +450,7 @@ export function Playground({ children }: { children?: ReactNode }) {
     <div className="pg">
       <div className="pg-stage">
         <div
-          className={`pg-window pg-space-${key}${goal ? ` pg-goal-${goal[0]}` : ''}${sidebar ? '' : ' no-sidebar'}${drag?.moved ? ' is-dragging' : ''}${paneIds.length === 1 ? ' is-single' : ''}`}
+          className={`pg-window pg-space-${key}${hint ? ` pg-goal-${hint}` : ''}${sidebar ? '' : ' no-sidebar'}${drag?.moved ? ' is-dragging' : ''}${paneIds.length === 1 ? ' is-single' : ''}`}
         >
           <div className="pg-sidebar" aria-label={`${space.name} space`} role="region">
             <div className="pg-lights" aria-hidden="true">
@@ -483,7 +473,6 @@ export function Playground({ children }: { children?: ReactNode }) {
                     setKey(k)
                     setPeek(null)
                     say(`${names[k]} space.`)
-                    if (k !== key) done('space')
                   }}
                 >
                   {k}
@@ -592,36 +581,15 @@ export function Playground({ children }: { children?: ReactNode }) {
         </div>
       )}
       <div className="pg-controls">
-        <div className="pg-tour">
-          <ol className="pg-steps" aria-label={`Tour: ${tried.length} of ${GOALS.length} tried`}>
-            {GOALS.map(([g, name]) => (
-              <li
-                key={g}
-                className={tried.includes(g) ? 'is-done' : g === goal?.[0] ? 'is-now' : ''}
-              >
-                {name}
-                {tried.includes(g) && <span className="visually-hidden"> (done)</span>}
-              </li>
-            ))}
-          </ol>
-          {goal ? (
-            <p className="pg-tour-text">
-              <b>
-                Try {GOALS.indexOf(goal) + 1} of {GOALS.length}.
-              </b>{' '}
-              {goal[2]}
-            </p>
-          ) : (
-            <p className="pg-tour-text is-finished">
-              <b>That's the tour.</b> The real app does all of this with real websites.{' '}
-              <button type="button" className="pg-finish" onClick={download}>
-                Download for Mac
-              </button>
-            </p>
-          )}
-        </div>
+        <ul className="pg-hints" aria-label="Things to find">
+          {HINTS.map(([h, text]) => (
+            <li key={h} onPointerEnter={() => setHint(h)} onPointerLeave={() => setHint(null)}>
+              {text}
+            </li>
+          ))}
+        </ul>
         <button type="button" className="pg-reset" onClick={reset}>
-          Reset
+          Start fresh
         </button>
       </div>
       <p className="visually-hidden" aria-live="polite">

@@ -16,7 +16,7 @@ kbd {
   margin-top: var(--s8);
   padding: var(--s7) 0 var(--s8);
   background:
-    radial-gradient(70% 90% at 50% 120%, rgb(179 18 46 / 0.55), transparent 70%), var(--maroon);
+    radial-gradient(70% 90% at 50% 120%, rgb(179 18 46 / 0.55), transparent 70%), var(--band);
   color: var(--on-dark);
 }
 .get-body {
@@ -60,7 +60,7 @@ kbd {
   border-radius: 999px;
 }
 .get-stats b {
-  color: var(--pink);
+  color: var(--accent-soft);
   font-weight: 400;
 }
 .get-note {
@@ -79,13 +79,13 @@ main:has(> .get:last-child) + .site-footer {
   gap: var(--s2);
   margin: var(--s5) 0;
   padding: var(--s4) var(--s5);
-  border-left: 3px solid var(--crimson);
-  background: color-mix(in srgb, var(--crimson) 7%, transparent);
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
   border-radius: 0 8px 8px 0;
 }
 .arc-note-head {
   font: 12px/1.4 var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--crimson);
+  color: var(--accent);
 }

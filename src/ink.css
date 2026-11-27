@@ -57,7 +57,7 @@
   margin-right: 30px;
 }
 .ink-note-light {
-  --ink-color: var(--pink);
+  --ink-color: var(--accent-soft);
 }
 @keyframes ink-stroke {
   from {

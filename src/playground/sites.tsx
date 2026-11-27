@@ -133,9 +133,9 @@ export function Board() {
           <figcaption>Text block</figcaption>
         </figure>
         <figure className="board-swatch">
-          <span style={{ background: '#4a0d16' }}></span>
-          <span style={{ background: '#b3122e' }}></span>
-          <span style={{ background: '#ff8a98' }}></span>
+          <span style={{ background: '#26212a' }}></span>
+          <span style={{ background: '#7d5064' }}></span>
+          <span style={{ background: '#d8b4c4' }}></span>
           <span style={{ background: '#f4f1ea' }}></span>
           <figcaption>Palette</figcaption>
         </figure>
