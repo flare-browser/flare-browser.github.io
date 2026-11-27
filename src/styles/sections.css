@@ -139,12 +139,6 @@ h2.c-title {
   opacity: 1;
   transform: none;
 }
-@media (hover: none) {
-  .mark-box {
-    opacity: 1;
-    transform: none;
-  }
-}
 .frame-dark .mark-box {
   border-color: var(--accent-soft);
 }
