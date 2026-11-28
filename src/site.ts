@@ -73,10 +73,10 @@ export const figures = {
     'Four websites in one Flare window: SpaceX, Teenage Engineering, the Wikipedia article on Typography, and Are.na.',
     'Split view, four panes',
     [
-      { x: 19.7, y: 5, w: 38.6, h: 45, label: 'PANE 1' },
-      { x: 60, y: 5, w: 38.9, h: 45, label: 'PANE 2' },
-      { x: 19.7, y: 52.8, w: 38.6, h: 45.1, label: 'PANE 3' },
-      { x: 60, y: 52.8, w: 38.9, h: 45.1, label: 'PANE 4' },
+      { x: 19, y: 4.8, w: 40, h: 46.8, label: 'PANE 1' },
+      { x: 59.4, y: 4.8, w: 40.1, h: 46.8, label: 'PANE 2' },
+      { x: 19, y: 52.4, w: 40, h: 46.8, label: 'PANE 3' },
+      { x: 59.4, y: 52.4, w: 40.1, h: 46.8, label: 'PANE 4' },
     ],
   ),
   peek: fig(

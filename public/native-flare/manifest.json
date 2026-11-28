@@ -1,114 +1,114 @@
 {
-  "capturedAt": "2026-11-27T19:27:37.864282+00:00",
+  "capturedAt": "2026-11-28T08:47:04.345301+00:00",
   "flareVersion": "1.0.0",
   "captureType": "Flare window captures (screencapture -l) of real websites, in a throwaway profile.",
   "userDataUsed": false,
   "files": [
     {
       "name": "split4.webp",
-      "sha256": "f63cd48d11aa9407414667a3bea405dc609932bfc732f08addf823a6d1013256",
-      "capturePNGHash": "57691cf6f7fedd551175a3ef34bd96ddbd180c2bf67e4649408363ee256f2f18"
+      "sha256": "e1bdc46c100405efe70f4c724257b5b2d498c341c2c6626f6f92635f2ba0fa40",
+      "capturePNGHash": "ac515fb56729c5b1d715db8873391f1e78ba5af4c117631e9287a8745675f8d9"
     },
     {
       "name": "split4.avif",
-      "sha256": "b20196b7065929a492fc80521d90ae54159444718284c1b13576905129c777a8",
-      "capturePNGHash": "57691cf6f7fedd551175a3ef34bd96ddbd180c2bf67e4649408363ee256f2f18"
+      "sha256": "34e026ad50e0a52d6657628bed262adcbb73959275d1ff09560383302fb21a75",
+      "capturePNGHash": "ac515fb56729c5b1d715db8873391f1e78ba5af4c117631e9287a8745675f8d9"
     },
     {
       "name": "split4-1280.webp",
-      "sha256": "8462564a4c93f269e4a16335cd5aec36e65079877108517563dacec4be732ea7",
-      "capturePNGHash": "57691cf6f7fedd551175a3ef34bd96ddbd180c2bf67e4649408363ee256f2f18"
+      "sha256": "32f57a22dedbecd427a5d13cbad9baf8364c57b1cfcd71740ca7813f34339e08",
+      "capturePNGHash": "ac515fb56729c5b1d715db8873391f1e78ba5af4c117631e9287a8745675f8d9"
     },
     {
       "name": "split4-1280.avif",
-      "sha256": "bce18e2f9fdc87819e6fdb13008e23d7728a6f1ac586297cefd033c63655ee56",
-      "capturePNGHash": "57691cf6f7fedd551175a3ef34bd96ddbd180c2bf67e4649408363ee256f2f18"
+      "sha256": "2e2286d5394e732e11a030607162865540ad2bcef3f8f45279fbc379c0564026",
+      "capturePNGHash": "ac515fb56729c5b1d715db8873391f1e78ba5af4c117631e9287a8745675f8d9"
     },
     {
       "name": "peek.webp",
-      "sha256": "159531a47d1d84c51d75f68a61020f29d846f40316b43be159ff2960f0797f2b",
-      "capturePNGHash": "08ce7e1917a1339793300e0a9dc3cb6195ec94c52ffdd2ca6bb8d717008142fe"
+      "sha256": "0d046af8759c45af6053d765b9ea9186b1783cdd168a57514d3780d1c24f0587",
+      "capturePNGHash": "aca910084499b07f0c2723a274a641c71d30712e0471e1db0db8bdd4de385d2b"
     },
     {
       "name": "peek.avif",
-      "sha256": "c3fdc429c54d09bef86e3a7c1c72072864562f7be9d9fb7be0f6f360acd96afc",
-      "capturePNGHash": "08ce7e1917a1339793300e0a9dc3cb6195ec94c52ffdd2ca6bb8d717008142fe"
+      "sha256": "c42056181373b43b1a912bd5777f16a7d4ad25a3aac2127dbe807e0d8d3344ef",
+      "capturePNGHash": "aca910084499b07f0c2723a274a641c71d30712e0471e1db0db8bdd4de385d2b"
     },
     {
       "name": "peek-1280.webp",
-      "sha256": "c43e7d4d502fbd3544bb932fa9be830f491fe1a841d377033bc67b77bc2e8b22",
-      "capturePNGHash": "08ce7e1917a1339793300e0a9dc3cb6195ec94c52ffdd2ca6bb8d717008142fe"
+      "sha256": "f3a5d22ad40a5a94fcba079bcf656aa43faa07eb3f65e57bf5a2d9fe792aa049",
+      "capturePNGHash": "aca910084499b07f0c2723a274a641c71d30712e0471e1db0db8bdd4de385d2b"
     },
     {
       "name": "peek-1280.avif",
-      "sha256": "9686db88bdbff1afbbf82b2487a71e1acf9fea8d693cabc708d39ae5e5c70905",
-      "capturePNGHash": "08ce7e1917a1339793300e0a9dc3cb6195ec94c52ffdd2ca6bb8d717008142fe"
+      "sha256": "ffb231d6f49d7893feaca516f0af2bbeeeb902f9ffad6f109597c8b85e5a6cef",
+      "capturePNGHash": "aca910084499b07f0c2723a274a641c71d30712e0471e1db0db8bdd4de385d2b"
     },
     {
       "name": "wiki-before.webp",
-      "sha256": "945b39026795bebbb6644cae86cb50070ba9934565aa8a3c27c6da9e092aeca6",
-      "capturePNGHash": "db0344aca680fcbb4fb6d73cecaa71efb8d37b02c1d7d488323659eb57fe55b0"
+      "sha256": "9d31b6f6085dcfac2c54993f5bc0389eac97d6b78ba7f92d46a352cd23ef6ab8",
+      "capturePNGHash": "eec2badd747392d8467c59db0b85559d4baba849f02362555ffa1ab58ea5edd3"
     },
     {
       "name": "wiki-before.avif",
-      "sha256": "69a8b3d0182b592d29906eacaf9c1450c39bed6649d0b34d25fc793633773805",
-      "capturePNGHash": "db0344aca680fcbb4fb6d73cecaa71efb8d37b02c1d7d488323659eb57fe55b0"
+      "sha256": "a282419e5ede2e9631ce7694ce23b998586ca2d8c8f01b116d56fb457f0bc641",
+      "capturePNGHash": "eec2badd747392d8467c59db0b85559d4baba849f02362555ffa1ab58ea5edd3"
     },
     {
       "name": "wiki-before-1280.webp",
-      "sha256": "ba716cf8ca30f12013fd19c4ca3a252d07182e7ec528847272fb15b6c834f3bf",
-      "capturePNGHash": "db0344aca680fcbb4fb6d73cecaa71efb8d37b02c1d7d488323659eb57fe55b0"
+      "sha256": "239efa2e3c364ab3d3a821568f32b05f492ffc3dabd5ca71dbd695499a800738",
+      "capturePNGHash": "eec2badd747392d8467c59db0b85559d4baba849f02362555ffa1ab58ea5edd3"
     },
     {
       "name": "wiki-before-1280.avif",
-      "sha256": "870dac931e03524714be1cadace4b2a2eda777041f643328aedf5dc38039bfcd",
-      "capturePNGHash": "db0344aca680fcbb4fb6d73cecaa71efb8d37b02c1d7d488323659eb57fe55b0"
+      "sha256": "bb8cdcfc4119273338cb110df2018e8471d05f3c59337dcae8f1067ab88d181b",
+      "capturePNGHash": "eec2badd747392d8467c59db0b85559d4baba849f02362555ffa1ab58ea5edd3"
     },
     {
       "name": "wiki-after.webp",
-      "sha256": "be27edd8d3eed01ebe67d8eb9257ec643087806fcf69405c448c769a5f2d6671",
-      "capturePNGHash": "5e5e5773d88b3021b26bfb5fd53420fa172b64869888fb90a85c4d8ec6d98116"
+      "sha256": "bade6b5768ad28c91b3efa662da0a078a5c47e749675c6106b7003f8f6836ec1",
+      "capturePNGHash": "88299f1016d2d6a5e68de0c5a226bf62acd99e90753ebf480189881ac004be8b"
     },
     {
       "name": "wiki-after.avif",
-      "sha256": "ef1c70b9db5843b13ef7cbf2b00a0f31d1cbe0881b3b38c5d5def63d9f9f3eb2",
-      "capturePNGHash": "5e5e5773d88b3021b26bfb5fd53420fa172b64869888fb90a85c4d8ec6d98116"
+      "sha256": "a98a1735b0dd374793050322a95e3d1819d87315a51b9b0d81217b87c56b5ac1",
+      "capturePNGHash": "88299f1016d2d6a5e68de0c5a226bf62acd99e90753ebf480189881ac004be8b"
     },
     {
       "name": "wiki-after-1280.webp",
-      "sha256": "7f0093e45a90a4365df28266d6a544ff2a84e09b0d23dd25954a9dff09a00793",
-      "capturePNGHash": "5e5e5773d88b3021b26bfb5fd53420fa172b64869888fb90a85c4d8ec6d98116"
+      "sha256": "cc84aacd34fafd64ad545668a6db7c6e7390865b8f3832e053a0bd354cba3b32",
+      "capturePNGHash": "88299f1016d2d6a5e68de0c5a226bf62acd99e90753ebf480189881ac004be8b"
     },
     {
       "name": "wiki-after-1280.avif",
-      "sha256": "7f31492fc61e75e1438ebcb581ad66ab43f11750452598e8edd3ff06d1530a80",
-      "capturePNGHash": "5e5e5773d88b3021b26bfb5fd53420fa172b64869888fb90a85c4d8ec6d98116"
+      "sha256": "6a6f4eb5d50bc2a33d7a69765bbac15406f94a0b647d4f9d609e200bf1ca04a8",
+      "capturePNGHash": "88299f1016d2d6a5e68de0c5a226bf62acd99e90753ebf480189881ac004be8b"
     },
     {
       "name": "developer.webp",
-      "sha256": "3c99f2974939ea69a0fecd35a1ce6927e286f02ab1a2265d44c7a13815ed436a",
-      "capturePNGHash": "2cd490bdae0d139cac55a1f937309a72a75fa4f58bb44680ce619e7b3fe55923"
+      "sha256": "244ba1a18b24dc2d64cdbcc3787cf785cebdf7f920068729aaf9aff098196cda",
+      "capturePNGHash": "81e9749d33ca435a21ac305f894e3528ac2fae73d028099986c6057875153f23"
     },
     {
       "name": "developer.avif",
-      "sha256": "ea06071a6ddbedc928ab871716fcddabadf8956d2496e15dba8b206470daf30b",
-      "capturePNGHash": "2cd490bdae0d139cac55a1f937309a72a75fa4f58bb44680ce619e7b3fe55923"
+      "sha256": "a8279a7ccc4919a1c83d20e863e1bc0ec5fe446f24272979c87e2975b3adf674",
+      "capturePNGHash": "81e9749d33ca435a21ac305f894e3528ac2fae73d028099986c6057875153f23"
     },
     {
       "name": "developer-1280.webp",
-      "sha256": "3f37103b9fded5d5bdef98b7a02d8f5315c09ef13f375a1b4b363b02a238e2cc",
-      "capturePNGHash": "2cd490bdae0d139cac55a1f937309a72a75fa4f58bb44680ce619e7b3fe55923"
+      "sha256": "00c5f9bd06d513ea5b66c692ba48c904f17aff6fac3dfda5b9caed76d38cd886",
+      "capturePNGHash": "81e9749d33ca435a21ac305f894e3528ac2fae73d028099986c6057875153f23"
     },
     {
       "name": "developer-1280.avif",
-      "sha256": "f96ef753932c9b71788fe8fecbb579cef8f0e38178acbd3681e3bb41db54a30b",
-      "capturePNGHash": "2cd490bdae0d139cac55a1f937309a72a75fa4f58bb44680ce619e7b3fe55923"
+      "sha256": "3e4619dc07c5d2dfec45d97ca77332bc2dcafd066c8b5997424444ca60b2b83c",
+      "capturePNGHash": "81e9749d33ca435a21ac305f894e3528ac2fae73d028099986c6057875153f23"
     }
   ],
   "driverSHA256": "df753a09d1ac7b90ece6040f053de01cd7069a639814a40caf0ea514b53717eb",
   "recording": {
-    "nativeSHA256": "99fa64dc93461f11148276dbe177efdeea8f64b981e2588d6aca9d0477630af2",
-    "deliveredSHA256": "c4b0a37ecbb35956f3d35f7a0055410560d04c4d72026fd4a070de5ede11da38",
+    "nativeSHA256": "86b872a8419f56db560a25f8f4aeb15fcdaa730cdbc3f00d7a41f4743508eb5d",
+    "deliveredSHA256": "89e1a74611ef25ad8a1dcbd9f4151cf3cdbd1bd07c0ef07764b8a25036933ff7",
     "path": "media/Flare-film.mp4",
     "nativeSeconds": 30,
     "duration": 36
