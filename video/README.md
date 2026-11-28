@@ -4,7 +4,7 @@ The stills and the film are captures of a real Flare build loading real public w
 
 ## Reproduce
 
-From this repository, after `Tools/build-chromium.sh` in the flare-browser repository checked out beside it (`../flare-browser`):
+From this repository, after `Tools/build-app.sh` in the flare-browser repository checked out beside it (`../flare-browser`):
 
 ```sh
 python3 -m venv /tmp/flare-video-tools

@@ -2,7 +2,7 @@
 //
 //   node scripts/package-flare.mjs [path/to/Flare.app]
 //
-// Default app: ../flare-browser/build/Flare.app (made by Tools/package-chromium-preview.py in the flare-browser repository,
+// Default app: ../flare-browser/build/Flare.app (made by Tools/package-app.py in the flare-browser repository,
 // checked out beside this one).
 // Writes:
 //   release/Flare-<version>-macOS-arm64.zip (+ .sha256)  upload to the GitHub release v<version> of flare-browser/flare

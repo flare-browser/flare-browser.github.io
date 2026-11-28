@@ -9,7 +9,7 @@ type Page = { title: string; tint: string }
 type Folder = { name: string; pages: Page[] }
 
 /**
- * A sketch of what Flare's importer (`Sources/Engine/BrowserImporter.swift`) makes: each browser becomes one Space
+ * A sketch of what Flare's importer (`Sources/Models/BrowserImporter.swift`) makes: each browser becomes one Space
  * named "<browser> Bookmarks", with its top-level bookmark folders pinned inside. The pages are examples.
  */
 const library: Record<Source, { space: string; folders: Folder[] }> = {

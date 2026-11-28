@@ -237,7 +237,7 @@ export default function DeveloperPage() {
           </p>
           <div className="build-wrap" data-ink-region>
             <pre className="build-steps">
-              <code>{`./Tools/fetch-chromium.sh\nexport CEF_ROOT="$PWD/build/dependencies/cef_binary_…_macosarm64"\n./Tools/build-chromium.sh`}</code>
+              <code>{`./Tools/fetch-chromium.sh\nexport CEF_ROOT="$PWD/build/dependencies/cef_binary_…_macosarm64"\n./Tools/build-app.sh`}</code>
             </pre>
             <InkNote text="fork it." target=".build-steps" className="ink-build" bend={-20} />
           </div>

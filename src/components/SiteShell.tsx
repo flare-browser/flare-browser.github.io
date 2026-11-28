@@ -251,7 +251,7 @@ export function DownloadDialog({ onClose }: { onClose: () => void }) {
       </div>
       <details>
         <summary>Build it yourself</summary>
-        <pre>{`./Tools/fetch-chromium.sh\nexport CEF_ROOT="$PWD/build/dependencies/cef_binary_…"\n./Tools/build-chromium.sh`}</pre>
+        <pre>{`./Tools/fetch-chromium.sh\nexport CEF_ROOT="$PWD/build/dependencies/cef_binary_…"\n./Tools/build-app.sh`}</pre>
         <p>
           Needs Apple's Command Line Tools, CMake, Python 3 and ripgrep. The README has the details.
         </p>

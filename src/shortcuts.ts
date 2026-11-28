@@ -1,7 +1,7 @@
 /**
- * Every default shortcut in Flare, taken from its main menu (`shell/engine.mm`, `installWithSidebar`) and the command
- * bar and link rules (`Sources/App/CommandTextField.swift`, `Sources/Core/PeekRules.swift`). Every menu shortcut can be
- * changed in Help ▸ Keyboard Shortcuts (`shell/ShortcutsPanel.swift`).
+ * Every default shortcut in Flare, taken from its main menu (`App/Host/Main.mm`, `installWithSidebar`) and the command
+ * bar and link rules (`Sources/UI/CommandTextField.swift`, `Sources/Core/PeekRules.swift`). Every menu shortcut can be
+ * changed in Help ▸ Keyboard Shortcuts (`App/Settings/ShortcutsPanel.swift`).
  * `keys` uses the Mac symbols. Alternatives are split by ` / `, and ranges of digits use ` to `.
  */
 export type Shortcut = { keys: string; does: string; note?: string }

@@ -1,7 +1,7 @@
 # Flare website
 
 The site for [Flare](https://github.com/flare-browser/flare), published at https://flare-browser.github.io/ by this
-repository's GitHub Pages workflow. Every product claim comes from the Flare source (`shell/`, `Sources/` in the
+repository's GitHub Pages workflow. Every product claim comes from the Flare source (`App/`, `Sources/` in the
 flare-browser repository). Scripts that drive or package the app expect that repository checked out beside this one,
 at `../flare-browser`.
 
@@ -22,13 +22,13 @@ npm run lint
 npm run format:check
 ```
 
-The test server serves the generated files the way Pages does. `scripts/build-routes.mjs` writes the physical developer route, `.nojekyll`, sitemap and error document. The browser itself is built by `Tools/build-chromium.sh` in the flare-browser repository.
+The test server serves the generated files the way Pages does. `scripts/build-routes.mjs` writes the physical developer route, `.nojekyll`, sitemap and error document. The browser itself is built by `Tools/build-app.sh` in the flare-browser repository.
 
 ## Native media and downloads
 
 Read `video/README.md` before refreshing screenshots or the film. `public/native-flare/manifest.json` lists the published stills and their hashes.
 
-To package a Flare release (after `Tools/package-chromium-preview.py` in `../flare-browser` has made `build/Flare.app` there):
+To package a Flare release (after `Tools/package-app.py` in `../flare-browser` has made `build/Flare.app` there):
 
 ```sh
 npm run package:flare            # or: node scripts/package-flare.mjs /path/to/Flare.app

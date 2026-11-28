@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url'
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const build =
-  process.env.FLARE_CHROMIUM_BUILD_DIR || path.join(site, '../flare-browser/build/flare-chromium')
-const binary = path.join(build, 'Release/FlareChromium.app/Contents/MacOS/FlareChromium')
+  process.env.FLARE_BUILD_DIR || process.env.FLARE_CHROMIUM_BUILD_DIR || path.join(site, '../flare-browser/build/flare-chromium')
+const binary = path.join(build, 'Release/Flare.app/Contents/MacOS/Flare')
 const out = path.join(site, 'reference/flare-current')
 const film = process.argv.includes('--film')
 const local = process.env.FLARE_SITE_URL || 'http://127.0.0.1:4173/'
@@ -152,7 +152,7 @@ const settled = (s) =>
 let shot = 0
 // Peek draws in its own window over the page, with a behind-window blur that a window capture shows as a flat dark
 // fill. `peek` captures both windows and puts the page back behind the card, blurred and shaded the way Peek does it
-// (shell/Peek.mm: the blur covers the page fully under a 0.34 shade). Window captures only, so nothing else on the
+// (App/Host/Peek.mm: the blur covers the page fully under a 0.34 shade). Window captures only, so nothing else on the
 // screen can get in.
 async function capture(name, peek = false) {
   await delay(800)
@@ -176,7 +176,7 @@ async function capture(name, peek = false) {
 page = Image.open(${JSON.stringify(file)}).convert('RGBA')
 card = Image.open(${JSON.stringify(card)}).convert('RGBA').resize(page.size)
 k = page.width / 1280
-# shell/Peek.mm geometry for a 1280x800 window: card 78% wide and centred, 11.75 pt from the top, 12.5 from the bottom,
+# App/Host/Peek.mm geometry for a 1280x800 window: card 78% wide and centred, 11.75 pt from the top, 12.5 from the bottom,
 # radius 8.25; 33 pt round buttons beside it, 10 pt apart; shadow 0.5 opacity, 36 pt radius, 12 pt down.
 w = round(1280 * 0.78); x = round((1280 - w) / 2); top = 11.75; h = 800 - 11.75 - 12.5
 bx = x + w + max(4, (1280 - x - w - 33) / 2)
