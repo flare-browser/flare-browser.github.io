@@ -262,10 +262,6 @@ const tools = [
     'Chromium DevTools for any page (⌥⌘I), and the console straight from the Developer Mode bar.',
   ],
   [
-    'Page captures',
-    "Capture what's on screen, or the whole page as a tall portrait at a fixed width.",
-  ],
-  [
     'Inspect Element',
     'On localhost pages the Developer Mode bar opens the inspector on what you click.',
   ],

@@ -4,7 +4,7 @@
 //
 // Like capture-flare.mjs: drives Flare through its test control pipe (--flare-test-controls) with the mock keychain and a
 // temp data folder, so no personal data is involved. Each still is a 2x window capture (screencapture -l) written to
-// reference/flare-current/features/<name>.png; overlays drawn in their own windows (the command bar, the capture
+// reference/flare-current/features/<name>.png; overlays drawn in their own windows (the command bar
 // overlay) are captured as the on-screen rectangle of Flare's window instead, with Flare frontmost.
 // `video/export-native-assets.py --features` turns them into the published webp files.
 import { execFileSync, spawn } from 'node:child_process'
@@ -235,13 +235,6 @@ try {
     shoot('find')
     send('find close')
     await delay(500)
-  }
-  if (want('capture')) {
-    send('capture-overlay')
-    await delay(2000)
-    shoot('capture', 'composite')
-    send('capture-overlay-close')
-    await delay(800)
   }
   for (const [name, section] of [['library-spaces', 'spaces']]) {
     if (!want(name)) continue

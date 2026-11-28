@@ -59,16 +59,6 @@ const tiles: Tile[] = [
     zoom: 2.4,
   },
   {
-    id: 'capture',
-    title: 'Screenshots built in',
-    body: 'Drag over part of a page, or take the visible area or the whole page.',
-    alt: 'The capture bar over a page: drag to capture, Visible, Full Page, Portrait and Cancel.',
-    width: 2560,
-    height: 1600,
-    focus: '58% 0%',
-    zoom: 2.1,
-  },
-  {
     id: 'quick',
     title: 'Quick Window',
     body: '⌥⌘N opens a small window for one quick look.',
@@ -105,6 +95,7 @@ const tiles: Tile[] = [
     height: 1600,
     focus: '74% 58%',
     zoom: 1.9,
+    size: 'wide',
   },
   {
     id: 'settings',

@@ -44,7 +44,6 @@ export const shortcutGroups: ShortcutGroup[] = [
       { keys: '⌘F', does: 'Find in page' },
       { keys: '⌘G / ⇧⌘G', does: 'Next or previous match' },
       { keys: '⌘E', does: 'Find the selected text' },
-      { keys: '⇧⌘2', does: 'Capture part of the page' },
       { keys: '⇧⌘S', does: 'Save the page' },
       { keys: '⌘P', does: 'Print' },
       { keys: '⌘+ / ⌘- / ⌘0', does: 'Zoom in, out, or back to normal' },
