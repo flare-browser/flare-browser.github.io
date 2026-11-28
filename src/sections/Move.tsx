@@ -27,7 +27,7 @@ const library: Record<Source, { space: string; folders: Folder[] }> = {
       {
         name: 'Reading List',
         pages: [
-          { title: 'How to read a paper', tint: '#7d5064' },
+          { title: 'How to read a paper', tint: '#c43d1b' },
           { title: 'Astronomy Picture of the Day', tint: '#0b3d91' },
         ],
       },

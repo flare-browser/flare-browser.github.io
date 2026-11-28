@@ -133,14 +133,12 @@ test('recording is playable and complete under the project base path', async ({ 
   expect(metadata.width).toBe(1920)
   expect(metadata.height).toBe(1350)
 })
-test('reduced motion completes handwriting and shows every revealed element', async ({ page }) => {
+test('reduced motion shows every revealed element, and the home page carries no handwriting', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
-  await expect(page.locator('.ink-note')).toHaveCount(2)
-  for (const note of await page.locator('.ink-note').all()) {
-    await expect(note).toHaveAttribute('data-ink-state', 'complete')
-    await expect(note.locator('.ink-words path').first()).toHaveCSS('animation-name', 'none')
-  }
+  await expect(page.locator('.ink-note')).toHaveCount(0)
   for (const el of await page.locator('[data-reveal]').all())
     await expect(el).toHaveCSS('opacity', '1')
   for (const word of await page.locator('#hero h1 span').all())
@@ -354,10 +352,6 @@ test('every product frame carries four corner ticks', async ({ page }) => {
   const frames = page.locator('main .frame')
   expect(await frames.count()).toBeGreaterThanOrEqual(4)
   for (const frame of await frames.all()) await expect(frame.locator('.tick')).toHaveCount(4)
-})
-test('the seal is present with a readable label', async ({ page }) => {
-  await page.goto('./')
-  await expect(page.getByRole('img', { name: /owned outright, not leased/i })).toBeVisible()
 })
 test('halftone photographs have dimensions and a NASA public-domain credit', async ({ page }) => {
   await page.goto('./')
@@ -579,23 +573,14 @@ test('playground fits phone widths and its tabs stay reachable', async ({ page }
 })
 
 // ---------- The sandbox hints, the slider and the import demo ----------
-test('playground is a sandbox: hints point at things without counting progress', async ({
-  page,
-}) => {
+test('playground is a sandbox: no hint list, no tour, nothing to finish', async ({ page }) => {
   await page.goto('./')
-  const hints = pg(page).getByRole('list', { name: 'Things to find' })
-  await expect(hints.getByRole('listitem')).toHaveCount(5)
+  await expect(pg(page).getByRole('list', { name: 'Things to find' })).toHaveCount(0)
   await expect(pg(page)).not.toContainText(/Try \d of \d|That's the tour/)
-  // Hovering a hint lights up where it lives; leaving lets it go.
-  await hints.getByText('Boost restyles a page').hover()
-  await expect(pg(page).locator('.pg-window')).toHaveClass(/pg-goal-boost/)
-  await page.mouse.move(0, 0)
-  await expect(pg(page).locator('.pg-window')).not.toHaveClass(/pg-goal-/)
-  // Doing things leaves the hints exactly as they were: nothing to finish.
   await pane(page, 'On Type').getByRole('link', { name: 'field notes' }).click()
   await pg(page).getByRole('button', { name: 'Boost' }).click()
-  await expect(hints.getByRole('listitem')).toHaveCount(5)
   await expect(pg(page).locator('.is-done, .is-now')).toHaveCount(0)
+  await expect(pg(page).getByRole('button', { name: 'Start fresh' })).toBeVisible()
 })
 test('the Boost slider compares before and after', async ({ page }) => {
   await page.goto('./')
@@ -718,7 +703,7 @@ test('the theme switch cycles and is remembered', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 23)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 17, 15)')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   if (!(await toggle.isVisible()))
@@ -729,8 +714,8 @@ test('the theme switch cycles and is remembered', async ({ page }) => {
 test('dark Mac setting turns the paper sections dark but keeps the bands', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('./')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 23)')
-  await expect(page.locator('#film')).toHaveCSS('background-color', 'rgb(38, 33, 42)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 17, 15)')
+  await expect(page.locator('#film')).toHaveCSS('background-color', 'rgb(34, 26, 23)')
 })
 test('each built page has its own title, address and link-preview image', async ({ request }) => {
   test.skip(!process.env.FLARE_TEST_PRODUCTION, 'Per-page HTML only exists in the build')
@@ -763,14 +748,14 @@ test('an odd answer from GitHub hides the numbers and keeps the page', async ({ 
 test('the atlas opens any real capture and wanders between them', async ({ page }) => {
   await page.goto('./')
   const atlas = page.locator('#atlas')
-  await expect(atlas.getByRole('listitem')).toHaveCount(9)
+  await expect(atlas.getByRole('listitem')).toHaveCount(6)
   await atlas.getByRole('button', { name: /One box for everything/ }).click()
   const viewer = page.locator('dialog.atlas-viewer')
   await expect(viewer).toBeVisible()
   await expect(viewer.locator('img')).toHaveAttribute('src', /features\/command-full\.webp$/)
-  await expect(viewer).toContainText('3 / 9')
+  await expect(viewer).toContainText('3 / 6')
   await page.keyboard.press('ArrowRight')
-  await expect(viewer).toContainText('4 / 9')
+  await expect(viewer).toContainText('4 / 6')
   await expect(viewer.locator('img')).toHaveAttribute('src', /features\/find-full\.webp$/)
   await page.keyboard.press('Escape')
   await expect(viewer).toBeHidden()

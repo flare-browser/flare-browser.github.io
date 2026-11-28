@@ -13,19 +13,19 @@
 :root {
   --paper: #f4f1ea;
   --paper-deep: #ebe4da;
-  --ink: #1a171c;
-  --ink-soft: #57505a;
+  --ink: #1b1614;
+  --ink-soft: #5c514b;
   --rule: #dcd3cb;
   --card: #fffdf9;
   --card-plain: #fff;
   /* Fills behind light text stay deep mauve in both themes; --accent itself lightens in dark mode. */
-  --accent-fill: #7d5064;
+  --accent-fill: #c43d1b;
   /* The page colour, which the graphite bands don't reset, for things that blend into the page. */
   --page: #f4f1ea;
-  --band: #26212a;
-  --band-deep: #18151b;
-  --accent: #7d5064;
-  --accent-soft: #d8b4c4;
+  --band: #221a17;
+  --band-deep: #161110;
+  --accent: #c43d1b;
+  --accent-soft: #ffb08a;
   --on-dark: #f4f1ea;
   --on-dark-soft: rgb(244 241 234 / 0.74);
   --margin: var(--accent);
@@ -48,28 +48,28 @@
    graphite, so they keep the light tokens. Follows the Mac's setting unless the visitor picks one. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #141217;
-    --paper-deep: #1c1a20;
+    --paper: #15110f;
+    --paper-deep: #1d1715;
     --ink: #f2ebe6;
-    --ink-soft: #b4adb6;
-    --rule: #36313a;
-    --card: #1f1c23;
-    --card-plain: #27232b;
-    --accent: #d2a5b8;
-    --page: #141217;
+    --ink-soft: #b8aca6;
+    --rule: #3a302b;
+    --card: #211a17;
+    --card-plain: #2a211d;
+    --accent: #ff8f63;
+    --page: #15110f;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #141217;
-  --paper-deep: #1c1a20;
+  --paper: #15110f;
+  --paper-deep: #1d1715;
   --ink: #f2ebe6;
-  --ink-soft: #b4adb6;
-  --rule: #36313a;
-  --card: #1f1c23;
-  --card-plain: #27232b;
-  --accent: #d2a5b8;
-  --page: #141217;
+  --ink-soft: #b8aca6;
+  --rule: #3a302b;
+  --card: #211a17;
+  --card-plain: #2a211d;
+  --accent: #ff8f63;
+  --page: #15110f;
   color-scheme: dark;
 }
 .on-dark,
@@ -77,10 +77,10 @@
 .theme-preview {
   --paper: #f4f1ea;
   --paper-deep: #ebe4da;
-  --ink: #1a171c;
-  --ink-soft: #57505a;
+  --ink: #1b1614;
+  --ink-soft: #5c514b;
   --rule: #dcd3cb;
   --card: #fffdf9;
   --card-plain: #fff;
-  --accent: #7d5064;
+  --accent: #c43d1b;
 }

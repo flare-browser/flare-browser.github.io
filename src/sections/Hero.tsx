@@ -1,7 +1,5 @@
 import { Ticks } from '../components/Figure'
 import { Icon } from '../components/Icon'
-import { InkNote } from '../components/InkNote'
-import { Seal } from '../components/Seal'
 import { useDownload } from '../download'
 import { asset, BRAND, photos, SOURCE, TAGLINE } from '../site'
 import { Playground } from '../playground/Playground'
@@ -46,30 +44,11 @@ export function Hero() {
                 View source
               </a>
             </div>
-            <ul className="hero-jump" aria-label="Jump to a feature">
-              {[
-                ['Split view', '#proof'],
-                ['Peek', '#proof'],
-                ['Site Styles', '#proof'],
-                ['Command bar', '#atlas'],
-                ['Import', '#move'],
-              ].map(([name, href]) => (
-                <li key={name}>
-                  <a href={href}>{name}</a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
       <div className="hero-stage">
         <div className="wrap hero-stage-inner" data-ink-region>
-          <InkNote
-            text="yours. not leased."
-            target=".seal"
-            className="ink-hero ink-note-right ink-note-light"
-            bend={-24}
-          />
           <figure className="frame frame-dark hero-figure pg-figure">
             <Playground>
               <Ticks />
@@ -79,7 +58,6 @@ export function Hero() {
               app is below.
             </figcaption>
           </figure>
-          <Seal />
           <p className="photo-credit hero-credit">{photos.arc.credit}</p>
         </div>
       </div>

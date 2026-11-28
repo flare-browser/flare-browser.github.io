@@ -32,7 +32,7 @@ type Spark = {
   size: number
   hue: number
 }
-const SPARK_COLORS = ['255,250,246', '255,232,236', '240,196,212', '216,180,196', '196,120,150']
+const SPARK_COLORS = ['255,252,240', '255,226,150', '255,170,90', '255,110,50', '226,60,28']
 
 export function Intro() {
   const [playing, setPlaying] = useState(shouldPlay)

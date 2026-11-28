@@ -1,4 +1,3 @@
-import { InkNote } from '../components/InkNote'
 import { Section } from '../components/Section'
 import { BRAND, SOURCE } from '../site'
 
@@ -66,12 +65,6 @@ export function Receipt() {
             </div>
           </dl>
         </div>
-        <InkNote
-          text="nothing. really."
-          target=".receipt-total dd"
-          className="ink-receipt"
-          bend={40}
-        />
       </div>
       <p className="lede">
         Every line links to its proof. {BRAND} still uses the network for the pages you visit, like

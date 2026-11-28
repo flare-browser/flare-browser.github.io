@@ -42,7 +42,7 @@
   stroke: #0b0a0d;
 }
 .intro-figure .intro-stick {
-  stroke: #3a2630;
+  stroke: #3a2a22;
 }
 /* The flame's light: a white-hot core in a wide rose glow. */
 .intro-glow {
@@ -57,11 +57,11 @@
   mix-blend-mode: screen;
   background: radial-gradient(
     circle,
-    rgb(255 252 250 / 1) 0,
-    rgb(255 232 238 / 0.95) 2.5%,
-    rgb(240 196 212 / 0.55) 9%,
-    rgb(216 180 196 / 0.22) 24%,
-    rgb(125 80 100 / 0.12) 42%,
+    rgb(255 252 240 / 1) 0,
+    rgb(255 220 150 / 0.95) 2.5%,
+    rgb(255 150 70 / 0.55) 9%,
+    rgb(240 90 40 / 0.25) 24%,
+    rgb(196 61 27 / 0.12) 42%,
     transparent 70%
   );
   will-change: transform, opacity;
@@ -77,8 +77,8 @@
   pointer-events: none;
   opacity: 0;
   box-shadow:
-    0 0 0 2px rgb(255 240 244 / 0.7),
-    0 0 40px 18px rgb(240 196 212 / 0.45);
+    0 0 0 2px rgb(255 236 214 / 0.75),
+    0 0 40px 18px rgb(255 140 70 / 0.45);
   will-change: transform, width, height;
 }
 .intro-sparks {

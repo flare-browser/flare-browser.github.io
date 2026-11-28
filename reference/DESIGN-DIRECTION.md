@@ -4,17 +4,17 @@ The site argues one idea: **The browser nobody can take away.** Every section is
 
 ## Look
 
-- Palette: maroon `#4a0d16`, deep maroon `#2b070c`, crimson `#b3122e`, pink `#ff8a98`, paper `#f4f1ea`, ink `#1a1416`. Tokens live in `src/styles/tokens.css`. No orange, no gradient washes. Dark bands (header, hero, film, download, footer) are flat maroon; the rest is paper. In dark mode the paper sections turn to ink (`#170d0f`) and the maroon bands stay as they are; the tokens are swapped in `tokens.css`, so use `--paper`, `--ink`, `--card` and `--rule` rather than fixed colours on paper sections.
+- Palette (flare): ember `#c43d1b` (accent), glow `#ffb08a` (accent on dark), dark-mode accent `#ff8f63`, band `#221a17`, deep band `#161110`, paper `#f4f1ea`, ink `#1b1614`. It matches the Flare app's default ember theme (`Sources/App/ThemeInheritance.swift`, `.sunset`). Tokens live in `src/styles/tokens.css`. No gradient washes apart from the intro's light. Dark bands (header, hero, film, download, footer) are flat warm black; the rest is paper. In dark mode the paper sections turn to `#15110f` and the bands stay as they are; the tokens are swapped in `tokens.css`, so use `--paper`, `--ink`, `--card` and `--rule` rather than fixed colours on paper sections.
 - Instrument Serif (display), Inter (text), JetBrains Mono (rows, captions, receipt, labels), self-hosted in `src/assets/fonts`.
 - **One pattern.** Every section opens with a mono row: `§n · LABEL ····· fact` (`.row`), followed by a 12-column grid with the title over 4 columns and the body over 8 (`src/components/Section.tsx`). Wide content goes in the full-width slot. Under 900px it stacks. The one exception is the closing download band (`src/sections/GetIt.tsx`), which is centred and keeps the mono row. Vary what sits under the grid (the dark Film band, the receipt, the import picker) rather than the row and grid themselves.
 - **Interactive sketches.** Besides the hero playground: the import picker (`Move.tsx`, items as `Sources/Core/BrowserImport.swift` reads them), the Boost before/after slider (`components/Compare.tsx`, two real captures). Each uses made-up pages, says it is a sketch, follows the app's rules and default shortcuts, and has a keyboard path.
 - **Short page.** Keep the home page to seven sections and one sentence of lede each. A new feature replaces one of the four tabs in §1 rather than adding a section; detail belongs on `/shortcuts`, `/changes` or the README.
 - **GitHub numbers.** The download band fetches stars and last-commit date from the GitHub API in the visitor's browser and shows nothing if that fails. Tests stub the request.
-- Frames: every picture sits in a `.frame` with four crimson corner ticks, a "Fig. n" mono caption and optional mark boxes (labelled rectangles placed in percent of the image, `marks` in `src/site.ts`). Pink ticks and labels on dark bands. No device mockups. The one HTML version of the browser is the hero playground (below), and it is labelled as a sketch.
+- Frames: every picture sits in a `.frame` with four ember corner ticks, a "Fig. n" mono caption and optional mark boxes (labelled rectangles placed in percent of the image, `marks` in `src/site.ts`). Glow ticks and labels on dark bands. No device mockups. The one HTML version of the browser is the hero playground (below), and it is labelled as a sketch.
 - Screenshots are native captures of real public websites (SpaceX, Teenage Engineering, Are.na, NASA APOD, Wikipedia) in a clean session.
-- Halftone photography: NASA public-domain launch photos rendered as square-dot halftones in crimson → pink → paper on maroon by `video/halftone.py`. Used for the hero arc, the playground's mock launch site and the footer plume. Each one carries its credit line (`photos` in `src/site.ts`). SpaceX's own Flickr photos are CC BY-NC, so don't use them.
+- Halftone photography: NASA public-domain launch photos rendered as square-dot halftones in ember → glow → paper on warm black (`#161110 → #c43d1b → #ffb08a → #f4f1ea`) by `video/halftone.py`. Used for the hero arc, the playground's mock launch site and the footer plume. Each one carries its credit line (`photos` in `src/site.ts`). SpaceX's own Flickr photos are CC BY-NC, so don't use them.
 - **The playground** (`src/playground/`) is the hero figure: an interactive sketch of the Flare window. Drag a tab onto a page edge to split (up to four panes, like the app), drag dividers, Shift-click or long-press a link to Peek, toggle a Boost, switch Spaces (H, L, S). It loads invented websites only (`pages.ts`, `sites.tsx`), never real brands, and its caption says it is a sketch built in HTML. Every drag has a button or keyboard alternative. Its behaviour must match the native rules in `Sources/`: a tab keeps its own page and history, a link loads in the pane it was clicked in (`BrowserTab.swift`), a split is one sidebar row and a tab outside it shows alone (`SidebarSplitRow.swift`), a drop away from a page's edges splits right (`SplitDropZone`), four panes at most, Shift-click Peeks and Peek's button opens a new tab (`PeekOverlay.swift`). If the app changes, change the sketch.
-- The seal (`src/components/Seal.tsx`, "Owned outright · Not leased · MIT license") stamps the hero figure. It appears once.
+- **Nothing decorative that says nothing.** The seal, the hero jump list, the playground's hint list and three atlas tiles were cut in the audit. Add an element only if it shows a feature or proves a claim.
 - The receipt in §3 is the signature element. Each row links to its proof. Remove a row if it can't be proven; don't soften it.
 - Footer: "Made in the open. Owned by you." with the build version and checksum in its row.
 
@@ -24,7 +24,7 @@ The Flare icon (glass F) comes from `reference/brand/flare-icon-source.png`, cro
 
 ## Handwriting
 
-There are exactly three notes: "yours. not leased." and "nothing. really." on the home page, and "fork it." on `/developers`. Each draws once. Reduced motion shows the finished stroke.
+There is one note: "fork it." on `/developers`. The home page has none. Each draws once. Reduced motion shows the finished stroke.
 
 ## Motion
 
@@ -32,7 +32,7 @@ There are exactly three notes: "yours. not leased." and "nothing. really." on th
 - Headline words settle in on load (600 ms or less).
 - `[data-reveal]` fades and rises 12px through CSS `animation-timeline: view()`. Without support, `useReveal` adds `.is-revealed` via IntersectionObserver.
 - Content is visible by default. Hidden start states exist only where an animation will end them.
-- The playground animates only in response to the viewer, plus a small nudging hint until the first interaction. Reduced motion turns its animations off.
+- The playground animates only in response to the viewer. Reduced motion turns its animations off.
 - Apart from the opening: no smooth-scroll hijacking, parallax, autoplaying video or custom cursor.
 
 ## Copy

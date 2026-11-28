@@ -59,24 +59,6 @@ const tiles: Tile[] = [
     zoom: 2.4,
   },
   {
-    id: 'quick',
-    title: 'Quick Window',
-    body: '⌥⌘N opens a small window for one quick look.',
-    alt: 'A Quick Window: one address field reading “Search or enter address”.',
-    width: 1120,
-    height: 840,
-    focus: '50% 40%',
-  },
-  {
-    id: 'shortcuts',
-    title: 'Your keys',
-    body: 'Change any menu shortcut, or give one a key.',
-    alt: 'The Keyboard Shortcuts window: Check for Updates, Settings, Set as Default Browser and more, each with a key or Add Shortcut.',
-    width: 1120,
-    height: 1200,
-    focus: '50% 0%',
-  },
-  {
     id: 'library-spaces',
     title: 'The Library',
     body: 'Spaces, downloads, media, Site Styles and archived tabs, in one window.',
@@ -96,16 +78,6 @@ const tiles: Tile[] = [
     focus: '74% 58%',
     zoom: 1.9,
     size: 'wide',
-  },
-  {
-    id: 'settings',
-    title: 'Nothing to sign in to',
-    body: 'Your card is drawn on your Mac. No account, no sync.',
-    alt: 'Settings, Account: a local identity card, and “Your data stays on this Mac. Flare has no account and no sync.”',
-    width: 1368,
-    height: 1300,
-    focus: '0% 20%',
-    zoom: 1.15,
   },
 ]
 

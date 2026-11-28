@@ -20,15 +20,6 @@ type Drag = { tab: string; x: number; y: number; moved: boolean; over?: Over }
 
 const names: Record<SpaceKey, string> = { H: 'Home', L: 'Launch', S: 'Studio' }
 
-/** Things there are to find, in no order and with nothing to finish. Hovering one lights up where it lives. */
-type Hint = 'link' | 'peek' | 'split' | 'boost' | 'space'
-const HINTS: [Hint, string][] = [
-  ['link', 'Links open in place'],
-  ['peek', 'Shift-click to Peek'],
-  ['split', 'Drag a tab onto a page to split'],
-  ['boost', 'Boost restyles a page'],
-  ['space', 'Spaces live at the bottom, or ⌃1–⌃3'],
-]
 const LIMIT = 'Four panes is the limit.'
 
 const tab = (id: string, page: PageId, pinned = false): Tab => ({
@@ -115,7 +106,6 @@ export function Playground({ children }: { children?: ReactNode }) {
   const [drag, setDrag] = useState<Drag | null>(null)
   const [sidebar, setSidebar] = useState(true)
   const [said, say] = useState('')
-  const [hint, setHint] = useState<Hint | null>(null)
   const dragRef = useRef<Drag | null>(null)
   const suppressClick = useRef(false)
   const space = spaces[key]
@@ -450,7 +440,7 @@ export function Playground({ children }: { children?: ReactNode }) {
     <div className="pg">
       <div className="pg-stage">
         <div
-          className={`pg-window pg-space-${key}${hint ? ` pg-goal-${hint}` : ''}${sidebar ? '' : ' no-sidebar'}${drag?.moved ? ' is-dragging' : ''}${paneIds.length === 1 ? ' is-single' : ''}`}
+          className={`pg-window pg-space-${key}${sidebar ? '' : ' no-sidebar'}${drag?.moved ? ' is-dragging' : ''}${paneIds.length === 1 ? ' is-single' : ''}`}
         >
           <div className="pg-sidebar" aria-label={`${space.name} space`} role="region">
             <div className="pg-lights" aria-hidden="true">
@@ -581,13 +571,6 @@ export function Playground({ children }: { children?: ReactNode }) {
         </div>
       )}
       <div className="pg-controls">
-        <ul className="pg-hints" aria-label="Things to find">
-          {HINTS.map(([h, text]) => (
-            <li key={h} onPointerEnter={() => setHint(h)} onPointerLeave={() => setHint(null)}>
-              {text}
-            </li>
-          ))}
-        </ul>
         <button type="button" className="pg-reset" onClick={reset}>
           Start fresh
         </button>

@@ -336,7 +336,7 @@ kbd {
   display: grid;
   place-items: center;
   padding: var(--s4);
-  background: rgb(24 21 27 / 0.6);
+  background: rgb(22 17 16 / 0.6);
 }
 .modal {
   position: relative;
@@ -348,7 +348,7 @@ kbd {
   padding: var(--s6) var(--s5) var(--s5);
   background: var(--paper);
   border-top: 6px solid var(--accent);
-  box-shadow: 0 30px 60px -30px rgb(24 21 27 / 0.6);
+  box-shadow: 0 30px 60px -30px rgb(22 17 16 / 0.6);
 }
 .modal h2 {
   font-size: 36px;

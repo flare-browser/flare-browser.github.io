@@ -80,10 +80,10 @@ h2.c-title {
   background: var(--card);
   box-shadow:
     0 1px 0 var(--rule),
-    0 40px 70px -48px rgb(24 21 27 / 0.6);
+    0 40px 70px -48px rgb(22 17 16 / 0.6);
 }
 .frame-dark .frame-media {
-  background: #1f1b22;
+  background: #201916;
   box-shadow:
     0 0 0 1px rgb(244 241 234 / 0.12),
     0 50px 90px -40px rgb(0 0 0 / 0.6);
@@ -124,7 +124,7 @@ h2.c-title {
 }
 .mark-box {
   position: absolute;
-  border: 1px solid rgb(125 80 100 / 0.55);
+  border: 1px solid rgb(196 61 27 / 0.55);
   border-radius: 6px;
   pointer-events: none;
   /* Quiet at rest so the capture reads on its own; hovering the figure shows what is where. */
@@ -148,7 +148,7 @@ h2.c-title {
   top: 6px;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgb(26 23 28 / 0.72);
+  background: rgb(27 22 20 / 0.72);
   backdrop-filter: blur(6px);
   color: var(--on-dark);
   font: 10.5px/1.4 var(--font-mono);
@@ -260,7 +260,7 @@ h2.c-title {
   line-height: 0.92;
   letter-spacing: -0.04em;
   max-width: 10.5ch;
-  text-shadow: 0 2px 30px rgb(24 21 27 / 0.55);
+  text-shadow: 0 2px 30px rgb(22 17 16 / 0.55);
 }
 .hero h1 span {
   display: inline-block;
@@ -308,29 +308,6 @@ h2.c-title {
 #hero .pg-stage {
   margin-inline: calc(-1 * clamp(0px, (100vw - 1300px) / 2, 70px));
 }
-.ink-hero {
-  position: absolute;
-  right: 140px;
-  top: -84px;
-  width: 260px;
-}
-.seal {
-  position: absolute;
-  z-index: 3;
-  right: -34px;
-  top: -64px;
-  width: clamp(96px, 9vw, 132px);
-  height: auto;
-  transform: rotate(-12deg);
-  filter: drop-shadow(0 12px 18px rgb(24 21 27 / 0.45));
-}
-.seal-ring {
-  font: 11.5px var(--font-mono);
-  letter-spacing: 2.4px;
-}
-.seal-f {
-  font: 400 46px var(--font-display);
-}
 .hero-credit {
   margin-top: var(--s2);
   color: var(--ink-soft);
@@ -359,21 +336,6 @@ h2.c-title {
     right: -40%;
     top: 0;
     opacity: 0.6;
-  }
-  .ink-hero {
-    display: none;
-  }
-  .seal {
-    right: -6px;
-    top: -112px;
-  }
-}
-@media (max-width: 640px) {
-  /* Above the frame, clear of the pane labels. */
-  .seal {
-    width: 88px;
-    right: 4px;
-    top: -96px;
   }
 }
 
@@ -510,14 +472,14 @@ h2.c-title {
   height: 360px;
   border-radius: 16px;
   background:
-    radial-gradient(120% 80% at 0% 100%, #5b4f5f 0%, transparent 60%),
-    linear-gradient(180deg, #26212a, #3a3340);
+    radial-gradient(120% 80% at 0% 100%, #5f4e47 0%, transparent 60%),
+    linear-gradient(180deg, #221a17, #3d302b);
   color: var(--on-dark);
   font:
     14px/1.3 -apple-system,
     BlinkMacSystemFont,
     var(--font-text);
-  box-shadow: 0 30px 60px -30px rgb(24 21 27 / 0.7);
+  box-shadow: 0 30px 60px -30px rgb(22 17 16 / 0.7);
   overflow: hidden;
   transition:
     transform 0.45s var(--spring),
@@ -527,7 +489,7 @@ h2.c-title {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 2px dashed rgb(216 180 196 / 0.7);
+  border: 2px dashed rgb(255 176 138 / 0.7);
   border-radius: 12px;
   opacity: 0;
   pointer-events: none;
@@ -540,7 +502,7 @@ h2.c-title {
   transform: scale(1.025);
   box-shadow:
     0 0 0 3px var(--accent-soft),
-    0 40px 70px -30px rgb(125 80 100 / 0.8);
+    0 40px 70px -30px rgb(196 61 27 / 0.8);
 }
 .import-space.over::after {
   opacity: 1;
@@ -589,7 +551,7 @@ h2.c-title {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: #d8b4c4;
+  background: #ffb08a;
 }
 .import-drop {
   display: grid;
@@ -785,7 +747,7 @@ details[open] > summary .import-chevron {
   border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--accent);
-  box-shadow: 0 18px 30px -12px rgb(24 21 27 / 0.6);
+  box-shadow: 0 18px 30px -12px rgb(22 17 16 / 0.6);
   pointer-events: none;
   rotate: -6deg;
   transform: translate(-100px, -100px);
@@ -798,7 +760,7 @@ details[open] > summary .import-chevron {
   width: 24px;
   height: 24px;
   pointer-events: none;
-  filter: drop-shadow(0 8px 10px rgb(24 21 27 / 0.5));
+  filter: drop-shadow(0 8px 10px rgb(22 17 16 / 0.5));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -940,7 +902,7 @@ details[open] > summary .import-chevron {
   background: var(--card);
   padding: var(--s5) var(--s5) calc(var(--s5) + var(--tooth));
   font: 14px/1.55 var(--font-mono);
-  box-shadow: 0 30px 50px -36px rgb(24 21 27 / 0.55);
+  box-shadow: 0 30px 50px -36px rgb(22 17 16 / 0.55);
   border-top: 6px solid var(--accent);
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
     calc(2 * var(--tooth)) 100%;
@@ -994,9 +956,6 @@ details[open] > summary .import-chevron {
 }
 .receipt-total dd {
   color: var(--accent);
-}
-.ink-receipt {
-  margin-top: var(--s2);
 }
 @media (max-width: 460px) {
   .receipt {
@@ -1321,7 +1280,7 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   font: 16px/1 var(--font-mono);
   letter-spacing: 2px;
   transform: translate(-50%, -50%);
-  box-shadow: 0 6px 18px rgb(24 21 27 / 0.4);
+  box-shadow: 0 6px 18px rgb(22 17 16 / 0.4);
 }
 .compare-tag {
   position: absolute;
@@ -1403,8 +1362,8 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
 .atlas-tile > button:hover,
 .atlas-tile > button:focus-visible {
   transform: translateY(-3px);
-  border-color: rgb(125 80 100 / 0.35);
-  box-shadow: 0 18px 40px -22px rgb(26 23 28 / 0.45);
+  border-color: rgb(196 61 27 / 0.35);
+  box-shadow: 0 18px 40px -22px rgb(27 22 20 / 0.45);
 }
 .atlas-shot {
   position: relative;
@@ -1412,7 +1371,7 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   min-height: 0;
   overflow: hidden;
   background:
-    radial-gradient(120% 90% at 20% 0%, rgb(125 80 100 / 0.12), transparent 60%), var(--paper-deep);
+    radial-gradient(120% 90% at 20% 0%, rgb(196 61 27 / 0.12), transparent 60%), var(--paper-deep);
 }
 .atlas-shot img {
   position: absolute;
@@ -1421,7 +1380,7 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
   height: calc(100% - 10px);
   object-fit: cover;
   border-radius: 10px 10px 0 0;
-  box-shadow: 0 6px 24px -12px rgb(26 23 28 / 0.5);
+  box-shadow: 0 6px 24px -12px rgb(27 22 20 / 0.5);
   transform: scale(var(--z, 1));
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -1573,34 +1532,4 @@ main:has(.hero-missing):not(:has(.doc-section)) + .site-footer {
 }
 .get-install .install-line code {
   color: var(--on-dark);
-}
-
-.hero-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: var(--s4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.hero-jump a {
-  display: inline-block;
-  padding: 5px 11px;
-  border: 1px solid rgb(244 241 234 / 0.16);
-  border-radius: 999px;
-  background: rgb(26 23 28 / 0.55);
-  backdrop-filter: blur(8px);
-  color: var(--on-dark-soft);
-  font: 12.5px/1.3 var(--font-text);
-  text-decoration: none;
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    background 0.2s;
-}
-.hero-jump a:hover,
-.hero-jump a:focus-visible {
-  color: var(--on-dark);
-  border-color: var(--accent-soft);
-  background: rgb(216 180 196 / 0.08);
 }
