@@ -28,11 +28,12 @@ There are exactly three notes: "yours. not leased." and "nothing. really." on th
 
 ## Motion
 
+- The opening (`src/sections/Intro.tsx`, `src/styles/intro.css`): a figure on a dark horizon strikes a flare, sparks stream off it, and its light grows from the flame into the page (a mask opening from the flame's point). About 3 s. Once per visit (sessionStorage), never with Reduced Motion or for automated browsers, forced with `?intro=1`. Any click, key, scroll or touch skips to the opening. An inline script in `index.html` covers the page in the intro's colour before first paint so the page doesn't flash first; the cover lifts itself after 4 s whatever happens. The headline waits and settles in as the page opens.
 - Headline words settle in on load (600 ms or less).
 - `[data-reveal]` fades and rises 12px through CSS `animation-timeline: view()`. Without support, `useReveal` adds `.is-revealed` via IntersectionObserver.
 - Content is visible by default. Hidden start states exist only where an animation will end them.
 - The playground animates only in response to the viewer, plus a small nudging hint until the first interaction. Reduced motion turns its animations off.
-- No smooth-scroll hijacking, parallax, autoplay or custom cursor.
+- Apart from the opening: no smooth-scroll hijacking, parallax, autoplaying video or custom cursor.
 
 ## Copy
 

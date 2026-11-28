@@ -786,3 +786,34 @@ test('the download band offers the one-line install and Homebrew, ready to copy'
   )
   await expect(get.getByRole('button', { name: 'Copy' })).toHaveCount(2)
 })
+
+test('the opening lights a flare, opens onto the page, and never stays in the way', async ({
+  page,
+}) => {
+  await page.goto('./?intro=1')
+  const intro = page.getByTestId('intro')
+  await expect(intro).toBeVisible()
+  await expect(page.locator('html')).not.toHaveClass(/intro-pending/)
+  await expect(intro).toHaveCount(0, { timeout: 6000 })
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('html')).not.toHaveClass(/intro-on/)
+})
+test('any key skips the opening, and it plays once per visit', async ({ page }) => {
+  await page.goto('./?intro=1')
+  await expect(page.getByTestId('intro')).toBeVisible()
+  await page.keyboard.press('Space')
+  await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 1500 })
+  expect(await page.evaluate(() => sessionStorage.getItem('flare-intro-seen'))).toBe('1')
+})
+test('no opening with reduced motion, for automated browsers, or on other pages', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./')
+  await expect(page.getByTestId('intro')).toHaveCount(0)
+  await expect(page.locator('html')).not.toHaveClass(/intro-pending/)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('./shortcuts/?intro=1')
+  await expect(page.getByTestId('intro')).toHaveCount(0)
+  await expect(page.locator('html')).not.toHaveClass(/intro-pending/)
+})

@@ -10,6 +10,18 @@
         const theme = localStorage.getItem('flare-theme')
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
       } catch {}
+      // The opening (src/sections/Intro.tsx) covers the page before first paint, so the page doesn't flash first.
+      try {
+        const forced = new URLSearchParams(location.search).get('intro') === '1'
+        const home = !/\/(developers|shortcuts|changes)\/?$/.test(location.pathname)
+        const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver
+        let seen = false
+        try {
+          seen = !!sessionStorage.getItem('flare-intro-seen')
+        } catch {}
+        if (home && (forced || (!quiet && !seen)))
+          document.documentElement.classList.add('intro-pending')
+      } catch {}
     </script>
     <meta
       name="description"
