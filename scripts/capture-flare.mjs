@@ -145,7 +145,7 @@ const evaluate = async (s, expression) =>
   (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, s))
     .result.value
 const settled = (s) =>
-  until(() => evaluate(s, `document.readyState==='complete'`), 'page load', 45000).then(() =>
+  until(() => evaluate(s, `document.readyState!=='loading'`), 'page load', 45000).then(() =>
     delay(2500),
   )
 
