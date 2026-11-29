@@ -719,6 +719,9 @@ test('the atlas opens any real capture and wanders between them', async ({ page 
   await page.goto('./')
   const atlas = page.locator('#atlas')
   await expect(atlas.getByRole('listitem')).toHaveCount(6)
+  // Tiles are drawn in HTML so they stay sharp; only the viewer loads the captures.
+  await expect(atlas.locator('.atlas-shot .sc')).toHaveCount(6)
+  await expect(atlas.locator('.atlas-tile img')).toHaveCount(0)
   await atlas.getByRole('button', { name: /Find a tab by typing/ }).click()
   const viewer = page.locator('dialog.atlas-viewer')
   await expect(viewer).toBeVisible()

@@ -1,9 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Section } from '../components/Section'
 import { asset } from '../site'
+import {
+  CommandScene,
+  FindScene,
+  LibraryScene,
+  PrivateScene,
+  SidebarScene,
+  ThemeScene,
+} from './AtlasScenes'
 
-/** Real Flare windows (scripts/capture-features.mjs). `focus` is the object-position that keeps the interesting part in a
- *  cropped tile; `wide`/`tall` give a tile two columns or two rows. */
+/** Each tile draws its part of Flare in HTML (`AtlasScenes.tsx`); opening it shows the real capture
+ *  (scripts/capture-features.mjs). `wide`/`tall` give a tile two columns or two rows. */
 type Tile = {
   id: string
   title: string
@@ -11,72 +19,66 @@ type Tile = {
   alt: string
   width: number
   height: number
-  focus?: string
-  /** Scale about `focus`, to frame a detail of a full-window capture. */
-  zoom?: number
+  Scene: () => React.JSX.Element
   size?: 'wide' | 'tall' | 'hero'
 }
 const tiles: Tile[] = [
   {
     id: 'sidebar',
+    Scene: SidebarScene,
     title: 'A sidebar for your tabs',
     body: 'Favorites up top, pinned tabs next, today’s tabs below. Each Space keeps its own set.',
     alt: 'Flare with a Wikipedia article open; the sidebar shows a Favorite, a pinned tab and two tabs.',
     width: 2560,
     height: 1600,
-    focus: '0% 30%',
     size: 'hero',
   },
   {
     id: 'theme',
+    Scene: ThemeScene,
     title: 'A colour for each Space',
     body: 'Pick a tint, and light or dark, for each Space.',
     alt: 'The Space theme editor: a colour field, light and dark modes, swatches and a texture slider.',
     width: 764,
     height: 972,
-    focus: '50% 30%',
     size: 'tall',
   },
   {
     id: 'command',
+    Scene: CommandScene,
     title: 'Find a tab by typing',
     body: '⌘T finds an open tab, a pinned tab or a search, as you type.',
     alt: 'The command bar over a page, matching a pinned tab, a search and suggestions for “teenage”.',
     width: 2560,
     height: 1600,
-    focus: '32% 52%',
     size: 'wide',
-    zoom: 1.35,
   },
   {
     id: 'find',
+    Scene: FindScene,
     title: 'Find, at a glance',
     body: 'Every match is marked down the scrollbar.',
     alt: 'Find on page for “rocket”: 1 of 87, with matches highlighted and marked along the scrollbar.',
     width: 2560,
     height: 1600,
-    focus: '100% 0%',
-    zoom: 2.4,
   },
   {
     id: 'library-spaces',
+    Scene: LibraryScene,
     title: 'The Library',
     body: 'Spaces, downloads, media, Site Styles and archived tabs, in one window.',
     alt: 'The Library showing the Home Space and its tabs, with Media, Downloads, Spaces, Site Styles and Archived Tabs.',
     width: 2560,
     height: 1600,
-    focus: '0% 45%',
-    zoom: 1.5,
   },
   {
     id: 'private',
+    Scene: PrivateScene,
     title: 'Private windows',
     body: 'Nothing is kept once you close it.',
     alt: 'A private window: “Flare won’t save your history, cookies or site data from this window once you close it.”',
     width: 2560,
     height: 1600,
-    focus: '74% 58%',
-    zoom: 1.9,
     size: 'wide',
   },
 ]
@@ -108,7 +110,7 @@ export function Atlas() {
     <Section
       id="atlas"
       title="And the little things."
-      sub="Real captures from Flare 1.0. Open any of them for a closer look."
+      sub="Small parts of Flare 1.0, drawn in HTML. Open any of them to see the real capture."
     >
       {
         <>
@@ -120,21 +122,8 @@ export function Atlas() {
                   onClick={() => show(i)}
                   aria-label={`${t.title}: look closer`}
                 >
-                  <span className="atlas-shot">
-                    <img
-                      src={asset(`captures/${t.id}.webp`)}
-                      alt=""
-                      loading={i < 4 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      draggable={false}
-                      style={
-                        {
-                          objectPosition: t.focus,
-                          transformOrigin: t.focus,
-                          '--z': t.zoom ?? 1,
-                        } as React.CSSProperties
-                      }
-                    />
+                  <span className="atlas-shot" aria-hidden="true">
+                    <t.Scene />
                   </span>
                   <span className="atlas-text">
                     <b>{t.title}</b>

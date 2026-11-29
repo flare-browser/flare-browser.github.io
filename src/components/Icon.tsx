@@ -26,6 +26,10 @@ const paths = {
   moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5',
   auto: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v18',
   copy: 'M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+  image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
+  stack: 'M7 3h10M5 6h14M4 9h16v12H4z',
+  brush: 'M20 3 9 14M9 14c-3 0-5 2-5 5v2h2c3 0 5-2 5-5z',
+  archive: 'M3 4h18v4H3zM5 8v12h14V8M10 12h4',
 }
 export type IconName = keyof typeof paths
 export function Icon({

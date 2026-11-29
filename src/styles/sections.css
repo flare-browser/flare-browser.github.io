@@ -1024,22 +1024,9 @@ details[open] > summary .import-chevron {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  container-type: size;
   background:
     radial-gradient(120% 90% at 20% 0%, rgb(196 61 27 / 0.12), transparent 60%), var(--paper-deep);
-}
-.atlas-shot img {
-  position: absolute;
-  inset: 10px 10px 0;
-  width: calc(100% - 20px);
-  height: calc(100% - 10px);
-  object-fit: cover;
-  border-radius: 10px 10px 0 0;
-  box-shadow: 0 6px 24px -12px rgb(27 22 20 / 0.5);
-  transform: scale(var(--z, 1));
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.atlas-tile > button:hover .atlas-shot img {
-  transform: scale(calc(var(--z, 1) * 1.04));
 }
 .atlas-text {
   display: grid;
@@ -1160,7 +1147,6 @@ details[open] > summary .import-chevron {
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas-tile > button,
-  .atlas-shot img,
   .atlas-viewer[open],
   .atlas-viewer img {
     transition: none;
