@@ -737,7 +737,7 @@ test('the download band offers the one-line install and Homebrew, ready to copy'
   const get = page.locator('#get .get-install')
   await expect(get.locator('code').first()).toHaveText(/^curl -fsSL .*install\.sh \| sh$/)
   await expect(get.locator('code').nth(1)).toHaveText(
-    'brew install --cask flare-browser/flare/flare',
+    'brew tap flare-browser/flare && brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare',
   )
   await expect(get.getByRole('button', { name: 'Copy' })).toHaveCount(2)
 })

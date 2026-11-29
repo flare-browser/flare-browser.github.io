@@ -230,7 +230,7 @@ export function DownloadDialog({ onClose }: { onClose: () => void }) {
 
       <details>
         <summary>Install with Homebrew</summary>
-        <pre>brew install --cask flare-browser/flare/flare</pre>
+        <pre>brew tap flare-browser/flare &amp;&amp; brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare</pre>
         <p>
           Homebrew keeps it in Applications. {BRAND} updates itself from {BRAND} ▸ Check for
           Updates.

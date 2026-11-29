@@ -74,7 +74,7 @@ export function GetIt() {
             </p>
             <CopyCommand command={installCommand()} />
             <p>With Homebrew:</p>
-            <CopyCommand command="brew install --cask flare-browser/flare/flare" />
+            <CopyCommand command="brew tap flare-browser/flare && brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare" />
           </div>
         </div>
       </div>
