@@ -179,8 +179,8 @@ export function Compare() {
         </table>
       </div>
       <p className="cmp-notes">
-        Measured on a MacBook Air (M3, 16 GB) on 29 November 2026 with another browser’s published
-        benchmark script, unchanged: medians of seven warm starts and three memory readings.{' '}
+        Measured on a MacBook Air (M3, 16 GB) on 29 November 2026 with Orbit’s published benchmark
+        script, unchanged: medians of seven warm starts and three memory readings.{' '}
         <a href={BENCH}>Every reading</a>. With ten sites open, Chrome used less memory than {BRAND}{' '}
         in the one reading that finished. Sources for the others:{' '}
         <a href="https://support.google.com/chrome/answer/16971124">Chrome split view</a>,{' '}

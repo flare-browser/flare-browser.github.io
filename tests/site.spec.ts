@@ -345,7 +345,9 @@ test('feature rows each name a feature, say what it does and let you try it', as
     '03 · Peek',
     '04 · Site Styles',
   ])
-  await expect(page.locator('#best .section-sub')).toContainText('working sketch with made-up sites')
+  await expect(page.locator('#best .section-sub')).toContainText(
+    'working sketch with made-up sites',
+  )
 })
 test('feature sketches follow the app and work from the keyboard', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

@@ -26,7 +26,7 @@ The test server serves the generated files the way Pages does. The site is one p
 
 ## Native media and downloads
 
-Read `video/README.md` before refreshing screenshots. The film is off the site for now; `video/` keeps the tools to record a new one. `public/native-flare/manifest.json` lists the published stills and their hashes.
+Read `video/README.md` before refreshing screenshots. The site shows the feature captures in `public/captures/`. The film and the full-window stills are off the site; `video/` keeps the tools to record them again, and `export-native-assets.py` writes new stills into `public/native-flare/` beside the existing `manifest.json`.
 
 To package a Flare release (after `Tools/package-app.py` in `../flare-browser` has made `build/Flare.app` there):
 
@@ -41,8 +41,8 @@ https://flare-browser.github.io/downloads/release.json) and the Homebrew cask in
 
 - `src/App.tsx`: the one page, assembled from `src/sections/*`.
 - `src/demos`: the live sketches in the feature cards.
-- `src/components`: header and footer shell, download dialog, Figure, Section and brand.
-- `src/site.ts`: brand, deployment paths, repository URL, figures, FAQ and import sources.
+- `src/components`: header and footer shell, download dialog, frame ticks, Section and brand.
+- `src/site.ts`: brand, deployment paths, repository URL, photo credits, FAQ and import sources.
 - `src/styles/*.css`: tokens, base, sections, motion, cards and sketches.
 - `video`: capture, score and film composition sources.
 - `tests`: desktop/mobile interaction and production-path checks.

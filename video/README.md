@@ -27,7 +27,7 @@ Check every still and a contact sheet of the film before accepting them: pages t
 
 `video/halftone.py SRC OUT --width --height --cell --bg --focus --gamma --floor` renders a photo as square dots in crimson, pink and paper on a maroon ground. Use public-domain sources only (NASA) and add the credit to `photos` in `src/site.ts`. The published images are `public/photos/arc.webp`, `liftoff.webp` and `plume.webp`.
 
-Raw captures stay in ignored `reference/flare-current`. Accepted website images are in `public/native-flare`. The final movie, poster and captions are in `public/media`; link-preview images come from `scripts/social.mjs`. Editable video scripts remain versioned; temporary video fragments and exports are ignored.
+Raw captures stay in ignored `reference/flare-current`. Exported stills go to `public/native-flare`; none are on the site right now. The final movie, poster and captions are in `public/media`; link-preview images come from `scripts/social.mjs`. Editable video scripts remain versioned; temporary video fragments and exports are ignored.
 
 ## Editorial rules
 

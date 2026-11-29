@@ -1,6 +1,5 @@
 export const BRAND = 'Flare'
 export const TAGLINE = 'The browser nobody can take away.'
-export const ENGINE = 'Swift + Chromium (CEF)'
 export const SOURCE = 'https://github.com/flare-browser/flare'
 export const BASE = import.meta.env.BASE_URL
 export const asset = (path: string) => `${BASE}${path.replace(/^\//, '')}`
@@ -37,80 +36,6 @@ export const faq = [
     a: 'Only if you turn a Powerup on, and only to the provider you pick: a local model on your Mac, such as Ollama, or Groq, OpenAI, OpenRouter, Gemini or another OpenAI-compatible service with your own key. Keys stay in the macOS Keychain. Powerups that read pages are off until you turn them on.',
   },
 ] as const
-
-export const CAPTURED = '2026-11-28'
-/** An overlay box on a capture, in percent of the image: left, top, width, height. */
-export type Mark = { x: number; y: number; w: number; h: number; label: string }
-export type Figure = {
-  src: string
-  width: number
-  height: number
-  alt: string
-  caption: string
-  marks?: Mark[]
-}
-const fig = (
-  name: string,
-  width: number,
-  height: number,
-  alt: string,
-  caption: string,
-  marks: Mark[] = [],
-): Figure => ({
-  src: `native-flare/${name}`,
-  width,
-  height,
-  alt,
-  caption,
-  marks,
-})
-// Flare window captures at 2x (2560×1600) from scripts/capture-flare.mjs. Marks are percentages of the window.
-export const figures = {
-  split4: fig(
-    'split4',
-    2560,
-    1600,
-    'Four websites in one Flare window: SpaceX, Teenage Engineering, the Wikipedia article on Typography, and Are.na.',
-    'Split view, four panes',
-    [
-      { x: 19, y: 4.8, w: 40, h: 46.8, label: 'PANE 1' },
-      { x: 59.4, y: 4.8, w: 40.1, h: 46.8, label: 'PANE 2' },
-      { x: 19, y: 52.4, w: 40, h: 46.8, label: 'PANE 3' },
-      { x: 59.4, y: 52.4, w: 40.1, h: 46.8, label: 'PANE 4' },
-    ],
-  ),
-  peek: fig(
-    'peek',
-    2560,
-    1600,
-    "NASA's homepage opened in a Peek card over the page it was linked from.",
-    'Peek, from a Shift-click',
-    [{ x: 11, y: 1.5, w: 78, h: 96.9, label: 'PEEK · SHIFT-CLICK' }],
-  ),
-  wikiAfter: fig(
-    'wiki-after',
-    2560,
-    1600,
-    'The Wikipedia article on the Saturn V with a Site Style: serif text on paper, one narrow column, no side menus.',
-    'Wikipedia with a Site Style',
-    [{ x: 31, y: 5, w: 56, h: 94, label: 'SITE STYLE · READING' }],
-  ),
-  wikiBefore: fig(
-    'wiki-before',
-    2560,
-    1600,
-    'The same Wikipedia article without the Site Style.',
-    'Before the Site Style',
-  ),
-  developer: fig(
-    'developer',
-    2560,
-    1600,
-    "This website open in Flare at phone width, with Flare's Developer Mode bar above it.",
-    'This site at phone width',
-    [{ x: 18.9, y: 7.9, w: 30.5, h: 92, label: 'VIEWPORT · PHONE' }],
-  ),
-} satisfies Record<string, Figure>
 
 export type Photo = { src: string; width: number; height: number; credit: string; source: string }
 export const photos = {
