@@ -3,7 +3,7 @@ import { BRAND, SOURCE } from '../site'
 
 const ROADMAP = `${SOURCE}/blob/main/docs/ROADMAP.md`
 
-/** Gaps in 1.0, from the browser README and docs/ROADMAP.md. Remove one when it ships. */
+/** Gaps in 1.1, from the browser README and docs/ROADMAP.md. Remove one when it ships. */
 const gaps = [
   {
     name: 'Apple notarization',
@@ -19,7 +19,7 @@ const gaps = [
   },
   {
     name: 'Extensions',
-    body: 'Unpacked WebExtensions load on macOS 15.4 or later; installing from an extension store doesn’t work yet.',
+    body: 'Extensions need macOS 15.4 or later. Store extensions install from Page Tools on their store page; some Chrome APIs are missing, and automatic updates of store extensions are untested.',
   },
   {
     name: 'Your Mac',
@@ -32,7 +32,7 @@ export function Limits() {
     <Section
       id="limits"
       title="Not there yet."
-      sub={`${BRAND} 1.0 has gaps. Here they are, so none of them catch you out.`}
+      sub={`${BRAND} 1.1 has gaps. Here they are, so none of them catch you out.`}
     >
       <ol className="gaps">
         {gaps.map((gap, i) => (

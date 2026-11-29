@@ -49,7 +49,7 @@ const groups: { name: string; items: [string, string][] }[] = [
       ['Keyboard shortcuts', 'Change any of them in Help ▸ Keyboard Shortcuts.'],
       [
         'Extensions',
-        'Compatible unpacked WebExtensions with a permission review, on macOS 15.4 or later. Installing from an extension store isn’t supported yet.',
+        'Extensions from Chrome’s store, installed from their store page with Page Tools, and unpacked WebExtensions, with a permission review, on macOS 15.4 or later.',
       ],
     ],
   },
@@ -96,7 +96,7 @@ export function Everything() {
       title="Everything else."
       sub={
         <>
-          All {count} features in 1.0, with the macOS version where one is needed. The{' '}
+          All {count} features in 1.1, with the macOS version where one is needed. The{' '}
           <a href={`${SOURCE}#features`}>README</a> has the details.
         </>
       }

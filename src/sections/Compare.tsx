@@ -99,7 +99,7 @@ const groups: Group[] = [
       {
         what: 'Engine updates',
         cells: [
-          ['no', 'Chromium 156; you install each release'],
+          ['no', 'Chromium 158; you install each release'],
           ['yes', 'Current, updates itself'],
           ['yes', 'Through Software Update'],
           ['yes', 'Current, updates itself'],
@@ -117,7 +117,7 @@ const groups: Group[] = [
       {
         what: 'Extensions',
         cells: [
-          ['part', 'Unpacked only, macOS 15.4+'],
+          ['part', 'Chrome’s store, from Page Tools; macOS 15.4+'],
           ['yes', 'Its own store'],
           ['yes', 'App Store'],
           ['yes', 'Chrome’s store'],
