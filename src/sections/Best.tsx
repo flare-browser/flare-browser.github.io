@@ -54,7 +54,7 @@ export function Best() {
       id="best"
       dark
       title="Four things you’ll use every day."
-      sub={`Each one is a working sketch in HTML, with made-up sites. ${BRAND} runs on Chromium, so real pages look the way they do in Chrome.`}
+      sub={`Each one is a working sketch with made-up sites, not a screenshot. ${BRAND} runs on Chromium, so real pages look the way they do in Chrome.`}
     >
       <ol className="reel" aria-label={`${BRAND} features`}>
         {features.map((f, i) => (

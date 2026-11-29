@@ -3,7 +3,7 @@ import { BRAND, SOURCE } from '../site'
 
 const ROADMAP = `${SOURCE}/blob/main/docs/ROADMAP.md`
 
-/** Gaps in the preview, from the browser README and docs/ROADMAP.md. Remove one when it ships. */
+/** Gaps in 1.0, from the browser README and docs/ROADMAP.md. Remove one when it ships. */
 const gaps = [
   {
     name: 'Apple notarization',
@@ -32,7 +32,7 @@ export function Limits() {
     <Section
       id="limits"
       title="Not there yet."
-      sub={`${BRAND} is a preview with gaps. Here they are, so none of them catch you out.`}
+      sub={`${BRAND} 1.0 has gaps. Here they are, so none of them catch you out.`}
     >
       <ol className="gaps">
         {gaps.map((gap, i) => (

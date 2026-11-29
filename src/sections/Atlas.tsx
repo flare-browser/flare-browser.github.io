@@ -109,8 +109,8 @@ export function Atlas() {
   return (
     <Section
       id="atlas"
-      title="And the little things."
-      sub="Small parts of Flare 1.0, drawn in HTML. Open any of them to see the real capture."
+      title="The details."
+      sub="Small parts of Flare 1.0, sketched with made-up sites. Open any of them to see the real capture."
     >
       {
         <>

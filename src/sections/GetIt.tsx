@@ -34,7 +34,7 @@ export function GetIt() {
       <div className="wrap">
         <div className="get-body">
           <h2 id="get-title">Ready when you are.</h2>
-          <p className="get-sub">Free, open source and yours to keep.</p>
+          <p className="get-sub">Free and open source, under the MIT license.</p>
           <div className="get-actions">
             <button className="button" onClick={download}>
               Download for Mac
@@ -46,7 +46,7 @@ export function GetIt() {
           </div>
           <ul className="get-stats">
             <li>
-              <b>{release.version}</b> preview
+              <b>{release.version}</b> release
             </li>
             <li>
               <b>{size} MB</b> download
@@ -57,7 +57,7 @@ export function GetIt() {
             <li>
               <b>MIT</b> license
             </li>
-            {repo && (
+            {repo && repo.stars > 0 && (
               <li>
                 <b>{repo.stars.toLocaleString('en')}</b> GitHub stars
               </li>

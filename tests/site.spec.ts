@@ -171,7 +171,7 @@ test('home sections appear in the argued order', async ({ page }) => {
     'get',
   ])
 })
-test('the preview names its gaps, numbered, with a way to report more', async ({ page }) => {
+test('the page lists the gaps, numbered, with a way to report more', async ({ page }) => {
   await page.goto('./')
   const gaps = page.locator('#limits .gaps li')
   await expect(gaps).toHaveCount(6)
@@ -345,7 +345,7 @@ test('feature rows each name a feature, say what it does and let you try it', as
     '03 · Peek',
     '04 · Site Styles',
   ])
-  await expect(page.locator('#best .section-sub')).toContainText('working sketch in HTML')
+  await expect(page.locator('#best .section-sub')).toContainText('working sketch with made-up sites')
 })
 test('feature sketches follow the app and work from the keyboard', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

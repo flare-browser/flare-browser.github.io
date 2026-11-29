@@ -146,7 +146,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </span>
           </div>
           <p className="signature">
-            <span>Made in the open.</span> <span>Owned by you.</span>
+            <span>Your Spaces are</span> <span>files on your Mac.</span>
           </p>
           <div className="footer-meta">
             <a className="brand" href={BASE}>
@@ -176,8 +176,7 @@ export function DownloadDialog({ onClose }: { onClose: () => void }) {
       <FlareMark size={56} />
       <h2>Take {BRAND} home.</h2>
       <p>
-        Free preview for Macs with Apple silicon, macOS 13 or later. Version {release.version} ·{' '}
-        {size} MB.
+        Free for Macs with Apple silicon, macOS 13 or later. Version {release.version} · {size} MB.
       </p>
 
       <section className="install-way" aria-labelledby="install-easy">
@@ -204,8 +203,8 @@ export function DownloadDialog({ onClose }: { onClose: () => void }) {
         </a>
         <div className="first-open">
           <p>
-            <b>The first time you open it</b>, macOS says “{BRAND}” Not Opened, because the preview
-            isn't notarized by Apple yet. It happens once:
+            <b>The first time you open it</b>, macOS says “{BRAND}” Not Opened, because it isn't
+            notarized by Apple yet. It happens once:
           </p>
           <ol className="install-steps">
             <li>

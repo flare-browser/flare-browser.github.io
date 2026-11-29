@@ -18,11 +18,11 @@ export const importSources = [
 export const faq = [
   {
     q: 'Is this ready to replace my browser?',
-    a: `Not for everyone yet. ${BRAND} is a preview. Pages render as they do in Chrome, but sync, passkeys, automatic password filling and notarized builds are still in progress. The roadmap on GitHub lists what’s left.`,
+    a: `Not for everyone yet. Pages render as they do in Chrome, but sync, passkeys, automatic password filling and notarized builds are still in progress. The roadmap on GitHub lists what’s left.`,
   },
   {
     q: 'Why does macOS warn me when I open it?',
-    a: 'The preview isn’t notarized by Apple yet, which costs a yearly fee. The easiest way around it is the one-line Terminal install in the download window: it checks the app and opens it with no warning, and later updates come from inside the app. If you downloaded the .zip instead, click Done, then go to System Settings, Privacy & Security, and choose Open Anyway. On macOS 13 and 14, Control-click the app and choose Open.',
+    a: '${BRAND} isn’t notarized by Apple yet, which costs a yearly fee. The easiest way around it is the one-line Terminal install in the download window: it checks the app and opens it with no warning, and later updates come from inside the app. If you downloaded the .zip instead, click Done, then go to System Settings, Privacy & Security, and choose Open Anyway. On macOS 13 and 14, Control-click the app and choose Open.',
   },
   {
     q: 'Which Macs and macOS versions work?',

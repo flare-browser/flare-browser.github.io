@@ -77,7 +77,7 @@ const library: Record<Source, { space: string; folders: Folder[] }> = {
 const pageCount = (name: Source) =>
   library[name].folders.reduce((sum, folder) => sum + folder.pages.length, 0)
 const logo = (name: Source) => asset(importSources.find((s) => s.name === name)!.logo)
-const behind = ['Passwords', 'Cookies', 'Extensions', 'History']
+const behind = ['Passwords', 'Cookies', 'Extensions']
 const DOT = 34 // footer dot pitch in px, matches .import-dots button width + gap
 
 export function Move() {
@@ -275,7 +275,7 @@ export function Move() {
     <Section
       id="move"
       title="Bring your bookmarks with you."
-      sub="From Safari, Chrome, Firefox, Brave, Edge, Vivaldi, Opera or Zen. Each browser becomes a Space. Passwords, cookies, extensions and history stay behind."
+      sub="From Safari, Chrome, Firefox, Brave, Edge, Vivaldi, Opera or Zen, with bookmarks and history. Passwords, cookies and extensions stay behind."
     >
       <div className="import-demo">
         <div>

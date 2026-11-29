@@ -96,8 +96,8 @@ export function Everything() {
       title="Everything else."
       sub={
         <>
-          {count} features in the preview, from the <a href={`${SOURCE}#features`}>README</a>. Each
-          one names its limits.
+          All {count} features in 1.0, with the macOS version where one is needed. The{' '}
+          <a href={`${SOURCE}#features`}>README</a> has the details.
         </>
       }
     >
