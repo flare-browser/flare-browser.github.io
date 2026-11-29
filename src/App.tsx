@@ -1,6 +1,7 @@
 import { SiteShell } from './components/SiteShell'
 import { Atlas } from './sections/Atlas'
 import { Best } from './sections/Best'
+import { Compare } from './sections/Compare'
 import { Everything } from './sections/Everything'
 import { Faq } from './sections/Faq'
 import { GetIt } from './sections/GetIt'
@@ -19,6 +20,7 @@ export default function App() {
         <Best />
         <Atlas />
         <Everything />
+        <Compare />
         <Move />
         <Receipt />
         <Limits />

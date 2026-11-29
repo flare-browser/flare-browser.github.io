@@ -163,6 +163,7 @@ test('home sections appear in the argued order', async ({ page }) => {
     'best',
     'atlas',
     'everything',
+    'compare',
     'move',
     'yours',
     'limits',
@@ -713,7 +714,20 @@ test('an odd answer from GitHub hides the numbers and keeps the page', async ({ 
   )
   await page.goto('./')
   await expect(page.locator('#get .get-stats li')).toHaveCount(4)
-  await expect(page.locator('main > section')).toHaveCount(9)
+  await expect(page.locator('main > section')).toHaveCount(10)
+})
+test('the comparison keeps the rows where Flare falls behind, and sources its numbers', async ({
+  page,
+}) => {
+  await page.goto('./')
+  const table = page.locator('#compare table')
+  await expect(table.locator('thead th')).toHaveText(['Flare', 'Chrome', 'Safari', 'Brave'])
+  await expect(table).toContainText('Still behind')
+  await expect(table).toContainText('0.31 s')
+  await expect(page.locator('#compare .cmp-notes a').first()).toHaveAttribute(
+    'href',
+    /docs\/benchmarks\/README\.md$/,
+  )
 })
 test('the atlas opens any real capture and wanders between them', async ({ page }) => {
   await page.goto('./')

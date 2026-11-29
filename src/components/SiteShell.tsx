@@ -112,6 +112,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <a href={`${asset('')}#everything`} onClick={() => setMenu(false)}>
               Everything
             </a>
+            <a href={`${asset('')}#compare`} onClick={() => setMenu(false)}>
+              Compare
+            </a>
             <a href={`${asset('')}#faq`} onClick={() => setMenu(false)}>
               Questions
             </a>
@@ -230,7 +233,10 @@ export function DownloadDialog({ onClose }: { onClose: () => void }) {
 
       <details>
         <summary>Install with Homebrew</summary>
-        <pre>brew tap flare-browser/flare &amp;&amp; brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare</pre>
+        <pre>
+          brew tap flare-browser/flare &amp;&amp; brew trust flare-browser/flare; brew install
+          --cask flare-browser/flare/flare
+        </pre>
         <p>
           Homebrew keeps it in Applications. {BRAND} updates itself from {BRAND} ▸ Check for
           Updates.

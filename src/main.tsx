@@ -12,6 +12,7 @@ import './styles/intro.css'
 import './styles/onepage.css'
 import './styles/demos.css'
 import './styles/atlas.css'
+import './styles/compare.css'
 // The site is one page. GitHub Pages serves 404.html (marked with this meta tag) for any other address.
 const isMissing =
   document.querySelector('meta[name="flare-page"]')?.getAttribute('content') === '404'
