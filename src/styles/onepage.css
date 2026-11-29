@@ -1,8 +1,13 @@
-/* ---------- The one pattern: big title, one line, content ---------- */
+/* ---------- The one pattern: title on the left, its line on the right, then the content ---------- */
 .section-head {
   display: grid;
   gap: var(--s3);
   margin-bottom: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule);
+}
+.on-dark .section-head {
+  border-top-color: rgb(244 241 234 / 0.14);
 }
 .section-head h2 {
   font-size: clamp(44px, 5.6vw, 76px);
@@ -11,7 +16,7 @@
 .section-sub {
   font-size: clamp(17px, 1.4vw, 19px);
   color: var(--ink-soft);
-  max-width: 60ch;
+  max-width: 52ch;
 }
 .section-sub a {
   color: var(--ink);
@@ -21,6 +26,16 @@
 }
 .on-dark .section-sub a {
   color: var(--on-dark);
+}
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--s6);
+    align-items: end;
+  }
+  .section-head h2 {
+    max-width: 14ch;
+  }
 }
 .section-body {
   display: grid;
@@ -32,162 +47,145 @@
   font-size: 15px;
 }
 
-/* ---------- What it does best: feature cards on the dark band ---------- */
+/* ---------- Four things: one row per feature, the sketch alternating sides ---------- */
 #best {
   position: relative;
-  /* clip, not hidden: a scroll container would stop the cards' view() reveal. */
+  /* clip, not hidden: a scroll container would stop the rows' view() reveal. */
   overflow: clip;
   background:
     radial-gradient(55% 32% at 50% 22%, rgb(196 61 27 / 0.2), transparent 75%), var(--band-deep);
 }
-.cards {
+.reel {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--s4);
 }
-.card {
-  --edge: rgb(244 241 234 / 0.09);
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid var(--edge);
-  background:
-    radial-gradient(90% 60% at 50% 100%, rgb(196 61 27 / 0.16), transparent 70%),
-    linear-gradient(180deg, #241c19, #1a1412);
-  box-shadow:
-    inset 0 1px 0 rgb(244 241 234 / 0.06),
-    0 30px 60px -40px rgb(0 0 0 / 0.8);
-  transition:
-    border-color 0.25s,
-    transform 0.25s;
-}
-.card:hover,
-.card:focus-within {
-  --edge: rgb(255 176 138 / 0.28);
-}
-.card-wide {
-  grid-column: span 7;
-}
-#card-command {
-  grid-column: span 5;
-}
-.card-text {
-  padding: 28px 28px 0;
+.reel-row {
   display: grid;
-  gap: 6px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s7);
+  align-items: center;
+  padding: var(--s7) 0;
+  border-top: 1px solid rgb(244 241 234 / 0.1);
 }
-.card h3 {
-  font: 600 20px/1.25 var(--font-text);
-  letter-spacing: -0.01em;
+.reel-row:first-child {
+  border-top: 0;
+  padding-top: var(--s4);
+}
+.reel-row:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.reel-row:nth-child(even) .reel-text {
+  order: 2;
+}
+.reel-text {
+  display: grid;
+  gap: var(--s3);
+  align-content: center;
+}
+.reel-n {
+  font: 12px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+.reel-text h3 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.02;
   color: var(--on-dark);
 }
-.card-text p {
+.reel-text p {
   color: var(--on-dark-soft);
-  font-size: 15.5px;
-  line-height: 1.5;
-  max-width: 46ch;
+  font-size: 17px;
+  max-width: 40ch;
 }
-.card-media {
-  flex: 1;
-  display: grid;
-  align-items: center;
-  padding: 24px 28px 8px;
-  min-height: 300px;
-  min-width: 0;
-}
-.card-hint {
-  padding: 4px 28px 22px;
+.reel-text .reel-hint {
+  margin-top: var(--s2);
   font: 11px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-soft);
-  opacity: 0.8;
+  opacity: 0.85;
 }
-#best .more-link a {
-  color: var(--accent-soft);
+.reel-demo {
+  min-width: 0;
+  padding: var(--s5);
+  border-radius: 20px;
+  border: 1px solid rgb(244 241 234 / 0.09);
+  background:
+    radial-gradient(90% 70% at 50% 110%, rgb(196 61 27 / 0.18), transparent 70%),
+    linear-gradient(180deg, #221a17, #18120f);
+  box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.9);
 }
 .more-link {
   font-size: 17px;
-  margin-top: var(--s3);
 }
 .more-link a {
-  color: var(--accent);
+  color: var(--accent-soft);
   text-decoration: none;
   font-weight: 500;
 }
 .more-link a:hover {
   text-decoration: underline;
 }
-@media (max-width: 1000px) {
-  .card,
-  .card-wide,
-  #card-command {
-    grid-column: span 6;
+@media (max-width: 900px) {
+  .reel-row,
+  .reel-row:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+    padding: var(--s6) 0;
   }
-  .card-wide {
-    grid-column: 1 / -1;
+  .reel-row:nth-child(even) .reel-text {
+    order: 0;
   }
 }
-@media (max-width: 680px) {
-  .card,
-  #card-command {
-    grid-column: 1 / -1;
-  }
-  .card-text {
-    padding: 22px 22px 0;
-  }
-  .card-media {
-    padding: 20px 22px 6px;
-    min-height: 0;
-  }
-  .card-hint {
-    padding: 4px 22px 18px;
+@media (max-width: 640px) {
+  .reel-demo {
+    padding: var(--s4);
   }
 }
 
-/* ---------- Known issues ---------- */
-.limits {
+/* ---------- Not there yet: numbered gaps in two columns ---------- */
+.gaps {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s6);
+}
+.gaps li {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  gap: 4px var(--s3);
+  padding: var(--s4) 0;
   border-top: 1px solid var(--rule);
 }
-.limits li {
-  padding: var(--s4) 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-soft);
+.gaps b {
+  font-weight: 600;
 }
-.limits a {
+.gaps li > span:last-child {
+  grid-column: 2;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.gap-n {
+  grid-row: span 2;
+  font: 12px/1.9 var(--font-mono);
+  color: var(--accent);
+}
+.gaps a {
   color: var(--ink);
 }
-
-/* ---------- Download ---------- */
-.get-body .flare-mark {
-  margin-bottom: var(--s3);
-  box-shadow: 0 20px 60px -10px rgb(196 61 27 / 0.6);
+@media (max-width: 760px) {
+  .gaps {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* ---------- Features page ---------- */
-.page-h1 {
-  font-size: clamp(52px, 7.6vw, 112px);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  padding-top: var(--s6);
-}
-.page-sub {
-  margin-top: var(--s5);
-  max-width: 52ch;
-}
-.page-sub a {
-  color: var(--on-dark);
-}
+/* ---------- Everything else: the full list ---------- */
 .feature-groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
@@ -230,6 +228,7 @@
     align-items: start;
   }
   .section-split .section-head {
+    grid-template-columns: 1fr;
     position: sticky;
     top: 120px;
   }

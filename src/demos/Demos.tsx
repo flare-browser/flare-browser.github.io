@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { Icon } from '../components/Icon'
-import { useInView, useReducedMotion } from '../useMotion'
 
 /*
   Small HTML sketches of Flare features for the home page cards. They load made-up sites only (the same invented
-  names as the hero playground) and follow the app's rules: the command bar's row labels come from
-  `Sources/Core/Palette.swift`, a split holds at most four panes (`SplitDocument.maxPanes`), and Peek's button opens
+  names as the hero playground) and follow the app's rules: a split holds at most four panes (`SplitDocument.maxPanes`), and Peek's button opens
   the page as a new tab. Every pointer action has a keyboard path.
 */
 
@@ -45,225 +43,121 @@ function Lines({ n = 4, short = false }: { n?: number; short?: boolean }) {
   )
 }
 
-/* ---------- Spaces ---------- */
+/* ---------- Spaces: one sidebar that swipes between Spaces, as in the app ---------- */
 
 const spaces = [
   {
-    name: 'Work',
-    hue: '#c43d1b',
-    favorites: [sites.docs, sites.board, sites.type],
-    pinned: [sites.docs, sites.board],
-    tabs: [sites.type, sites.launch],
-  },
-  {
+    key: 'H',
     name: 'Home',
-    hue: '#4d6b4a',
-    favorites: [sites.bake, sites.map, sites.radio],
-    pinned: [sites.bake],
-    tabs: [sites.map, sites.radio, sites.notes],
+    hue: '#c43d1b',
+    favorites: [sites.board, sites.bake, sites.map],
+    pinned: [sites.board],
+    tabs: [sites.type, sites.notes, sites.radio],
   },
   {
-    name: 'Side project',
+    key: 'L',
+    name: 'Launch',
     hue: '#3b3f8f',
-    favorites: [sites.launch, sites.notes, sites.docs],
-    pinned: [sites.launch, sites.notes],
-    tabs: [sites.docs],
+    favorites: [sites.launch, sites.radio, sites.docs],
+    pinned: [sites.radio, sites.launch],
+    tabs: [sites.notes],
+  },
+  {
+    key: 'S',
+    name: 'Studio',
+    hue: '#4d6b4a',
+    favorites: [sites.docs, sites.board, sites.type],
+    pinned: [sites.docs],
+    tabs: [sites.type, sites.map],
   },
 ]
 
 export function SpacesDemo() {
   const [active, setActive] = useState(0)
+  const swipe = useRef<number | null>(null)
+  const go = (i: number) => setActive((i + spaces.length) % spaces.length)
   const onKey = (event: KeyboardEvent) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
     if (!step) return
     event.preventDefault()
-    setActive((a) => (a + step + spaces.length) % spaces.length)
+    go(active + step)
   }
+  const space = spaces[active]
   return (
-    <div className="d-spaces" onKeyDown={onKey}>
-      {spaces.map((space, i) => (
-        <button
-          key={space.name}
-          type="button"
-          className="d-space"
-          aria-pressed={i === active}
-          aria-label={`${space.name} Space`}
-          onClick={() => setActive(i)}
-          style={{ '--hue': space.hue, '--d': Math.abs(i - active) } as CSSProperties}
-        >
-          <span className="d-space-name">
-            <span className="d-space-dot" aria-hidden="true" />
-            {space.name}
-          </span>
-          <span className="d-favs" aria-hidden="true">
-            {space.favorites.map((site) => (
-              <span key={site.title}>
-                <Glyph site={site} size={14} />
+    <div
+      className="d-spaces"
+      style={{ '--hue': space.hue } as CSSProperties}
+      onKeyDown={onKey}
+      onPointerDown={(e) => (swipe.current = e.clientX)}
+      onPointerUp={(e) => {
+        if (swipe.current === null) return
+        const dx = e.clientX - swipe.current
+        swipe.current = null
+        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1))
+      }}
+    >
+      <div className="d-sidebar">
+        <span className="d-lights" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <div className="d-track" style={{ '--at': active } as CSSProperties} aria-live="polite">
+          {spaces.map((s, i) => (
+            <div
+              key={s.key}
+              className="d-panel"
+              aria-hidden={i !== active}
+              aria-label={i === active ? `${s.name} Space` : undefined}
+              role={i === active ? 'region' : undefined}
+            >
+              <span className="d-space-name">⌄ {s.name}</span>
+              <span className="d-favs" aria-hidden="true">
+                {s.favorites.map((site) => (
+                  <span key={site.title}>
+                    <Glyph site={site} size={14} />
+                  </span>
+                ))}
               </span>
-            ))}
-          </span>
-          <span className="d-rows" aria-hidden="true">
-            {space.pinned.map((site) => (
-              <span key={site.title} className="d-row">
-                <Glyph site={site} size={13} />
-                {site.title}
+              <span className="d-rows">
+                {s.pinned.map((site) => (
+                  <span key={site.title} className="d-row">
+                    <Glyph site={site} size={13} />
+                    {site.title}
+                  </span>
+                ))}
+                <span className="d-rule" />
+                {s.tabs.map((site, j) => (
+                  <span key={site.title} className={`d-row${j === 0 ? ' is-on' : ''}`}>
+                    <Glyph site={site} size={13} />
+                    {site.title}
+                  </span>
+                ))}
               </span>
-            ))}
-            <span className="d-rule" />
-            {space.tabs.map((site, j) => (
-              <span key={site.title} className={`d-row${j === 0 ? ' is-on' : ''}`}>
-                <Glyph site={site} size={13} />
-                {site.title}
-              </span>
-            ))}
-          </span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/* ---------- Command bar ---------- */
-
-type Row = { site?: Site; title: string; sub: string; intent: string; icon?: 'search' | 'layers' }
-const index: Row[] = [
-  {
-    site: sites.radio,
-    title: 'Night Radio',
-    sub: 'Pinned · nightradio.example',
-    intent: 'Switch to pinned',
-  },
-  {
-    site: sites.notes,
-    title: 'Field Notes',
-    sub: 'Home · fieldnotes.example',
-    intent: 'Switch to tab',
-  },
-  {
-    site: sites.launch,
-    title: 'Launch Log',
-    sub: 'Work · launchlog.example',
-    intent: 'Switch to tab',
-  },
-  { site: sites.type, title: 'On Type', sub: 'Work · ontype.example', intent: 'Switch to tab' },
-  {
-    site: sites.board,
-    title: 'Pinboard',
-    sub: 'Pinned · pinboard.example',
-    intent: 'Switch to pinned',
-  },
-  {
-    site: sites.map,
-    title: 'Night sky trail map',
-    sub: 'Archived yesterday',
-    intent: 'Restore tab',
-  },
-  { title: 'Side project', sub: 'Space', intent: 'Switch Space', icon: 'layers' },
-]
-const START = 'night'
-
-export function CommandDemo() {
-  const reduced = useReducedMotion()
-  const box = useRef<HTMLDivElement>(null)
-  const seen = useInView(box, 0.5)
-  const [query, setQuery] = useState(reduced ? START : '')
-  const [active, setActive] = useState(0)
-  const [done, setDone] = useState('')
-  const touched = useRef(false)
-
-  // Types the first query once the card is on screen, unless the visitor got there first.
-  useEffect(() => {
-    if (!seen || reduced || touched.current) return
-    let i = 0
-    const timer = setInterval(() => {
-      if (touched.current) return clearInterval(timer)
-      i += 1
-      setQuery(START.slice(0, i))
-      if (i >= START.length) clearInterval(timer)
-    }, 110)
-    return () => clearInterval(timer)
-  }, [seen, reduced])
-
-  const rows = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return index.slice(0, 4)
-    const hits = index.filter((row) => row.title.toLowerCase().includes(q)).slice(0, 3)
-    return [
-      ...hits,
-      {
-        title: `Search for “${query.trim()}”`,
-        sub: 'Your search engine',
-        intent: 'Search',
-        icon: 'search',
-      } as Row,
-    ]
-  }, [query])
-  const current = Math.min(active, rows.length - 1)
-
-  const onKey = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      setActive((current + step + rows.length) % rows.length)
-    }
-    if (event.key === 'Enter') {
-      event.preventDefault()
-      setDone(`${rows[current].intent}: ${rows[current].title}`)
-    }
-  }
-
-  return (
-    <div className="d-command" ref={box}>
-      <label className="d-command-field">
-        <Icon name="search" size={15} />
-        <span className="visually-hidden">Search tabs, pinned tabs and the web</span>
-        <input
-          value={query}
-          onChange={(e) => {
-            touched.current = true
-            setQuery(e.target.value)
-            setActive(0)
-            setDone('')
-          }}
-          onFocus={() => (touched.current = true)}
-          onKeyDown={onKey}
-          placeholder="Search or enter address"
-          spellCheck={false}
-          autoComplete="off"
-          aria-controls="d-command-list"
-          aria-activedescendant={`d-command-${current}`}
-        />
-        <kbd>esc</kbd>
-      </label>
-      <ul id="d-command-list" className="d-command-list" role="listbox" aria-label="Results">
-        {rows.map((row, i) => (
-          <li
-            key={row.title}
-            id={`d-command-${i}`}
-            role="option"
-            aria-selected={i === current}
-            className="d-command-row"
-            onPointerEnter={() => setActive(i)}
-            onClick={() => setDone(`${row.intent}: ${row.title}`)}
-          >
-            {row.site ? (
-              <Glyph site={row.site} size={18} />
-            ) : (
-              <span className="d-command-icon">
-                <Icon name={row.icon ?? 'search'} size={14} />
-              </span>
-            )}
-            <span className="d-command-title">
-              <b>{row.title}</b>
-              <span>{row.sub}</span>
-            </span>
-            <span className="d-command-intent">{row.intent}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="d-status" aria-live="polite">
-        {done}
-      </p>
+            </div>
+          ))}
+        </div>
+        <div className="d-switcher" role="group" aria-label="Spaces">
+          {spaces.map((s, i) => (
+            <button
+              key={s.key}
+              type="button"
+              aria-pressed={i === active}
+              aria-label={`${s.name} Space`}
+              onClick={() => go(i)}
+            >
+              {s.key}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="d-spaces-page" aria-hidden="true">
+        <span className="d-page-host">
+          <Glyph site={space.tabs[0]} size={12} /> {space.tabs[0].host}
+        </span>
+        <span className="d-pane-hero" style={{ '--tint': space.tabs[0].tint } as CSSProperties} />
+        <Lines n={5} short />
+      </div>
     </div>
   )
 }
@@ -312,7 +206,7 @@ export function SplitDemo() {
               {site.title}
             </span>
             <span className="d-pane-hero" style={{ '--tint': site.tint } as CSSProperties} />
-            <Lines n={count > 2 && i > 0 ? 2 : 4} short />
+            <Lines n={count === 2 ? 10 : count > 2 && i > 0 ? 2 : 4} short />
           </div>
         ))}
         <div

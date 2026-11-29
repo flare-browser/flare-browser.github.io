@@ -161,6 +161,14 @@ test('no false or banned claims, Flare title, Arc never in headings', async ({ p
     'everything you need',
     'sub-millisecond',
     '46%',
+    // Lines from another browser's site; this one says things its own way.
+    'what it does best',
+    'known issues',
+    'get flare',
+    'one box for everything',
+    'doesn’t do yet',
+    'you can build it',
+    'one for work, one for home',
   ])
     expect(text).not.toContain(bad)
   await expect(page).toHaveTitle(/^Flare/)
@@ -187,6 +195,18 @@ test('home sections appear in the argued order', async ({ page }) => {
     'faq',
     'get',
   ])
+})
+test('the preview names its gaps, numbered, with a way to report more', async ({ page }) => {
+  await page.goto('./')
+  const gaps = page.locator('#limits .gaps li')
+  await expect(gaps).toHaveCount(6)
+  await expect(page.locator('#limits .gap-n').first()).toHaveText('01')
+  for (const name of ['Apple notarization', 'Sync', 'Passwords', 'Extensions', 'Your Mac'])
+    await expect(page.locator('#limits .gaps')).toContainText(name)
+  await expect(gaps.last().getByRole('link', { name: 'roadmap' })).toHaveAttribute(
+    'href',
+    /ROADMAP\.md$/,
+  )
 })
 test('the one page lists every feature from the README', async ({ page }) => {
   await page.goto('./')
@@ -334,44 +354,40 @@ test('halftone photographs have dimensions and a NASA public-domain credit', asy
   expect(await credits.count()).toBe(await photos.count())
   for (const credit of await credits.all()) await expect(credit).toContainText('NASA')
 })
-test('feature cards each name a feature, say what it does and let you try it', async ({ page }) => {
+test('feature rows each name a feature, say what it does and let you try it', async ({ page }) => {
   await page.goto('./')
-  const cards = page.locator('#best .card')
-  await expect(cards).toHaveCount(5)
-  for (const card of await cards.all()) {
-    await expect(card.locator('h3')).not.toBeEmpty()
-    await expect(card.locator('.card-text p')).not.toBeEmpty()
-    await expect(card.locator('.card-hint')).not.toBeEmpty()
-    await expect(card.locator('.card-media').locator('button, input, a').first()).toBeAttached()
+  const rows = page.locator('#best .reel-row')
+  await expect(rows).toHaveCount(4)
+  for (const row of await rows.all()) {
+    await expect(row.locator('h3')).not.toBeEmpty()
+    await expect(row.locator('.reel-text p').first()).not.toBeEmpty()
+    await expect(row.locator('.reel-hint')).not.toBeEmpty()
+    await expect(row.locator('.reel-demo').locator('button, input, a').first()).toBeAttached()
   }
-  await expect(cards.locator('h3')).toHaveText([
-    'Spaces',
-    'One box for everything',
-    'Split view',
-    'Peek',
-    'Site Styles',
+  await expect(rows.locator('.reel-n')).toHaveText([
+    '01 · Spaces',
+    '02 · Split view',
+    '03 · Peek',
+    '04 · Site Styles',
   ])
-  await expect(page.locator('#best .section-sub')).toContainText('sketches built in HTML')
+  await expect(page.locator('#best .section-sub')).toContainText('working sketch in HTML')
 })
 test('feature sketches follow the app and work from the keyboard', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
-  // Spaces: a click or the arrow keys pick a Space.
-  const spaces = page.locator('#card-spaces .d-space')
-  await spaces.nth(1).click()
-  await expect(spaces.nth(1)).toHaveAttribute('aria-pressed', 'true')
-  await page.keyboard.press('ArrowRight')
-  await expect(spaces.nth(2)).toHaveAttribute('aria-pressed', 'true')
-  // Command bar: the app's own row labels, and Return acts on the selected row.
-  const input = page.locator('#card-command input')
-  await expect(input).toHaveValue('night')
-  await expect(page.locator('#card-command [role="option"]').first()).toContainText(
-    'Switch to pinned',
+  // Spaces: the sidebar's letters, or the arrow keys, move between Spaces.
+  const switcher = page.locator('#card-spaces .d-switcher')
+  await switcher.getByRole('button', { name: 'Launch Space' }).click()
+  await expect(switcher.getByRole('button', { name: 'Launch Space' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
   )
-  await input.fill('field')
-  await expect(page.locator('#card-command [role="option"]')).toHaveCount(2)
-  await input.press('Enter')
-  await expect(page.locator('#card-command .d-status')).toHaveText('Switch to tab: Field Notes')
+  await expect(page.getByRole('region', { name: 'Launch Space' })).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(switcher.getByRole('button', { name: 'Studio Space' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
   // Split view: at most four panes, and the divider moves with the arrow keys.
   const add = page.locator('#card-split').getByRole('button', { name: 'Add pane' })
   await add.click()
@@ -406,10 +422,10 @@ test('palette has no orange', async ({ page }) => {
   for (const orange of [...oranges, 'rgb(224, 83, 42)', 'rgb(233, 168, 106)'])
     expect(css.toLowerCase()).not.toContain(orange)
 })
-test('feature card text meets AA contrast on its card', async ({ page }) => {
+test('feature row text meets AA contrast on the band', async ({ page }) => {
   await page.goto('./')
   const ratio = await page
-    .locator('#best .card-text p')
+    .locator('#best .reel-text p')
     .first()
     .evaluate((el) => {
       const rgb = (c: string) =>
@@ -425,7 +441,6 @@ test('feature card text meets AA contrast on its card', async ({ page }) => {
         return 0.2126 * r + 0.7152 * g + 0.0722 * b
       }
       const fg = lum(rgb(getComputedStyle(el).color))
-      // The cards are a gradient over the band; the band colour stands in for it.
       const bg = lum(rgb(getComputedStyle(el.closest('#best')!).backgroundColor))
       return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
     })
@@ -645,7 +660,7 @@ test('a browser dragged onto the sidebar is imported', async ({ page, isMobile }
 test('the page ends with a download band', async ({ page }) => {
   await page.goto('./')
   const get = page.locator('#get')
-  await expect(get.getByRole('heading', { name: 'Get Flare' })).toBeVisible()
+  await expect(get.getByRole('heading', { name: 'Ready when you are.' })).toBeVisible()
   await expect(get).toContainText('1,234 GitHub stars')
   await expect(get).toContainText('last commit 2026-11-20')
   await get.getByRole('button', { name: 'Download for Mac' }).click()
@@ -730,7 +745,7 @@ test('the atlas opens any real capture and wanders between them', async ({ page 
   await page.goto('./')
   const atlas = page.locator('#atlas')
   await expect(atlas.getByRole('listitem')).toHaveCount(6)
-  await atlas.getByRole('button', { name: /One box for everything/ }).click()
+  await atlas.getByRole('button', { name: /Find a tab by typing/ }).click()
   const viewer = page.locator('dialog.atlas-viewer')
   await expect(viewer).toBeVisible()
   await expect(viewer.locator('img')).toHaveAttribute('src', /captures\/command-full\.webp$/)

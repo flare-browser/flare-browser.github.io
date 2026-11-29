@@ -39,7 +39,7 @@ const tiles: Tile[] = [
   },
   {
     id: 'command',
-    title: 'One box for everything',
+    title: 'Find a tab by typing',
     body: '⌘T finds an open tab, a pinned tab or a search, as you type.',
     alt: 'The command bar over a page, matching a pinned tab, a search and suggestions for “teenage”.',
     width: 2560,
