@@ -1,174 +1,261 @@
-/* ---------- §1 Try it: chapters that drive the hero playground ---------- */
-.chapters-wrap {
-  position: relative;
-  margin-top: var(--s7);
-  /* The halftone plume rises behind the last chapter; the shadow keeps its words legible. */
-  text-shadow: 0 1px 14px rgb(22 17 16 / 0.9);
-}
-.chapters {
-  list-style: none;
-  margin: 0;
-  padding: var(--s4) 0 0;
+/* ---------- The one pattern: big title, one line, content ---------- */
+.section-head {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s5);
+  gap: var(--s3);
+  margin-bottom: var(--s6);
 }
-.chapter {
-  width: 100%;
-  display: grid;
-  gap: 4px;
-  padding: var(--s4) 0 0;
-  border: 0;
-  border-top: 1px solid rgb(244 241 234 / 0.22);
-  background: none;
-  color: var(--on-dark);
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+.section-head h2 {
+  font-size: clamp(44px, 5.6vw, 76px);
+  line-height: 1;
 }
-.chapter:hover {
-  border-top-color: rgb(255 176 138 / 0.6);
+.section-sub {
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: var(--ink-soft);
+  max-width: 60ch;
 }
-.chapter[aria-pressed='true'] {
-  border-top-color: var(--accent-soft);
-  box-shadow: inset 0 2px 0 var(--accent-soft);
+.section-sub a {
+  color: var(--ink);
 }
-.chapter-n {
-  font: 12px/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--accent-soft);
-}
-.chapter-name {
-  font: 400 clamp(26px, 2.4vw, 34px) / 1.05 var(--font-display);
-  letter-spacing: -0.02em;
-}
-.chapter-line {
-  font-size: 15px;
+.on-dark .section-sub {
   color: var(--on-dark-soft);
 }
-.chapter[aria-pressed='true'] .chapter-line {
+.on-dark .section-sub a {
   color: var(--on-dark);
 }
-@media (max-width: 900px) {
-  .chapters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s4) var(--s5);
-  }
+.section-body {
+  display: grid;
+  gap: var(--s5);
+  min-width: 0;
+}
+.section-note {
+  color: var(--ink-soft);
+  font-size: 15px;
 }
 
-/* ---------- §3 What we still owe you: an IOU slip, the receipt's counterpart ---------- */
-:root {
-  --slip: #fbf1d9;
-  --slip-edge: #1b1614;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --slip: #2a2219;
-    --slip-edge: #f2ebe6;
-  }
-}
-:root[data-theme='dark'] {
-  --slip: #2a2219;
-  --slip-edge: #f2ebe6;
-}
-.iou-wrap {
+/* ---------- What it does best: feature cards on the dark band ---------- */
+#best {
   position: relative;
-  max-width: 620px;
+  /* clip, not hidden: a scroll container would stop the cards' view() reveal. */
+  overflow: clip;
+  background:
+    radial-gradient(55% 32% at 50% 22%, rgb(196 61 27 / 0.2), transparent 75%), var(--band-deep);
 }
-.iou {
-  --tooth: 10px;
-  position: relative;
-  background: var(--slip);
-  padding: calc(var(--s5) + var(--tooth)) var(--s5) var(--s5);
-  font: 14px/1.55 var(--font-mono);
-  border-bottom: 6px solid var(--slip-edge);
-  box-shadow: 0 30px 50px -36px rgb(22 17 16 / 0.55);
-  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    calc(2 * var(--tooth)) 100%;
-  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    calc(2 * var(--tooth)) 100%;
-}
-.iou dl {
+.cards {
+  list-style: none;
   margin: 0;
-}
-.iou-stamp {
-  position: absolute;
-  top: calc(var(--s5) + var(--tooth) - 4px);
-  right: var(--s5);
-  padding: 0 10px;
-  border: 3px double var(--accent);
-  border-radius: 6px;
-  color: var(--accent);
-  font: 400 30px/1.1 var(--font-display);
-  letter-spacing: 0.06em;
-  transform: rotate(-11deg);
-  opacity: 0.85;
-  pointer-events: none;
-}
-.iou .receipt-head {
-  padding-right: 72px;
-  text-align: left;
-}
-@media (max-width: 460px) {
-  .iou {
-    padding-inline: var(--s4);
-    font-size: 13px;
-  }
-}
-
-/* ---------- /features: the index ---------- */
-.index {
-  border-top: 1px solid var(--ink);
-}
-.index-part {
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--s5);
-  padding: var(--s5) 0 var(--s6);
+  gap: var(--s4);
+}
+.card {
+  --edge: rgb(244 241 234 / 0.09);
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--edge);
+  background:
+    radial-gradient(90% 60% at 50% 100%, rgb(196 61 27 / 0.16), transparent 70%),
+    linear-gradient(180deg, #241c19, #1a1412);
+  box-shadow:
+    inset 0 1px 0 rgb(244 241 234 / 0.06),
+    0 30px 60px -40px rgb(0 0 0 / 0.8);
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+.card:hover,
+.card:focus-within {
+  --edge: rgb(255 176 138 / 0.28);
+}
+.card-wide {
+  grid-column: span 7;
+}
+#card-command {
+  grid-column: span 5;
+}
+.card-text {
+  padding: 28px 28px 0;
+  display: grid;
+  gap: 6px;
+}
+.card h3 {
+  font: 600 20px/1.25 var(--font-text);
+  letter-spacing: -0.01em;
+  color: var(--on-dark);
+}
+.card-text p {
+  color: var(--on-dark-soft);
+  font-size: 15.5px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+.card-media {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding: 24px 28px 8px;
+  min-height: 300px;
+  min-width: 0;
+}
+.card-hint {
+  padding: 4px 28px 22px;
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  opacity: 0.8;
+}
+#best .more-link a {
+  color: var(--accent-soft);
+}
+.more-link {
+  font-size: 17px;
+  margin-top: var(--s3);
+}
+.more-link a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.more-link a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .card,
+  .card-wide,
+  #card-command {
+    grid-column: span 6;
+  }
+  .card-wide {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 680px) {
+  .card,
+  #card-command {
+    grid-column: 1 / -1;
+  }
+  .card-text {
+    padding: 22px 22px 0;
+  }
+  .card-media {
+    padding: 20px 22px 6px;
+    min-height: 0;
+  }
+  .card-hint {
+    padding: 4px 22px 18px;
+  }
+}
+
+/* ---------- Known issues ---------- */
+.limits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+  border-top: 1px solid var(--rule);
+}
+.limits li {
+  padding: var(--s4) 0;
   border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
 }
-.index-part h3 {
-  grid-column: 1 / span 4;
-  font-size: clamp(28px, 2.6vw, 36px);
+.limits a {
+  color: var(--ink);
 }
-.index-part dl {
-  grid-column: 5 / span 8;
+
+/* ---------- Download ---------- */
+.get-body .flare-mark {
+  margin-bottom: var(--s3);
+  box-shadow: 0 20px 60px -10px rgb(196 61 27 / 0.6);
+}
+
+/* ---------- Features page ---------- */
+.page-h1 {
+  font-size: clamp(52px, 7.6vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  padding-top: var(--s6);
+}
+.page-sub {
+  margin-top: var(--s5);
+  max-width: 52ch;
+}
+.page-sub a {
+  color: var(--on-dark);
+}
+.feature-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--s4);
+}
+.feature-group {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  padding: 28px;
+}
+.feature-group h3 {
+  font-size: 30px;
+  margin-bottom: var(--s4);
+}
+.feature-group dl {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s5);
 }
-.index-entry dt {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s3);
+.feature-group dl > div {
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--rule);
+}
+.feature-group dt {
   font-weight: 600;
 }
-.index-n {
-  font: 12px/1 var(--font-mono);
-  color: var(--accent);
-}
-.index-entry dd {
-  margin: 4px 0 0;
-  padding-left: calc(2ch + var(--s3));
+.feature-group dd {
+  margin: 2px 0 0;
   color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.5;
 }
-@media (max-width: 900px) {
-  .index-part h3,
-  .index-part dl {
-    grid-column: 1 / -1;
+
+/* A section whose title sits beside its content (the receipt). */
+@media (min-width: 900px) {
+  .section-split .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s7);
+    align-items: start;
   }
-  .index-part h3 {
-    margin-bottom: var(--s4);
+  .section-split .section-head {
+    position: sticky;
+    top: 120px;
   }
 }
-@media (max-width: 640px) {
-  .index-part dl {
-    grid-template-columns: 1fr;
-  }
+
+/* Home: the hero runs straight into the dark feature band, with no paper strip between them. */
+#hero .hero-stage {
+  background: linear-gradient(180deg, transparent 0, transparent 46%, var(--band-deep) 46%);
+}
+#hero .hero-figure figcaption {
+  color: var(--on-dark-soft) !important;
+}
+#hero + #best {
+  margin-top: 0;
+  padding-top: var(--s7);
+}
+#hero .pg-reset {
+  color: var(--on-dark);
+  border-color: rgb(244 241 234 / 0.22);
+}
+#hero .pg-reset:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
+/* The film band follows the feature band directly, with no paper strip between them. */
+#best + #film {
+  margin-top: 0;
 }

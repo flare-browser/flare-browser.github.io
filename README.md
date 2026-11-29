@@ -22,7 +22,7 @@ npm run lint
 npm run format:check
 ```
 
-The test server serves the generated files the way Pages does. `scripts/build-routes.mjs` writes the physical developer route, `.nojekyll`, sitemap and error document. The browser itself is built by `Tools/build-app.sh` in the flare-browser repository.
+The test server serves the generated files the way Pages does. The site is one page; `scripts/build-routes.mjs` writes `.nojekyll`, the sitemap, `robots.txt` and the error document. The browser itself is built by `Tools/build-app.sh` in the flare-browser repository.
 
 ## Native media and downloads
 
@@ -39,11 +39,11 @@ https://flare-browser.github.io/downloads/release.json) and the Homebrew cask in
 
 ## Layout
 
-- `src/App.tsx`: home page, assembled from `src/sections/*`.
-- `src/DeveloperPage.tsx`: developer page and local iframe workbench.
-- `src/components`: header and footer shell, download dialog, Figure, Section, brand and handwriting.
+- `src/App.tsx`: the one page, assembled from `src/sections/*`.
+- `src/demos`: the live sketches in the feature cards.
+- `src/components`: header and footer shell, download dialog, Figure, Section and brand.
 - `src/site.ts`: brand, deployment paths, repository URL, figures, FAQ and import sources.
-- `src/styles/*.css`, `src/ink.css`: tokens, base, sections, motion and pen styles.
+- `src/styles/*.css`: tokens, base, sections, motion, cards and sketches.
 - `video`: capture, score and film composition sources.
 - `tests`: desktop/mobile interaction and production-path checks.
 

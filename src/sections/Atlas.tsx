@@ -107,11 +107,10 @@ export function Atlas() {
   return (
     <Section
       id="atlas"
-      mark="§4"
-      label="Around the app"
-      fact="Real captures · Flare 1.0"
       title="And the little things."
-      full={
+      sub="Real captures from Flare 1.0. Open any of them for a closer look."
+    >
+      {
         <>
           <ul className="atlas" aria-label="More of Flare">
             {tiles.map((t, i) => (
@@ -198,11 +197,6 @@ export function Atlas() {
           </dialog>
         </>
       }
-    >
-      <p className="lede">
-        Flare is full of small things that make a day of browsing easier. Open any of them for a
-        closer look.
-      </p>
     </Section>
   )
 }

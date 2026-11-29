@@ -1,24 +1,18 @@
 import type { ReactNode } from 'react'
 
-/** The one pattern: a mono header row, then a 12-column grid with the title in 4 and the body in 8. */
+/** The one pattern: a large title, one line under it, then the section's content at full width. */
 export function Section({
   id,
-  mark,
-  label,
-  fact,
   title,
+  sub,
   children,
-  full,
   dark = false,
   className = '',
 }: {
   id: string
-  mark: string
-  label: string
-  fact: ReactNode
   title: ReactNode
+  sub?: ReactNode
   children?: ReactNode
-  full?: ReactNode
   dark?: boolean
   className?: string
 }) {
@@ -29,19 +23,11 @@ export function Section({
       aria-labelledby={`${id}-title`}
     >
       <div className="wrap">
-        <div className="row">
-          <span className="mark">{mark}</span>
-          <span>{label}</span>
-          <span className="fill" aria-hidden="true"></span>
-          <span>{fact}</span>
-        </div>
-        <div className="grid">
-          <h2 id={`${id}-title`} className="c-title">
-            {title}
-          </h2>
-          <div className="c-body">{children}</div>
-          {full && <div className="c-full">{full}</div>}
-        </div>
+        <header className="section-head">
+          <h2 id={`${id}-title`}>{title}</h2>
+          {sub && <p className="section-sub">{sub}</p>}
+        </header>
+        <div className="section-body">{children}</div>
       </div>
     </section>
   )

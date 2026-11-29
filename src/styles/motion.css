@@ -1,4 +1,4 @@
-/* Motion inventory: headline words on load, [data-reveal] on scroll, ink notes (ink.css).
+/* Motion inventory: headline words on load, [data-reveal] on scroll.
    Content is visible by default; hidden start states exist only where an animation will end them. */
 @keyframes word-in {
   from {

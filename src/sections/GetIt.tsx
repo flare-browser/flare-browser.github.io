@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FlareMark } from '../components/Brand'
 import { CopyCommand } from '../components/CopyCommand'
 import { Icon } from '../components/Icon'
 import { installCommand, useDownload } from '../download'
@@ -25,22 +26,19 @@ function useRepo() {
   return repo
 }
 
-export function GetIt({ mark = '§4' }: { mark?: string }) {
+export function GetIt() {
   const download = useDownload()
   const repo = useRepo()
   const size = (release.sizeBytes / 1048576).toFixed(1)
   return (
     <section id="get" className="get on-dark" aria-labelledby="get-title">
       <div className="wrap">
-        <div className="row">
-          <span className="mark">{mark}</span>
-          <span>Download</span>
-          <span className="fill" aria-hidden="true"></span>
-          <span>Apple silicon · macOS 13+</span>
-        </div>
         <div className="get-body">
-          <h2 id="get-title">Ready when you are.</h2>
-          <p className="get-sub">Free, open source and yours to keep.</p>
+          <FlareMark size={88} />
+          <h2 id="get-title">Get {BRAND}</h2>
+          <p className="get-sub">
+            Free and open source. macOS 13 or later, on a Mac with Apple silicon.
+          </p>
           <div className="get-actions">
             <button className="button" onClick={download}>
               Download for Mac

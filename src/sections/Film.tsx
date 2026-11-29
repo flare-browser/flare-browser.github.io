@@ -6,11 +6,10 @@ export function Film() {
     <Section
       id="film"
       dark
-      mark="§3"
-      label="The film"
-      fact="36 s · captions · sound"
       title="Thirty seconds of the real app."
-      full={
+      sub="Recorded from the real app on real websites. 36 seconds, with captions."
+    >
+      {
         <div className="frame frame-dark film-frame" data-reveal>
           <div className="frame-media">
             <video
@@ -37,8 +36,6 @@ export function Film() {
           </div>
         </div>
       }
-    >
-      <p className="lede">Recorded from the real app on real websites.</p>
     </Section>
   )
 }

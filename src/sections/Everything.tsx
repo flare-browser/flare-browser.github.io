@@ -1,13 +1,5 @@
-import { Compare } from './components/Compare'
-import { Figure } from './components/Figure'
-import { SiteShell } from './components/SiteShell'
-import { Section } from './components/Section'
-import { Atlas } from './sections/Atlas'
-import { Faq } from './sections/Faq'
-import { Film } from './sections/Film'
-import { GetIt } from './sections/GetIt'
-import { Move } from './sections/Move'
-import { BRAND, figures, release, SOURCE } from './site'
+import { Section } from '../components/Section'
+import { BRAND, SOURCE } from '../site'
 
 /** Every feature, grouped as the browser README lists them. Limits sit next to the feature they limit. */
 const groups: { name: string; items: [string, string][] }[] = [
@@ -96,94 +88,34 @@ const groups: { name: string; items: [string, string][] }[] = [
   },
 ]
 
-export default function FeaturesPage() {
+export function Everything() {
   const count = groups.reduce((sum, group) => sum + group.items.length, 0)
-  let n = 0
   return (
-    <SiteShell page="features">
-      <main id="main">
-        <section className="hero hero-missing hero-page on-dark" aria-labelledby="hero-title">
-          <div className="wrap hero-top">
-            <div className="row">
-              <span className="mark">§0</span>
-              <span>{BRAND} features</span>
-              <span className="fill" aria-hidden="true"></span>
-              <span>
-                {count} entries · from the <a href={`${SOURCE}#features`}>README</a>
-              </span>
-            </div>
-            <div className="grid hero-grid">
-              <h1 id="hero-title" className="c-full">
-                Everything in the box.
-              </h1>
-              <p className="c-title hero-sub">
-                Every feature in the {release.version} preview, with its limits next to it.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Section
-          id="list"
-          mark="§1"
-          label="Index"
-          fact={`${groups.length} parts · ${count} entries`}
-          title="The index."
-          full={
-            <div className="index">
-              {groups.map((group) => (
-                <section key={group.name} className="index-part" aria-label={group.name}>
-                  <h3>{group.name}</h3>
-                  <dl>
-                    {group.items.map(([name, body]) => (
-                      <div key={name} className="index-entry">
-                        <dt>
-                          <span className="index-n">{String(++n).padStart(2, '0')}</span>
-                          {name}
-                        </dt>
-                        <dd>{body}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
+    <Section
+      id="everything"
+      title="Everything else."
+      sub={
+        <>
+          {count} features in the preview, from the <a href={`${SOURCE}#features`}>README</a>. Each
+          one names its limits.
+        </>
+      }
+    >
+      <div className="feature-groups">
+        {groups.map((group) => (
+          <section key={group.name} className="feature-group" aria-label={group.name}>
+            <h3>{group.name}</h3>
+            <dl>
+              {group.items.map(([name, body]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{body}</dd>
+                </div>
               ))}
-            </div>
-          }
-        >
-          <p className="lede">
-            Grouped the way you’ll reach for them. Try the first four on the home page.
-          </p>
-        </Section>
-        <Section
-          id="styles"
-          mark="§2"
-          label="Site Styles"
-          fact="Two real captures"
-          title="Before and after."
-          full={
-            <Figure
-              fig={{ ...figures.wikiAfter, marks: [] }}
-              n={2}
-              media={
-                <Compare
-                  before={figures.wikiBefore}
-                  after={figures.wikiAfter}
-                  label="Drag to compare Wikipedia before and after the Site Style"
-                />
-              }
-            />
-          }
-        >
-          <p className="lede">
-            The same Wikipedia article in {BRAND}, with and without a Site Style. Drag the handle.
-          </p>
-        </Section>
-        <Film />
-        <Atlas />
-        <Move />
-        <Faq />
-        <GetIt mark="§7" />
-      </main>
-    </SiteShell>
+            </dl>
+          </section>
+        ))}
+      </div>
+    </Section>
   )
 }

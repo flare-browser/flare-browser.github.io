@@ -3,7 +3,7 @@ import { faq } from '../site'
 
 export function Faq() {
   return (
-    <Section id="faq" mark="§6" label="Questions" fact="Plain answers" title="Before you download.">
+    <Section id="faq" title="Questions." sub="Plain answers, before you download.">
       <div className="faq">
         {faq.map((item) => (
           <details key={item.q}>

@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url'
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const build =
-  process.env.FLARE_BUILD_DIR || process.env.FLARE_CHROMIUM_BUILD_DIR || path.join(site, '../flare-browser/build/flare-chromium')
+  process.env.FLARE_BUILD_DIR ||
+  process.env.FLARE_CHROMIUM_BUILD_DIR ||
+  path.join(site, '../flare-browser/build/flare-chromium')
 const binary = path.join(build, 'Release/Flare.app/Contents/MacOS/Flare')
 const out = path.join(site, 'reference/flare-current')
 const film = process.argv.includes('--film')

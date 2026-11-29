@@ -274,15 +274,9 @@ export function Move() {
   return (
     <Section
       id="move"
-      mark="§5"
-      label="Moving in"
-      fact="Safari · Chrome · Firefox · and more"
-      title="Bring your Spaces with you."
+      title="Bring your bookmarks with you."
+      sub="From Safari, Chrome, Firefox, Brave, Edge, Vivaldi, Opera or Zen. Each browser becomes a Space. Passwords, cookies, extensions and history stay behind."
     >
-      <p className="lede">
-        Bring your bookmarks over from Safari, Chrome, Firefox, Brave, Edge, Vivaldi, Opera or Zen.
-        Each browser becomes a Space. Passwords, cookies, extensions and history stay behind.
-      </p>
       <div className="import-demo">
         <div>
           <p className="import-ask">

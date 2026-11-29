@@ -28,10 +28,9 @@ export function Receipt() {
   return (
     <Section
       id="yours"
-      mark="§2"
-      label="Ownership"
-      fact="Every line links to its proof"
-      title="The fine print, in plain words."
+      className="section-split"
+      title="Yours to keep."
+      sub="No account, no analytics, nothing sent home. Every line links to its proof."
     >
       <div className="receipt-wrap" data-ink-region>
         <div className="receipt">
@@ -66,9 +65,8 @@ export function Receipt() {
           </dl>
         </div>
       </div>
-      <p className="lede">
-        Every line links to its proof. {BRAND} still uses the network for the pages you visit, like
-        any browser.
+      <p className="section-note">
+        {BRAND} still uses the network for the pages you visit, like any browser.
       </p>
     </Section>
   )
