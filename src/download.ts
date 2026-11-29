@@ -7,5 +7,6 @@ export const useDownload = () => useContext(DownloadContext)
 export const installCommand = () =>
   `curl -fsSL ${new URL(asset('install.sh'), window.location.href).href} | sh`
 
+/** Trusting the tap is the one step Homebrew requires for a third-party tap; `brew install` taps it itself. */
 export const brewCommand =
-  'brew tap flare-browser/flare && brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare'
+  'brew trust flare-browser/flare && brew install --cask flare-browser/flare/flare'
