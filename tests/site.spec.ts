@@ -659,7 +659,7 @@ test('download window offers a one-line install and first-open steps', async ({
   await page.goto('./')
   await page.locator('#hero').getByRole('button', { name: 'Download for Mac' }).click()
   const dialog = page.getByRole('dialog', { name: 'Flare download' })
-  const command = dialog.locator('.install-line code')
+  const command = dialog.locator('.install-way').first().locator('.install-line code')
   await expect(command).toHaveText(/^curl -fsSL http\S+\/install\.sh \| sh$/)
   await expect(command).toContainText(`${prefix}install.sh`)
   await dialog.getByRole('button', { name: 'Copy' }).click()
@@ -669,6 +669,10 @@ test('download window offers a one-line install and first-open steps', async ({
     'href',
     'x-apple.systempreferences:com.apple.preference.security',
   )
+  await dialog.getByText('Install with Homebrew').click()
+  await expect(dialog.locator('details .install-line code')).toContainText('brew install --cask')
+  const widths = await dialog.evaluate((box) => [box.scrollWidth, box.clientWidth])
+  expect(widths[0]).toBe(widths[1])
   const script = await (await request.get(`${prefix}install.sh`)).text()
   expect(script.startsWith('#!/bin/sh')).toBe(true)
   expect(script).toContain('downloads/release.json')

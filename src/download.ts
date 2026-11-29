@@ -6,3 +6,6 @@ export const useDownload = () => useContext(DownloadContext)
 /** The one-line install: curl doesn't mark files as downloaded, so macOS doesn't stop the first launch. */
 export const installCommand = () =>
   `curl -fsSL ${new URL(asset('install.sh'), window.location.href).href} | sh`
+
+export const brewCommand =
+  'brew tap flare-browser/flare && brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare'

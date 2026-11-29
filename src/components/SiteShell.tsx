@@ -3,10 +3,9 @@ import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Brand, FlareMark } from './Brand'
 import { CopyCommand } from './CopyCommand'
-import { installCommand } from '../download'
 import { Icon } from './Icon'
 import { ThemeToggle } from './ThemeToggle'
-import { DownloadContext } from '../download'
+import { brewCommand, DownloadContext, installCommand } from '../download'
 import { useReveal } from '../useReveal'
 import { asset, BASE, BRAND, DOWNLOAD_URL, photos, release, SOURCE } from '../site'
 
@@ -179,63 +178,62 @@ export function DownloadDialog({ onClose }: { onClose: () => void }) {
         Free for Macs with Apple silicon, macOS 13 or later. Version {release.version} · {size} MB.
       </p>
 
-      <section className="install-way" aria-labelledby="install-easy">
-        <h3 id="install-easy">
-          Easiest: one line in Terminal <span className="install-tag">No warnings</span>
-        </h3>
-        <ol className="install-steps">
-          <li>Open Terminal (press ⌘ Space, type Terminal, press Return).</li>
-          <li>Paste this line and press Return.</li>
-        </ol>
-        <CopyCommand command={installCommand()} />
-        <p className="release-facts">
-          It downloads {BRAND}, checks it against the published checksum, puts it in Applications
-          and opens it. No password needed. Later updates install from inside the app.{' '}
-          <a href={asset('install.sh')}>Read the script</a>
-        </p>
-      </section>
-
-      <section className="install-way" aria-labelledby="install-zip">
-        <h3 id="install-zip">Or download the app</h3>
-        <a className="button button-ghost-ink" href={DOWNLOAD_URL} download>
-          Download .zip
-          <Icon name="download" size={16} />
-        </a>
-        <div className="first-open">
-          <p>
-            <b>The first time you open it</b>, macOS says “{BRAND}” Not Opened, because it isn't
-            notarized by Apple yet. It happens once:
-          </p>
+      <div className="install-ways">
+        <section className="install-way" aria-labelledby="install-easy">
+          <h3 id="install-easy">
+            Easiest: one line in Terminal <span className="install-tag">No warnings</span>
+          </h3>
           <ol className="install-steps">
-            <li>
-              Open the app from your Downloads folder, then click <b>Done</b> (not Move to Trash).
-            </li>
-            <li>
-              Click this button, which opens <b>Privacy & Security</b> in System Settings:{' '}
-              <a
-                className="button button-small"
-                href="x-apple.systempreferences:com.apple.preference.security"
-              >
-                Open Privacy & Security
-              </a>
-            </li>
-            <li>
-              Scroll down, click <b>Open Anyway</b> next to {BRAND} and enter your Mac password. The
-              button stays there for about an hour.
-            </li>
+            <li>Open Terminal (press ⌘ Space, type Terminal, press Return).</li>
+            <li>Paste this line and press Return.</li>
           </ol>
-          <p>
-            On macOS 13 and 14 it's simpler: Control-click the app, choose Open, then Open again.
+          <CopyCommand command={installCommand()} />
+          <p className="release-facts">
+            It downloads {BRAND}, checks it against the published checksum, puts it in Applications
+            and opens it. No password needed. Later updates install from inside the app.{' '}
+            <a href={asset('install.sh')}>Read the script</a>
           </p>
-        </div>
-      </section>
+        </section>
+
+        <section className="install-way" aria-labelledby="install-zip">
+          <h3 id="install-zip">Or download the app</h3>
+          <a className="button button-ghost-ink" href={DOWNLOAD_URL} download>
+            Download .zip
+            <Icon name="download" size={16} />
+          </a>
+          <div className="first-open">
+            <p>
+              <b>The first time you open it</b>, macOS says “{BRAND}” Not Opened, because it isn't
+              notarized by Apple yet. It happens once:
+            </p>
+            <ol className="install-steps">
+              <li>
+                Open the app from your Downloads folder, then click <b>Done</b> (not Move to Trash).
+              </li>
+              <li>
+                Click this button, which opens <b>Privacy & Security</b> in System Settings:{' '}
+                <a
+                  className="button button-small"
+                  href="x-apple.systempreferences:com.apple.preference.security"
+                >
+                  Open Privacy & Security
+                </a>
+              </li>
+              <li>
+                Scroll down, click <b>Open Anyway</b> next to {BRAND} and enter your Mac password.
+                The button stays there for about an hour.
+              </li>
+            </ol>
+            <p>
+              On macOS 13 and 14 it's simpler: Control-click the app, choose Open, then Open again.
+            </p>
+          </div>
+        </section>
+      </div>
 
       <details>
         <summary>Install with Homebrew</summary>
-        <pre>
-          brew tap flare-browser/flare &amp;&amp; brew trust flare-browser/flare; brew install
-          --cask flare-browser/flare/flare
-        </pre>
+        <CopyCommand command={brewCommand} />
         <p>
           Homebrew keeps it in Applications. {BRAND} updates itself from {BRAND} ▸ Check for
           Updates.

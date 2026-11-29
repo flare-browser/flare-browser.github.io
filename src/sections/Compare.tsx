@@ -188,10 +188,10 @@ export function Compare() {
         </table>
       </div>
       <p className="cmp-notes">
-        Flare 1.1.0, Chrome 158 and Brave 158 on a MacBook Air (M3, 16 GB) on 29 November 2026, with Orbit’s
-        published benchmark script, unchanged: medians of seven warm starts and three memory readings. The Mac
-        was busy with other work during the run, the same for every browser, so small gaps are noise.{' '}
-        <a href={BENCH}>Every reading</a>. Sources for the others:{' '}
+        Flare 1.1.0, Chrome 158 and Brave 158 on a MacBook Air (M3, 16 GB) on 29 November 2026, with
+        Orbit’s published benchmark script, unchanged: medians of seven warm starts and three memory
+        readings. The Mac was busy with other work during the run, the same for every browser, so
+        small gaps are noise. <a href={BENCH}>Every reading</a>. Sources for the others:{' '}
         <a href="https://support.google.com/chrome/answer/16971124">Chrome split view</a>,{' '}
         <a href="https://support.brave.app/hc/en-us/articles/35087087593997">Brave split view</a>,{' '}
         <a href="https://support.brave.app/hc/articles/34070140231821">Brave’s own-model AI</a>.

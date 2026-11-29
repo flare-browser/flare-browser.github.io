@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CopyCommand } from '../components/CopyCommand'
 import { Icon } from '../components/Icon'
-import { installCommand, useDownload } from '../download'
+import { brewCommand, installCommand, useDownload } from '../download'
 import { BRAND, release, SOURCE } from '../site'
 
 type Repo = { stars: number; pushed: string }
@@ -74,7 +74,7 @@ export function GetIt() {
             </p>
             <CopyCommand command={installCommand()} />
             <p>With Homebrew:</p>
-            <CopyCommand command="brew tap flare-browser/flare && brew trust flare-browser/flare; brew install --cask flare-browser/flare/flare" />
+            <CopyCommand command={brewCommand} />
           </div>
         </div>
       </div>
