@@ -927,15 +927,6 @@ details[open] > summary .import-chevron {
   }
 }
 
-/* ---------- Film ---------- */
-.film-frame .frame-media {
-  background: var(--band-deep);
-}
-.film-frame video {
-  aspect-ratio: 1280 / 900;
-  background: var(--band-deep);
-}
-
 /* ---------- FAQ ---------- */
 .faq {
   border-top: 1px solid var(--ink);

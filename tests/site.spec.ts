@@ -88,31 +88,6 @@ test('header navigation and mobile menu jump to sections of the one page', async
     'The browser nobody can take away.',
   )
 })
-test('recording is playable and complete under the project base path', async ({ page }) => {
-  await page.goto('./')
-  await expect(page.locator('#film video source')).toHaveAttribute(
-    'src',
-    `${prefix}media/Flare-film.mp4`,
-  )
-  await expect(page.locator('#film video')).toHaveAttribute(
-    'poster',
-    `${prefix}media/Flare-poster.webp`,
-  )
-  const metadata = await page.locator('#film video').evaluate(async (element) => {
-    const v = element as HTMLVideoElement
-    v.load()
-    if (v.readyState < 1)
-      await new Promise<void>((resolve, reject) => {
-        v.onloadedmetadata = () => resolve()
-        v.onerror = () => reject(Error(v.error?.message))
-      })
-    return { duration: v.duration, width: v.videoWidth, height: v.videoHeight }
-  })
-  expect(metadata.duration).toBeGreaterThan(35)
-  expect(metadata.duration).toBeLessThan(37)
-  expect(metadata.width).toBe(1920)
-  expect(metadata.height).toBe(1350)
-})
 test('reduced motion shows every revealed element, and the home page carries no handwriting', async ({
   page,
 }) => {
@@ -186,7 +161,6 @@ test('home sections appear in the argued order', async ({ page }) => {
   expect(ids).toEqual([
     'hero',
     'best',
-    'film',
     'atlas',
     'everything',
     'move',
@@ -739,7 +713,7 @@ test('an odd answer from GitHub hides the numbers and keeps the page', async ({ 
   )
   await page.goto('./')
   await expect(page.locator('#get .get-stats li')).toHaveCount(4)
-  await expect(page.locator('main > section')).toHaveCount(10)
+  await expect(page.locator('main > section')).toHaveCount(9)
 })
 test('the atlas opens any real capture and wanders between them', async ({ page }) => {
   await page.goto('./')

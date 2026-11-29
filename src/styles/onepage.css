@@ -253,8 +253,3 @@
   color: var(--accent-soft);
   border-color: var(--accent-soft);
 }
-
-/* The film band follows the feature band directly, with no paper strip between them. */
-#best + #film {
-  margin-top: 0;
-}

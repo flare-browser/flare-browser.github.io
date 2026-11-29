@@ -26,7 +26,7 @@ The test server serves the generated files the way Pages does. The site is one p
 
 ## Native media and downloads
 
-Read `video/README.md` before refreshing screenshots or the film. `public/native-flare/manifest.json` lists the published stills and their hashes.
+Read `video/README.md` before refreshing screenshots. The film is off the site for now; `video/` keeps the tools to record a new one. `public/native-flare/manifest.json` lists the published stills and their hashes.
 
 To package a Flare release (after `Tools/package-app.py` in `../flare-browser` has made `build/Flare.app` there):
 

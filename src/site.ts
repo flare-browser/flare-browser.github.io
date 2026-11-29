@@ -139,9 +139,3 @@ export const photos = {
       'https://commons.wikimedia.org/wiki/File:Nancy_Grace_Roman_Space_Telescope_Launch_(NHQ202608300001).jpg',
   },
 } satisfies Record<string, Photo>
-
-export const FILM = {
-  video: 'media/Flare-film.mp4',
-  captions: 'media/Flare-film.vtt',
-  poster: 'media/Flare-poster.webp',
-}
