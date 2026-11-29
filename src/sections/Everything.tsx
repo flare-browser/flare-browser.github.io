@@ -73,7 +73,7 @@ const groups: { name: string; items: [string, string][] }[] = [
     items: [
       [
         'Import',
-        'Bookmarks and history from Safari, Firefox and Chromium-family browsers, or a bookmarks file. Passwords, cookies and extensions stay behind.',
+        'Bookmarks from Safari, Firefox and Chromium-family browsers, or a bookmarks file. History, passwords, cookies and extensions stay behind.',
       ],
       [
         'Saved logins and addresses',

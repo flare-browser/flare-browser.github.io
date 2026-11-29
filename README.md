@@ -1,9 +1,8 @@
 # Flare website
 
 The site for [Flare](https://github.com/flare-browser/flare), published at https://flare-browser.github.io/ by this
-repository's GitHub Pages workflow. Every product claim comes from the Flare source (`App/`, `Sources/` in the
-flare-browser repository). Scripts that drive or package the app expect that repository checked out beside this one,
-at `../flare-browser`.
+repository's GitHub Pages workflow. Every product claim comes from the Flare source (`App/`, `Sources/` in that
+repository). Scripts that drive or package the app expect a checkout of it beside this one, at `../flare-browser`.
 
 ```sh
 npm ci
@@ -22,7 +21,7 @@ npm run lint
 npm run format:check
 ```
 
-The test server serves the generated files the way Pages does. The site is one page; `scripts/build-routes.mjs` writes `.nojekyll`, the sitemap, `robots.txt` and the error document. The browser itself is built by `Tools/build-app.sh` in the flare-browser repository.
+The test server serves the generated files the way Pages does. The site is one page; `scripts/build-routes.mjs` writes `.nojekyll`, the sitemap, `robots.txt` and the error document. The browser itself is built by `Tools/build-app.sh` in the flare repository.
 
 ## Native media and downloads
 

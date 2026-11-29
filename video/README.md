@@ -4,7 +4,7 @@ The stills and the film are captures of a real Flare build loading real public w
 
 ## Reproduce
 
-From this repository, after `Tools/build-app.sh` in the flare-browser repository checked out beside it (`../flare-browser`):
+From this repository, after `Tools/build-app.sh` in a checkout of the [flare](https://github.com/flare-browser/flare) repository beside it (`../flare-browser`):
 
 ```sh
 python3 -m venv /tmp/flare-video-tools
@@ -27,8 +27,8 @@ Check every still and a contact sheet of the film before accepting them: pages t
 
 `video/halftone.py SRC OUT --width --height --cell --bg --focus --gamma --floor` renders a photo as square dots in crimson, pink and paper on a maroon ground. Use public-domain sources only (NASA) and add the credit to `photos` in `src/site.ts`. The published images are `public/photos/arc.webp`, `liftoff.webp` and `plume.webp`.
 
-Raw captures stay in ignored `reference/flare-current`. Exported stills go to `public/native-flare`; none are on the site right now. The final movie, poster and captions are in `public/media`; link-preview images come from `scripts/social.mjs`. Editable video scripts remain versioned; temporary video fragments and exports are ignored.
+Raw captures stay in ignored `reference/flare-current`. Exported stills go to `public/native-flare`; none are on the site right now. A new film, poster and captions would go in `public/media`; link-preview images come from `scripts/social.mjs`. Editable video scripts remain versioned; temporary video fragments and exports are ignored.
 
 ## Editorial rules
 
-Show only what the current Flare build does, with its real feature names. The repository's MIT License covers project-owned source. Development downloads remain ad-hoc signed and not notarized.
+Show only what the current Flare build does, with its real feature names. The repository's MIT License covers project-owned source. Releases are ad-hoc signed and not notarized.
