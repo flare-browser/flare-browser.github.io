@@ -725,7 +725,8 @@ test('the comparison keeps the rows where Flare falls behind, and sources its nu
   const table = page.locator('#compare table')
   await expect(table.locator('thead th')).toHaveText(['Flare', 'Chrome', 'Safari', 'Brave'])
   await expect(table).toContainText('Still behind')
-  await expect(table).toContainText('0.31 s')
+  await expect(table).toContainText('0.37 s')
+  await expect(table).toContainText('Memory with ten sites open')
   await expect(page.locator('#compare .cmp-notes a').first()).toHaveAttribute(
     'href',
     /docs\/benchmarks\/README\.md$/,

@@ -76,19 +76,28 @@ const groups: Group[] = [
       {
         what: 'Memory with one page open',
         cells: [
-          ['yes', '307 MB'],
-          ['no', '416 MB'],
+          ['yes', '255 MB'],
+          ['no', '414 MB'],
           ['none', 'Not measured'],
+          ['yes', '212 MB'],
+        ],
+      },
+      {
+        what: 'Memory with ten sites open',
+        cells: [
+          ['no', '1,724 MB'],
+          ['yes', '1,304 MB'],
           ['none', 'Not measured'],
+          ['part', '1,658 MB'],
         ],
       },
       {
         what: 'Launch, to a visible window',
         cells: [
-          ['no', '0.51 s'],
-          ['yes', '0.31 s'],
+          ['yes', '0.38 s'],
+          ['yes', '0.37 s'],
           ['none', 'Not measured'],
-          ['none', 'Not measured'],
+          ['yes', '0.36 s'],
         ],
       },
     ],
@@ -179,10 +188,10 @@ export function Compare() {
         </table>
       </div>
       <p className="cmp-notes">
-        Measured on a MacBook Air (M3, 16 GB) on 29 November 2026 with Orbit’s published benchmark
-        script, unchanged: medians of seven warm starts and three memory readings.{' '}
-        <a href={BENCH}>Every reading</a>. With ten sites open, Chrome used less memory than {BRAND}{' '}
-        in the one reading that finished. Sources for the others:{' '}
+        Flare 1.1.0, Chrome 158 and Brave 158 on a MacBook Air (M3, 16 GB) on 29 November 2026, with Orbit’s
+        published benchmark script, unchanged: medians of seven warm starts and three memory readings. The Mac
+        was busy with other work during the run, the same for every browser, so small gaps are noise.{' '}
+        <a href={BENCH}>Every reading</a>. Sources for the others:{' '}
         <a href="https://support.google.com/chrome/answer/16971124">Chrome split view</a>,{' '}
         <a href="https://support.brave.app/hc/en-us/articles/35087087593997">Brave split view</a>,{' '}
         <a href="https://support.brave.app/hc/articles/34070140231821">Brave’s own-model AI</a>.
