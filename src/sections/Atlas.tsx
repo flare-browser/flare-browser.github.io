@@ -107,7 +107,7 @@ export function Atlas() {
   return (
     <Section
       id="atlas"
-      mark="§2"
+      mark="§4"
       label="Around the app"
       fact="Real captures · Flare 1.0"
       title="And the little things."
@@ -123,7 +123,7 @@ export function Atlas() {
                 >
                   <span className="atlas-shot">
                     <img
-                      src={asset(`features/${t.id}.webp`)}
+                      src={asset(`captures/${t.id}.webp`)}
                       alt=""
                       loading={i < 4 ? 'eager' : 'lazy'}
                       decoding="async"
@@ -164,7 +164,7 @@ export function Atlas() {
             {tile && (
               <figure key={tile.id}>
                 <img
-                  src={asset(`features/${tile.id}-full.webp`)}
+                  src={asset(`captures/${tile.id}-full.webp`)}
                   alt={tile.alt}
                   width={tile.width}
                   height={tile.height}

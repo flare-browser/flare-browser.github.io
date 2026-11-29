@@ -11,9 +11,11 @@ import './styles/pages.css'
 import './ink.css'
 import './styles/motion.css'
 import './styles/intro.css'
+import './styles/onepage.css'
 const path = window.location.pathname.replace(/\/$/, '')
 // The other pages load on their own, so the home page doesn't carry their code.
 const pages = {
+  features: lazy(() => import('./FeaturesPage')),
   developers: lazy(() => import('./DeveloperPage')),
   shortcuts: lazy(() => import('./ShortcutsPage')),
   changes: lazy(() => import('./ChangesPage')),

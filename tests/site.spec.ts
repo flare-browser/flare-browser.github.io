@@ -109,7 +109,7 @@ test('developer fixture changes width and console reads its live DOM', async ({ 
   await expect(page.locator('.sample-source pre')).toContainText('Saved to your notebook')
 })
 test('recording is playable and complete under the project base path', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
   await expect(page.locator('#film video source')).toHaveAttribute(
     'src',
     `${prefix}media/Flare-film.mp4`,
@@ -170,8 +170,11 @@ test('hidden start states only exist when an animation will reveal them', async 
   await expect(page.locator('#yours .receipt-total')).toHaveCSS('opacity', '1', { timeout: 4000 })
 })
 test('no false or banned claims, Flare title, Arc never in headings', async ({ page }) => {
+  await page.goto('features/')
+  await page.locator('#list').waitFor()
+  const features = (await page.locator('body').innerText()).toLowerCase()
   await page.goto('./')
-  const text = (await page.locator('body').innerText()).toLowerCase()
+  const text = (await page.locator('body').innerText()).toLowerCase() + features
   for (const bad of [
     'chromium cef',
     'mv3',
@@ -195,7 +198,29 @@ test('noscript fallback carries headline and links', async ({ request }) => {
 test('home sections appear in the argued order', async ({ page }) => {
   await page.goto('./')
   const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id))
-  expect(ids).toEqual(['hero', 'proof', 'atlas', 'move', 'yours', 'film', 'faq', 'get'])
+  expect(ids).toEqual(['hero', 'yours', 'owed', 'get'])
+})
+test('the features page indexes every feature, then shows the captures, import and questions', async ({
+  page,
+}) => {
+  await page.goto('features/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Everything in the box.')
+  const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id))
+  expect(ids).toEqual(['list', 'styles', 'film', 'atlas', 'move', 'faq', 'get'])
+  expect(await page.locator('#list .index-entry').count()).toBeGreaterThanOrEqual(20)
+  await expect(page.locator('#list .index-n').first()).toHaveText('01')
+  await expect(page.locator('.site-header a[aria-current="page"]')).toHaveText('Features')
+})
+test('the IOU lists what the preview still owes and where to check it', async ({ page }) => {
+  await page.goto('./')
+  const iou = page.locator('#owed .iou')
+  expect(await iou.locator('.receipt-row').count()).toBeGreaterThanOrEqual(6)
+  for (const label of ['Apple notarization', 'Sync between your Macs', 'Passkeys'])
+    await expect(iou).toContainText(label)
+  await expect(iou.locator('.receipt-total dt')).toHaveText('Due')
+  await expect(iou.locator('.receipt-total a')).toHaveAttribute('href', /ROADMAP\.md$/)
+  for (const link of await iou.locator('dd a').all())
+    await expect(link).toHaveAttribute('href', /github\.com\/flare-browser\/flare/)
 })
 test('receipt lists six owned facts and owes nothing', async ({ page }) => {
   await page.goto('./')
@@ -205,7 +230,7 @@ test('receipt lists six owned facts and owes nothing', async ({ page }) => {
   await expect(receipt).toContainText('Search suggestions')
 })
 test('import sources are named in text, and only browsers Flare can read', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
   await expect(page.locator('#move .sources').getByText('Arc', { exact: true })).toHaveCount(0)
   for (const name of ['Safari', 'Chrome', 'Firefox', 'Brave'])
     await expect(page.locator('#move .sources').getByText(name, { exact: true })).toBeVisible()
@@ -222,7 +247,7 @@ test('receipt fits a 320px screen without sideways scroll', async ({ page }) => 
   expect(fits).toBe(true)
 })
 test('FAQ answers open from their questions', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
   const item = page.locator('#faq details').first()
   await expect(item.locator('p')).toBeHidden()
   await item.locator('summary').click()
@@ -235,7 +260,8 @@ test('footer shows the verified build', async ({ page, request }) => {
   await expect(page.locator('.footer-build')).toContainText(manifest.sha256.slice(0, 12))
 })
 test('every figure has dimensions and only the hero loads eagerly', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
+  await page.locator('#styles figure').waitFor()
   const imgs = await page.locator('main figure:not(.hero-figure) img').evaluateAll((els) =>
     els.map((e) => ({
       w: Number(e.getAttribute('width')),
@@ -243,7 +269,7 @@ test('every figure has dimensions and only the hero loads eagerly', async ({ pag
       lazy: e.getAttribute('loading'),
     })),
   )
-  expect(imgs.length).toBeGreaterThanOrEqual(4)
+  expect(imgs.length).toBeGreaterThanOrEqual(2)
   for (const img of imgs) expect(img.w * img.h).toBeGreaterThan(0)
   for (const img of imgs) expect(img.lazy).toBe('lazy')
 })
@@ -261,7 +287,7 @@ test('developer page labels the sample, keeps one note and claims only real tool
   await expect(page.locator('main')).toContainText('Chromium DevTools')
 })
 test('below-fold frames start hidden and reveal on scroll (scroll-driven)', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
   const frame = page.locator('#film .film-frame')
   expect(Number(await frame.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(1)
   await frame.scrollIntoViewIfNeeded()
@@ -280,7 +306,7 @@ test('fallback hides then reveals with an observer when scroll timelines are mis
         ? false
         : original(...(args as [string]))) as typeof CSS.supports
   })
-  await page.goto('./')
+  await page.goto('features/')
   await expect(page.locator('html')).toHaveClass(/js-reveal/)
   const frame = page.locator('#film .film-frame')
   await expect(frame).not.toHaveClass(/is-revealed/)
@@ -343,15 +369,18 @@ test('every section after the hero follows one pattern: header row then 12-colum
       await expect(section.locator('.grid').first()).toBeAttached()
   }
   const columns = await page
-    .locator('#move .grid')
+    .locator('#yours .grid')
     .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
   expect(columns).toBe(12)
 })
 test('every product frame carries four corner ticks', async ({ page }) => {
-  await page.goto('./')
-  const frames = page.locator('main .frame')
-  expect(await frames.count()).toBeGreaterThanOrEqual(4)
-  for (const frame of await frames.all()) await expect(frame.locator('.tick')).toHaveCount(4)
+  for (const path of ['./', 'features/']) {
+    await page.goto(path)
+    await page.locator('main .frame').first().waitFor()
+    const frames = page.locator('main .frame')
+    expect(await frames.count()).toBeGreaterThanOrEqual(1)
+    for (const frame of await frames.all()) await expect(frame.locator('.tick')).toHaveCount(4)
+  }
 })
 test('halftone photographs have dimensions and a NASA public-domain credit', async ({ page }) => {
   await page.goto('./')
@@ -365,19 +394,28 @@ test('halftone photographs have dimensions and a NASA public-domain credit', asy
   expect(await credits.count()).toBe(await photos.count())
   for (const credit of await credits.all()) await expect(credit).toContainText('NASA')
 })
-test('feature tabs switch the panel by click and arrow keys', async ({ page }) => {
+test('the Try it chapters drive the playground and say how to do it by hand', async ({ page }) => {
   await page.goto('./')
-  const tabs = page.locator('#proof [role="tablist"]')
-  await tabs.getByRole('tab', { name: /Peek/ }).click()
-  await expect(page.locator('#proof [role="tabpanel"]:not([hidden])')).toContainText(
-    'Look before you open',
-  )
-  await page.keyboard.press('ArrowRight')
-  await expect(tabs.getByRole('tab', { name: /Site Styles/ })).toBeFocused()
-  await expect(tabs.getByRole('tab', { name: /Site Styles/ })).toHaveAttribute(
-    'aria-selected',
+  const chapters = page.locator('#try .chapter')
+  await expect(chapters).toHaveCount(4)
+  await chapters.filter({ hasText: 'Split' }).click()
+  await expect(chapters.filter({ hasText: 'Split' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(panes(page)).toHaveCount(4)
+  await expect(page.locator('.hero-figure figcaption')).toContainText('drag a tab')
+  await chapters.filter({ hasText: 'Peek' }).click()
+  await expect(pg(page).getByRole('dialog', { name: 'Peek: Field Notes' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await chapters.filter({ hasText: 'Spaces' }).click()
+  await expect(pg(page).getByRole('button', { name: 'Launch space' })).toHaveAttribute(
+    'aria-pressed',
     'true',
   )
+  await chapters.filter({ hasText: 'Boost' }).click()
+  await expect(pg(page).getByRole('button', { name: 'Boost' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.locator('.hero-figure figcaption')).toContainText('Site Styles')
 })
 test('palette has no orange, including the developer sample', async ({ page }) => {
   await page.goto('./')
@@ -391,26 +429,29 @@ test('palette has no orange, including the developer sample', async ({ page }) =
   const sample = (await page.locator('iframe').getAttribute('srcdoc'))?.toLowerCase() ?? ''
   for (const orange of oranges) expect(sample).not.toContain(orange)
 })
-test('unselected feature tabs meet AA contrast on paper', async ({ page }) => {
+test('chapter text meets AA contrast on the hero band', async ({ page }) => {
   await page.goto('./')
   const ratio = await page
-    .locator('#proof .tab[aria-selected="false"]')
+    .locator('#try .chapter[aria-pressed="false"] .chapter-line')
     .first()
     .evaluate((el) => {
       const rgb = (c: string) =>
         c
           .match(/[\d.]+/g)!
-          .slice(0, 3)
+          .slice(0, 4)
           .map(Number)
       const lum = (c: number[]) => {
-        const [r, g, b] = c.map((v) => {
+        const [r, g, b] = c.slice(0, 3).map((v) => {
           v /= 255
           return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
         })
         return 0.2126 * r + 0.7152 * g + 0.0722 * b
       }
-      const fg = lum(rgb(getComputedStyle(el).color))
-      const bg = lum(rgb(getComputedStyle(document.body).backgroundColor))
+      const band = rgb(getComputedStyle(el.closest('.hero')!).backgroundColor)
+      const [r, g, b, a = 1] = rgb(getComputedStyle(el).color)
+      // Blend the translucent text colour over the band before measuring.
+      const fg = lum([r, g, b].map((v, i) => v * a + band[i] * (1 - a)))
+      const bg = lum(band)
       return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
     })
   expect(ratio).toBeGreaterThanOrEqual(4.5)
@@ -583,14 +624,13 @@ test('playground is a sandbox: no hint list, no tour, nothing to finish', async 
   await expect(pg(page).getByRole('button', { name: 'Start fresh' })).toBeVisible()
 })
 test('the Boost slider compares before and after', async ({ page }) => {
-  await page.goto('./')
-  await page.getByRole('tab', { name: /Site Styles/ }).click()
+  await page.goto('features/')
   const slider = page.getByRole('slider', { name: /compare Wikipedia/ })
   await slider.fill('20')
-  await expect(page.locator('#proof .compare')).toHaveAttribute('style', /--x: 20%/)
+  await expect(page.locator('#styles .compare')).toHaveAttribute('style', /--x: 20%/)
 })
 test('import demo turns each browser into a Space you can swipe to', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
   const space = page.locator('#move .import-space')
   await expect(space).toContainText('Just Home, for now.')
   await expect(page.locator('#move .import-behind')).toContainText('Passwords')
@@ -617,7 +657,7 @@ test('import demo turns each browser into a Space you can swipe to', async ({ pa
 })
 test('a browser dragged onto the sidebar is imported', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Dragging a browser is a pointer gesture; phones tap')
-  await page.goto('./')
+  await page.goto('features/')
   const chip = page.locator('#move').getByRole('button', { name: 'Chrome' })
   await chip.scrollIntoViewIfNeeded()
   const from = (await chip.boundingBox())!
@@ -715,12 +755,13 @@ test('dark Mac setting turns the paper sections dark but keeps the bands', async
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('./')
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 17, 15)')
-  await expect(page.locator('#film')).toHaveCSS('background-color', 'rgb(34, 26, 23)')
+  await expect(page.locator('#get')).toHaveCSS('background-color', 'rgb(34, 26, 23)')
 })
 test('each built page has its own title, address and link-preview image', async ({ request }) => {
   test.skip(!process.env.FLARE_TEST_PRODUCTION, 'Per-page HTML only exists in the build')
   for (const [slug, title] of [
     ['', 'Flare · The browser nobody can take away.'],
+    ['features/', 'Everything in Flare'],
     ['developers/', 'Flare for developers'],
     ['shortcuts/', 'Flare keyboard shortcuts'],
     ['changes/', 'What’s new in Flare'],
@@ -731,10 +772,11 @@ test('each built page has its own title, address and link-preview image', async 
     expect(html).toContain(`<link rel="canonical" href="https://flare-browser.github.io/${slug}"`)
     expect(html.includes('photos/arc.webp" as="image"')).toBe(slug === '')
   }
-  for (const name of ['home', 'developers', 'shortcuts', 'changes'])
+  for (const name of ['home', 'features', 'developers', 'shortcuts', 'changes'])
     expect((await request.get(`media/social-${name}.png`)).ok()).toBe(true)
   const sitemap = await (await request.get('sitemap.xml')).text()
-  for (const slug of ['developers/', 'shortcuts/', 'changes/']) expect(sitemap).toContain(slug)
+  for (const slug of ['features/', 'developers/', 'shortcuts/', 'changes/'])
+    expect(sitemap).toContain(slug)
 })
 test('an odd answer from GitHub hides the numbers and keeps the page', async ({ page }) => {
   await page.unroute('https://api.github.com/**')
@@ -743,20 +785,20 @@ test('an odd answer from GitHub hides the numbers and keeps the page', async ({ 
   )
   await page.goto('./')
   await expect(page.locator('#get .get-stats li')).toHaveCount(4)
-  await expect(page.locator('main > section')).toHaveCount(8)
+  await expect(page.locator('main > section')).toHaveCount(4)
 })
 test('the atlas opens any real capture and wanders between them', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('features/')
   const atlas = page.locator('#atlas')
   await expect(atlas.getByRole('listitem')).toHaveCount(6)
   await atlas.getByRole('button', { name: /One box for everything/ }).click()
   const viewer = page.locator('dialog.atlas-viewer')
   await expect(viewer).toBeVisible()
-  await expect(viewer.locator('img')).toHaveAttribute('src', /features\/command-full\.webp$/)
+  await expect(viewer.locator('img')).toHaveAttribute('src', /captures\/command-full\.webp$/)
   await expect(viewer).toContainText('3 / 6')
   await page.keyboard.press('ArrowRight')
   await expect(viewer).toContainText('4 / 6')
-  await expect(viewer.locator('img')).toHaveAttribute('src', /features\/find-full\.webp$/)
+  await expect(viewer.locator('img')).toHaveAttribute('src', /captures\/find-full\.webp$/)
   await page.keyboard.press('Escape')
   await expect(viewer).toBeHidden()
 })

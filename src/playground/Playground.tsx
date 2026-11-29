@@ -95,10 +95,14 @@ function placeBeside(s: Space, source: string, target: string, edge: Edge): Spac
 }
 
 const pageViews = { launch: Launch, type: Type, board: Board, notes: Notes, radio: Radio }
+
+/** A chapter beside the playground asks for one of these; `n` changes on every ask, so asking twice replays it. */
+export type Scene = 'split' | 'peek' | 'spaces' | 'boost' | 'fresh'
+export type SceneAsk = { name: Scene; n: number }
 let made = 0
 
 /** An interactive sketch of Flare's window: drag tabs to split, resize, Peek, Boost, switch Spaces. */
-export function Playground({ children }: { children?: ReactNode }) {
+export function Playground({ children, scene }: { children?: ReactNode; scene?: SceneAsk }) {
   const [spaces, setSpaces] = useState(initial)
   const [key, setKey] = useState<SpaceKey>('H')
   const [boosted, setBoosted] = useState<PageId[]>([])
@@ -262,6 +266,42 @@ export function Playground({ children }: { children?: ReactNode }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [peek])
+
+  // Each scene starts from the opening layout and then does what a visitor could do by hand.
+  useEffect(() => {
+    if (!scene) return
+    const fresh = initial()
+    setPeek(null)
+    setBoosted([])
+    setSidebar(true)
+    if (scene.name === 'spaces') {
+      const order: SpaceKey[] = ['H', 'L', 'S']
+      const to = order[(order.indexOf(key) + 1) % order.length]
+      setKey(to)
+      say(`${names[to]} space. It keeps its own tabs and layout.`)
+      return
+    }
+    setKey('H')
+    if (scene.name === 'split') {
+      const three = placeBeside(fresh.H, 'h4', 'h3', 'bottom') as Space
+      const four = placeBeside(three, 'h5', 'h2', 'bottom') as Space
+      setSpaces({ ...fresh, H: four })
+      say('Four panes in one window. That is the limit, as in the app.')
+      return
+    }
+    setSpaces(fresh)
+    if (scene.name === 'peek') {
+      setPeek('notes')
+      say('Field Notes opened in a Peek. Press Escape to close it.')
+    }
+    if (scene.name === 'boost') {
+      setBoosted(['type'])
+      say('Boost on for ontype.example: the banner, the ad and the sidebar are gone.')
+    }
+    if (scene.name === 'fresh') say('Started fresh.')
+    // Only a new ask runs a scene; the current Space is read, not watched.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene])
 
   function reset() {
     setSpaces(initial())

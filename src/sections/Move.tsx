@@ -274,7 +274,7 @@ export function Move() {
   return (
     <Section
       id="move"
-      mark="§3"
+      mark="§5"
       label="Moving in"
       fact="Safari · Chrome · Firefox · and more"
       title="Bring your Spaces with you."

@@ -25,7 +25,7 @@ function useRepo() {
   return repo
 }
 
-export function GetIt() {
+export function GetIt({ mark = '§4' }: { mark?: string }) {
   const download = useDownload()
   const repo = useRepo()
   const size = (release.sizeBytes / 1048576).toFixed(1)
@@ -33,7 +33,7 @@ export function GetIt() {
     <section id="get" className="get on-dark" aria-labelledby="get-title">
       <div className="wrap">
         <div className="row">
-          <span className="mark">§7</span>
+          <span className="mark">{mark}</span>
           <span>Download</span>
           <span className="fill" aria-hidden="true"></span>
           <span>Apple silicon · macOS 13+</span>

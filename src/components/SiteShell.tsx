@@ -69,7 +69,7 @@ export function Modal({
   )
 }
 
-export type Page = 'home' | 'developers' | 'shortcuts' | 'changes' | 'missing'
+export type Page = 'home' | 'features' | 'developers' | 'shortcuts' | 'changes' | 'missing'
 
 export function SiteShell({ children, page = 'home' }: { children: ReactNode; page?: Page }) {
   const [menu, setMenu] = useState(false),
@@ -108,7 +108,7 @@ export function SiteShell({ children, page = 'home' }: { children: ReactNode; pa
             className={menu ? 'header-nav is-open' : 'header-nav'}
             aria-label="Main navigation"
           >
-            <a href={`${asset('')}#atlas`} onClick={() => setMenu(false)}>
+            <a href={asset('features/')} aria-current={page === 'features' ? 'page' : undefined}>
               Features
             </a>
             <a href={asset('shortcuts/')} aria-current={page === 'shortcuts' ? 'page' : undefined}>
@@ -142,7 +142,7 @@ export function SiteShell({ children, page = 'home' }: { children: ReactNode; pa
         />
         <div className="footer-inner wrap">
           <div className="row">
-            <span className="mark">§8</span>
+            <span className="mark">{page === 'home' ? '§5' : '§8'}</span>
             <span>Signature</span>
             <span className="fill" aria-hidden="true"></span>
             <span className="footer-build">
@@ -158,6 +158,7 @@ export function SiteShell({ children, page = 'home' }: { children: ReactNode; pa
               <Brand />
             </a>
             <nav className="footer-links" aria-label="Footer">
+              <a href={asset('features/')}>Features</a>
               <a href={SOURCE}>Source</a>
               <a href={`${SOURCE}/blob/main/LICENSE`}>MIT License</a>
               <a href={asset('shortcuts/')}>Shortcuts</a>

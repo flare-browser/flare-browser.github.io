@@ -6,7 +6,7 @@
 // temp data folder, so no personal data is involved. Each still is a 2x window capture (screencapture -l) written to
 // reference/flare-current/features/<name>.png; overlays drawn in their own windows (the command bar
 // overlay) are captured as the on-screen rectangle of Flare's window instead, with Flare frontmost.
-// They are exported to `public/features/<id>.webp` (1280 px) and `<id>-full.webp` (2560 px) as webp at quality 82.
+// They are exported to `public/captures/<id>.webp` (1280 px) and `<id>-full.webp` (2560 px) as webp at quality 82.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import net from 'node:net'

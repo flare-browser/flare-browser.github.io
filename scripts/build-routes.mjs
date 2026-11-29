@@ -3,6 +3,12 @@ const entry = readFileSync('dist/index.html', 'utf8')
 // Each page gets its own title, description, address and link-preview image.
 const pages = [
   {
+    slug: 'features',
+    title: 'Everything in Flare',
+    description:
+      'Every Flare feature in one list: Spaces, split view, Peek, Site Styles, Powerups, import and more, with their limits.',
+  },
+  {
     slug: 'developers',
     title: 'Flare for developers',
     description:

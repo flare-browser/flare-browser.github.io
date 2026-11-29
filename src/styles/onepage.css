@@ -1,0 +1,174 @@
+/* ---------- §1 Try it: chapters that drive the hero playground ---------- */
+.chapters-wrap {
+  position: relative;
+  margin-top: var(--s7);
+  /* The halftone plume rises behind the last chapter; the shadow keeps its words legible. */
+  text-shadow: 0 1px 14px rgb(22 17 16 / 0.9);
+}
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: var(--s4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s5);
+}
+.chapter {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  padding: var(--s4) 0 0;
+  border: 0;
+  border-top: 1px solid rgb(244 241 234 / 0.22);
+  background: none;
+  color: var(--on-dark);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.chapter:hover {
+  border-top-color: rgb(255 176 138 / 0.6);
+}
+.chapter[aria-pressed='true'] {
+  border-top-color: var(--accent-soft);
+  box-shadow: inset 0 2px 0 var(--accent-soft);
+}
+.chapter-n {
+  font: 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--accent-soft);
+}
+.chapter-name {
+  font: 400 clamp(26px, 2.4vw, 34px) / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.chapter-line {
+  font-size: 15px;
+  color: var(--on-dark-soft);
+}
+.chapter[aria-pressed='true'] .chapter-line {
+  color: var(--on-dark);
+}
+@media (max-width: 900px) {
+  .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4) var(--s5);
+  }
+}
+
+/* ---------- §3 What we still owe you: an IOU slip, the receipt's counterpart ---------- */
+:root {
+  --slip: #fbf1d9;
+  --slip-edge: #1b1614;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --slip: #2a2219;
+    --slip-edge: #f2ebe6;
+  }
+}
+:root[data-theme='dark'] {
+  --slip: #2a2219;
+  --slip-edge: #f2ebe6;
+}
+.iou-wrap {
+  position: relative;
+  max-width: 620px;
+}
+.iou {
+  --tooth: 10px;
+  position: relative;
+  background: var(--slip);
+  padding: calc(var(--s5) + var(--tooth)) var(--s5) var(--s5);
+  font: 14px/1.55 var(--font-mono);
+  border-bottom: 6px solid var(--slip-edge);
+  box-shadow: 0 30px 50px -36px rgb(22 17 16 / 0.55);
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+    calc(2 * var(--tooth)) 100%;
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+    calc(2 * var(--tooth)) 100%;
+}
+.iou dl {
+  margin: 0;
+}
+.iou-stamp {
+  position: absolute;
+  top: calc(var(--s5) + var(--tooth) - 4px);
+  right: var(--s5);
+  padding: 0 10px;
+  border: 3px double var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font: 400 30px/1.1 var(--font-display);
+  letter-spacing: 0.06em;
+  transform: rotate(-11deg);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.iou .receipt-head {
+  padding-right: 72px;
+  text-align: left;
+}
+@media (max-width: 460px) {
+  .iou {
+    padding-inline: var(--s4);
+    font-size: 13px;
+  }
+}
+
+/* ---------- /features: the index ---------- */
+.index {
+  border-top: 1px solid var(--ink);
+}
+.index-part {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s5);
+  padding: var(--s5) 0 var(--s6);
+  border-bottom: 1px solid var(--rule);
+}
+.index-part h3 {
+  grid-column: 1 / span 4;
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+.index-part dl {
+  grid-column: 5 / span 8;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+}
+.index-entry dt {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  font-weight: 600;
+}
+.index-n {
+  font: 12px/1 var(--font-mono);
+  color: var(--accent);
+}
+.index-entry dd {
+  margin: 4px 0 0;
+  padding-left: calc(2ch + var(--s3));
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .index-part h3,
+  .index-part dl {
+    grid-column: 1 / -1;
+  }
+  .index-part h3 {
+    margin-bottom: var(--s4);
+  }
+}
+@media (max-width: 640px) {
+  .index-part dl {
+    grid-template-columns: 1fr;
+  }
+}
